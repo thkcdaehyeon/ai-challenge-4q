@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Re:Work 발표 자료 · 사내 업무 앱 플랫폼과 현업 개선 사례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  /* 구성: 1. 앱 플랫폼 소개 → 2. 현업 앱별 업무 개선 사례 → 3. 전사 확장(토스 사례 포함) 및 우려 사항 정리 */
+  --paper:#F6F6F3;
+  --card:#FFFFFF;
+  --subtle:#ECEEE9;
+  --ink:#141A22;
+  --ink-2:#555E6B;
+  --rule:#D4D7DC;
+  --accent:#D9480F;
+  --accent-soft:#FBE3D6;
+  --accent-on-ink:#F4A47C;
+  --before:#868D98;
+  --good:#0B6B24;
+  --good-bg:#DCF2E0;
+  --todo:#6B5200;
+  --todo-bg:#FFF3C4;
+  --todo-line:#C9A227;
+  --stage:#0E1319;
+  --font-display:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-mono:"IBM Plex Mono","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",monospace;
+  --k:1;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--stage);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;line-break:strict}
+img{max-width:100%}
+
+/* ───────── 슬라이드 틀 ───────── */
+.frame{position:relative;width:calc(1920px*var(--k));height:calc(1080px*var(--k));overflow:hidden;background:var(--paper)}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:0 0;background:var(--paper);padding:58px 96px 0;display:flex;flex-direction:column;font-size:27px;line-height:1.48}
+.slide>header{flex:none;margin-bottom:28px}
+.kicker{display:flex;align-items:center;gap:14px;margin:0 0 13px;font-family:var(--font-mono);font-size:20px;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+.kicker b{display:inline-flex;align-items:center;gap:12px;font-weight:600;color:var(--ink)}
+.kicker b::before{content:"";width:13px;height:13px;background:var(--accent)}
+h2{margin:0;font-family:var(--font-display);font-size:55px;line-height:1.18;font-weight:700;letter-spacing:-.028em;text-wrap:balance;max-width:1700px}
+.lead{margin:13px 0 0;font-size:26px;line-height:1.45;color:var(--ink-2);max-width:1580px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.foot{flex:none;height:56px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:17px;color:var(--ink-2)}
+.notes{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+strong{font-weight:700}
+.unit{font-size:.5em;font-weight:600;letter-spacing:0;margin-left:.1em}
+
+/* 아직 채우지 않은 값 */
+.tbd{display:inline-flex;align-items:center;vertical-align:middle;font-family:var(--font-body);font-size:max(18px,.44em);font-weight:600;line-height:1.3;letter-spacing:0;white-space:nowrap;color:var(--todo);background:repeating-linear-gradient(-45deg,var(--todo-bg) 0 8px,#FFF9E0 8px 16px);border:2px dashed var(--todo-line);border-radius:6px;padding:.16em .56em}
+
+/* ───────── 표지·마무리 ───────── */
+.cover{background:var(--ink);color:#F3F4F1;padding:68px 96px 60px;justify-content:space-between}
+.cover-meta{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:21px;color:#AEB6C2}
+.cover-kicker{margin:0 0 22px;font-size:30px;font-weight:500;color:var(--accent-on-ink)}
+.cover h1{margin:0;font-family:var(--font-display);font-size:98px;line-height:1.15;font-weight:700;letter-spacing:-.038em}
+.cover-sub{margin:24px 0 0;font-size:29px;line-height:1.45;color:#C8CFD8;max-width:1460px}
+.cover-three{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.24)}
+.cover-three li{padding:26px 34px 0 0;display:flex;flex-direction:column;gap:8px}
+.cover-three li+li{padding-left:34px;border-left:1px solid rgba(255,255,255,.24)}
+.c-part{font-family:var(--font-mono);font-size:18px;color:var(--accent-on-ink);letter-spacing:.02em}
+.c-title{font-size:35px;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.c-desc{font-size:22px;color:#C6CCD5;line-height:1.4}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:22px;color:#C6CCD5}
+.close h1{font-size:84px;max-width:1540px;text-wrap:balance}
+.next{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.24);counter-reset:nx}
+.next li{counter-increment:nx;padding:26px 36px 0 0;font-size:25px;line-height:1.48;color:#E4E7EC}
+.next li+li{padding-left:36px;border-left:1px solid rgba(255,255,255,.24)}
+.next li::before{content:"다음 단계 " counter(nx);display:block;margin-bottom:10px;font-family:var(--font-mono);font-size:18px;color:var(--accent-on-ink)}
+
+/* ───────── Part 1: 앱 플랫폼 소개 (2장) ───────── */
+.arch-bar{display:grid;grid-template-columns:1fr 36px 1.15fr 36px 1.35fr 36px 1.3fr;align-items:center;padding:22px 28px;background:var(--ink);color:#F3F4F1;border-radius:12px;margin-bottom:26px}
+.arch-node{display:flex;flex-direction:column;gap:4px}
+.arch-tag{font-family:var(--font-mono);font-size:16px;color:var(--accent-on-ink)}
+.arch-name{font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.arch-sub{font-size:18px;color:#C5CCD6;line-height:1.35}
+.arch-arr{text-align:center;font-family:var(--font-mono);font-size:24px;color:#8E98A6}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px;border-top:2px solid var(--ink);flex:1}
+.pillar{padding:24px 0 0;display:flex;flex-direction:column;gap:14px}
+.pillar+.pillar{padding-left:36px;border-left:1px solid var(--rule)}
+.p-eyebrow{font-family:var(--font-mono);font-size:18px;font-weight:600;color:var(--accent)}
+.pillar h3{margin:0;font-size:35px;line-height:1.24;font-weight:700;letter-spacing:-.025em}
+.pillar ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-size:23px;line-height:1.45;color:var(--ink)}
+.pillar li{position:relative;padding-left:26px}
+.pillar li::before{content:"";position:absolute;left:0;top:.66em;width:14px;height:3px;background:var(--accent)}
+.p-stat{margin-top:auto;padding:15px 20px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:0 10px 10px 0;font-size:20px;line-height:1.42}
+.p-stat b{font-size:26px;color:var(--ink);margin-right:4px}
+
+/* 3장: 현업이 쉽게 개발하는 방식 */
+.flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;margin:0;padding:0;list-style:none}
+.flow .step{padding:26px 28px 28px;background:var(--card);border:1px solid var(--rule);border-radius:12px;border-top:5px solid var(--ink)}
+.flow .step.ai{border-top-color:var(--accent)}
+.flow .who{font-family:var(--font-mono);font-size:19px;font-weight:600;color:var(--ink-2)}
+.flow .step.ai .who{color:var(--accent)}
+.flow h3{margin:10px 0 12px;font-size:35px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.flow p{margin:0;font-size:23px;line-height:1.48;color:var(--ink-2)}
+.flow .arr{display:grid;place-items:center;color:var(--ink-2)}
+.flow .arr svg{width:28px;height:28px}
+.again{display:flex;align-items:center;gap:18px;margin:20px 0 26px;font-family:var(--font-mono);font-size:19px;color:var(--ink-2)}
+.again::before,.again::after{content:"";flex:1;height:1px;background:var(--rule)}
+.ease-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;border-top:2px solid var(--ink);padding-top:24px;margin-top:auto}
+.ease-card{padding:22px 26px;background:var(--card);border:1px solid var(--rule);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.ease-k{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--accent)}
+.ease-card h4{margin:0;font-size:29px;line-height:1.26;letter-spacing:-.02em}
+.ease-card p{margin:0;font-size:22px;line-height:1.46;color:var(--ink-2)}
+
+/* ───────── Part 2: 업무 개선 사례 ───────── */
+.case{display:grid;grid-template-columns:950px minmax(0,1fr);column-gap:52px;align-items:start}
+.shot{margin:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -34px rgba(20,26,34,.5)}
+.shot img{display:block;width:100%;max-height:590px;height:auto;object-fit:contain;background:#F8F9FA}
+.shot figcaption{padding:9px 18px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:16px;color:var(--ink-2)}
+.maker-row{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:24px}
+.maker{display:flex;align-items:baseline;gap:12px;margin:0}
+.maker span{font-family:var(--font-mono);font-size:17px;color:var(--ink-2)}
+.maker em{font-style:normal;color:var(--ink-2);font-size:21px}
+.pool-chip{font-family:var(--font-mono);font-size:16px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--subtle);border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.before-box{margin:0 0 18px;padding:13px 18px;background:var(--subtle);border-left:4px solid var(--before);border-radius:0 8px 8px 0;font-size:22px;line-height:1.42;color:var(--ink)}
+.before-box b{display:inline-block;margin-right:8px;font-family:var(--font-mono);font-size:17px;color:var(--ink-2)}
+.points{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.points li{position:relative;padding-left:28px;font-size:24px;line-height:1.42}
+.points li::before{content:"";position:absolute;left:0;top:.64em;width:15px;height:3.5px;background:var(--accent)}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:19px}
+.loop li{padding:4px 11px;border:1.5px solid var(--ink);border-radius:8px;font-weight:600;white-space:nowrap;background:var(--card)}
+.loop li.ai{background:var(--accent-soft);border-color:var(--accent)}
+.loop li.arrow{padding:0;border:0;background:transparent;color:var(--ink-2);font-weight:400}
+.tiles{margin-top:18px;border-top:2px solid var(--ink)}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.t-label{font-size:20px;line-height:1.32;font-weight:600}
+.t-note{margin-top:2px;font-size:17px;line-height:1.4;color:var(--ink-2)}
+.t-value{font-size:38px;line-height:1.18;font-weight:700;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+
+/* 시연 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);flex:1}
+.pain{display:flex;flex-direction:column;gap:22px;padding:30px 40px 0 0}
+.pain+.pain{padding-left:40px;border-left:1px solid var(--rule)}
+.demo-step .n{font-family:var(--font-mono);font-size:19px;color:var(--accent);font-weight:600}
+.demo-step h3{font-size:44px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.025em}
+.demo-step .owner-note{font-family:var(--font-mono);font-size:18px;color:var(--ink-2)}
+.demo-step p{margin:0;min-height:112px;font-size:27px;line-height:1.48}
+.say{display:grid;gap:10px;align-content:start;padding-top:22px;border-top:1px solid var(--rule)}
+.say span{font-family:var(--font-mono);font-size:18px;color:var(--ink-2)}
+.say q{display:block;quotes:none;padding:13px 18px;background:var(--card);border:1px solid var(--rule);border-radius:10px;font-size:25px;font-weight:500}
+
+/* 성과 종합 테이블 */
+.impact-wrap{display:grid;grid-template-columns:minmax(0,1fr) 460px;column-gap:56px;align-items:start}
+.impact-table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.impact-table th,.impact-table td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--rule)}
+.impact-table thead th{padding:13px 16px 13px 0;font-family:var(--font-mono);font-size:17px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.impact-table tbody th,.impact-table tbody td{padding:22px 18px 22px 0}
+.impact-table tbody th{font-weight:700;width:300px}
+.app-domain{display:block;font-family:var(--font-mono);font-size:16px;font-weight:500;color:var(--ink-2);margin-bottom:4px}
+.app-title{display:block;font-size:28px;line-height:1.22;letter-spacing:-.02em}
+.ba-line{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:center;height:38px}
+.ba-k{font-size:18px;font-weight:600;color:var(--ink-2)}
+.ba-plot{display:flex;align-items:center;gap:10px;min-width:0}
+.ba-bar{flex:none;height:16px;min-width:6px;width:calc((100% - 150px)*var(--w,1));border-radius:0 4px 4px 0}
+.ba-bar.before{background:var(--before)}
+.ba-bar.after{background:var(--accent)}
+.ba-bar.pending{background:repeating-linear-gradient(-45deg,var(--todo-bg) 0 8px,#FFF9E0 8px 16px);border:2px dashed var(--todo-line)}
+.ba-val{font-size:25px;font-weight:700;white-space:nowrap;line-height:1}
+.delta{flex:none;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border:1.5px solid var(--ink);border-radius:999px;font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
+.save-cell{font-size:28px;font-weight:700;white-space:nowrap}
+.save-sub{display:block;margin-top:4px;font-size:18px;font-weight:400;color:var(--ink-2)}
+.use-cell{font-size:22px;line-height:1.38}
+.use-cell small{display:block;margin-top:4px;font-size:17px;color:var(--ink-2)}
+.stage-pill{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 11px;border-radius:999px;font-size:16px;font-weight:600;background:var(--ink);color:#fff}
+.stage-pill.live{background:var(--good-bg);border:1px solid var(--good);color:var(--good)}
+.stage-pill svg{width:14px;height:14px}
+.fx-note{margin:16px 0 0;font-size:19px;line-height:1.55;color:var(--ink-2)}
+.fx-note code{font-family:var(--font-mono);font-size:.95em;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:2px 8px}
+.hero{border-top:2px solid var(--ink);padding-top:16px}
+.hero-label{font-size:21px;color:var(--ink-2)}
+.hero-value{font-size:108px;line-height:1.1;font-weight:700;letter-spacing:-.045em;white-space:nowrap;margin-top:4px}
+.hero-value .unit{font-size:.36em}
+.side-h{margin:24px 0 10px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:18px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--ink);font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--ink)}
+.plain{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:22px;line-height:1.42}
+.plain li{position:relative;padding-left:24px}
+.plain li::before{content:"";position:absolute;left:0;top:.66em;width:12px;height:3px;background:var(--ink)}
+.timing{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:21px}
+.timing li{display:flex;justify-content:space-between;gap:16px}
+.timing b{font-weight:700}
+
+/* ───────── Part 3-1: 사내 전반 확장 방안 (IT 통제 · 현업 자율) ───────── */
+.gov-split{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;padding:20px 28px;background:var(--ink);color:#F3F4F1;border-radius:12px;margin-bottom:24px}
+.gov-box{display:flex;flex-direction:column;gap:5px}
+.gov-role{font-family:var(--font-mono);font-size:17px;color:var(--accent-on-ink);font-weight:600}
+.gov-box strong{font-size:27px;letter-spacing:-.02em}
+.gov-box span{font-size:20px;color:#C8CFD8}
+.gov-mid{text-align:center;font-family:var(--font-mono);font-size:26px;color:var(--accent-on-ink)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;flex:1}
+.exp-card{padding:24px 28px;background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.exp-card.accent-top{border-top-color:var(--accent)}
+.exp-k{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--accent)}
+.exp-card h3{margin:0;font-size:31px;line-height:1.25;letter-spacing:-.02em}
+.exp-card p{margin:0;font-size:22px;line-height:1.48;color:var(--ink-2)}
+.exp-card p strong{color:var(--ink)}
+
+/* ───────── Part 3-2: 토스(Toss) 외부 검증 사례 (Social Proof) ───────── */
+.proof-stats{display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px;border-top:2px solid var(--ink);padding:28px 0;margin-bottom:24px}
+.p-metric{padding-right:20px;display:flex;flex-direction:column;gap:6px}
+.p-metric+.p-metric{padding-left:28px;border-left:1px solid var(--rule)}
+.pm-val{font-size:78px;line-height:1.05;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+.pm-val .unit{font-size:.38em;color:var(--accent);margin-left:.08em}
+.pm-label{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.pm-note{font-size:20px;color:var(--ink-2);line-height:1.4}
+.proof-compare{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;flex:1}
+.pc-card{padding:26px 32px;background:var(--card);border:1px solid var(--rule);border-radius:12px;border-left:5px solid var(--ink);display:flex;flex-direction:column;gap:14px}
+.pc-card.ours{border-left-color:var(--accent);background:#FFFDFB}
+.pc-tag{font-family:var(--font-mono);font-size:18px;font-weight:600;color:var(--ink-2)}
+.pc-card.ours .pc-tag{color:var(--accent)}
+.pc-card h3{margin:0;font-size:32px;line-height:1.26;letter-spacing:-.02em}
+.pc-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:22px;line-height:1.46;color:var(--ink-2)}
+.pc-card li{position:relative;padding-left:24px}
+.pc-card li::before{content:"";position:absolute;left:0;top:.66em;width:13px;height:3px;background:var(--ink)}
+.pc-card.ours li::before{background:var(--accent)}
+.pc-card li strong{color:var(--ink)}
+.proof-src{margin:16px 0 0;font-family:var(--font-mono);font-size:17px;color:var(--ink-2)}
+
+/* ───────── Part 3-3: 우려 사항 및 대응 방안 (3열) ───────── */
+.concerns-three{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px;border-top:2px solid var(--ink);flex:1}
+.c3-card{padding:28px 0 0;display:flex;flex-direction:column;gap:18px}
+.c3-card+.c3-card{padding-left:36px;border-left:1px solid var(--rule)}
+.c3-tag{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--accent)}
+.c3-card h3{margin:0;font-size:36px;line-height:1.22;font-weight:700;letter-spacing:-.025em}
+.c3-block{padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:10px;display:flex;flex-direction:column;gap:10px}
+.c3-block.plan{background:var(--subtle)}
+.c-badge{display:inline-flex;align-self:flex-start;align-items:center;padding:3px 10px;border-radius:6px;font-family:var(--font-mono);font-size:15px;font-weight:600}
+.c-badge.now{background:var(--ink);color:#fff}
+.c-badge.plan{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent)}
+.c3-block p{margin:0;font-size:21px;line-height:1.46;color:var(--ink)}
+.c3-block.plan p{color:var(--ink-2)}
+.c3-block p strong{color:var(--ink)}
+
+/* ───────── 팀 ───────── */
+.team{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);flex:1}
+.member{padding:36px 40px 0 0;display:flex;flex-direction:column}
+.member+.member{padding-left:40px;border-left:1px solid var(--rule)}
+.m-part{font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--accent)}
+.m-name{margin:16px 0 6px;font-size:72px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+.m-dept{font-size:29px;color:var(--ink-2);min-height:46px}
+.m-did{margin:32px 0 0;padding:28px 0 0;border-top:1px solid var(--rule);list-style:none;display:grid;gap:20px;font-size:28px;line-height:1.44}
+.m-did li{position:relative;padding-left:32px}
+.m-did li::before{content:"";position:absolute;left:0;top:.66em;width:18px;height:4px;background:var(--accent)}
+
+/* ───────── 화면 모드 ───────── */
+body.present #deck{position:fixed;inset:0;display:grid;place-items:center}
+body.present .pg{display:none}
+body.present .pg.is-current{display:block}
+body.present .frame{cursor:pointer}
+body.review{background:#E9EAE6}
+body.review #deck{display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 16px 110px}
+body.review .pg{width:calc(1920px*var(--k))}
+body.review .frame{border-radius:10px;box-shadow:0 1px 0 rgba(20,26,34,.08),0 18px 36px -24px rgba(20,26,34,.5);cursor:pointer}
+body.review .notes{display:block;margin:10px 2px 0;font-size:15px;line-height:1.6;color:#3F4854}
+body.review .notes b{font-weight:600;color:var(--ink)}
+.review-top{display:none}
+body.review .review-top{display:block;width:calc(1920px*var(--k));font-size:15px;line-height:1.6;color:#3F4854}
+.review-top h1{margin:0 0 4px;font-size:22px;color:var(--ink)}
+
+.hud{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:rgba(20,26,34,.94);border:1px solid rgba(255,255,255,.16);color:#E9ECF0;font:500 14px/1 var(--font-body);transition:opacity .25s;white-space:nowrap}
+.hud button{appearance:none;border:0;background:transparent;color:inherit;font:inherit;padding:9px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hud button:hover{background:rgba(255,255,255,.14)}
+.hud button:focus-visible,.check button:focus-visible,.check a:focus-visible{outline:2px solid var(--accent-on-ink);outline-offset:2px}
+.hud .pos{min-width:76px;padding:0 6px;text-align:center;font-family:var(--font-mono)}
+.hud .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
+.hud .n{padding:3px 8px;border-radius:999px;background:var(--todo-bg);color:var(--todo);font-weight:700}
+.hud .n.ok{background:var(--good-bg);color:var(--good)}
+body.present.idle .hud{opacity:0;pointer-events:none}
+:fullscreen #btn-check,:fullscreen .sep-check{display:none}
+
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(10,14,20,.62)}
+dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.55}
+.check header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:var(--card);border-bottom:1px solid var(--rule)}
+.check header h1{margin:0;font-size:20px;letter-spacing:-.01em}
+.check header form{margin:0}
+.check .x{appearance:none;border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.check section{padding:16px 24px 4px}
+.check h2{margin:0 0 8px;font-size:14px;font-family:var(--font-mono);font-weight:500;color:var(--ink-2);max-width:none;letter-spacing:0}
+.check ul{margin:0 0 12px;padding:0;list-style:none}
+.check li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px solid var(--rule)}
+.check li b{font-weight:600}
+.check li p{grid-column:1;margin:0;color:var(--ink-2);font-size:14px}
+.check li a{grid-row:1;grid-column:2;align-self:start;font-family:var(--font-mono);font-size:13px;color:var(--ink);white-space:nowrap}
+.check .done{padding:28px 24px;font-size:16px}
+.check footer{padding:14px 24px 20px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--rule)}
+.check code{font-family:var(--font-mono);background:#F1F2EE;border-radius:4px;padding:1px 6px}
+
+@media (prefers-reduced-motion:reduce){.hud{transition:none}}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hud,.review-top,.notes,dialog{display:none!important}
+  #deck{position:static!important;display:block!important;padding:0!important}
+  .pg{display:block!important;width:auto!important;break-after:page;page-break-after:always}
+  .frame{width:1920px!important;height:1080px!important;border-radius:0!important;box-shadow:none!important}
+  .slide{transform:none!important}
+}
+</style>
+</head>
+<body class="present">
+
+<main id="deck" aria-label="발표 슬라이드">
+
+  <div class="review-top">
+    <h1>Re:Work 발표 자료 · 전체 보기</h1>
+    슬라이드를 누르면 발표 화면으로 넘어갑니다. 구성은 <b>1. 사내 앱 플랫폼 소개 → 2. 현업 앱별 업무 개선 사례 → 3. 전사 확장(토스 사례 포함) 및 우려 사항 정리</b> 순서입니다.
+  </div>
+
+  <!-- 1 표지 -->
+  <section class="slide cover" id="s-cover" data-title="표지" data-speaker="2" data-secs="20">
+    <div class="cover-meta"><span data-t="project.event"></span><span data-t="project.date"></span></div>
+    <div>
+      <p class="cover-kicker" data-t="project.name"></p>
+      <h1>현업이 직접 만들어 쓰는<br>사내 업무 앱 플랫폼</h1>
+      <p class="cover-sub">오픈소스 ToolJet을 사내 환경에 맞게 커스텀해 AWS에 구축하고, 현업 담당자가 각자 업무 앱을 직접 만들어 실무를 개선했습니다.</p>
+    </div>
+    <ol class="cover-three">
+      <li>
+        <span class="c-part">PART 01 · 앱 플랫폼 소개</span>
+        <span class="c-title">사내 전용 앱 제작 환경</span>
+        <span class="c-desc">ToolJet 커스텀 · S3/gpt-6.2-sol 연동 · 통제된 MCP 제작</span>
+      </li>
+      <li>
+        <span class="c-part">PART 02 · 업무 개선 사례</span>
+        <span class="c-title">현업이 만든 실무 앱 3종</span>
+        <span class="c-desc">서비스/CRM 챗봇 · 구매·재고 관리 · 전사 업무 요청</span>
+      </li>
+      <li>
+        <span class="c-part">PART 03 · 확장 및 거버넌스</span>
+        <span class="c-title">전사 확장과 우려 사항 정리</span>
+        <span class="c-desc">IT 권한 통제·현업 자율 확장 · 토스 도입 사례 · 보안·비용</span>
+      </li>
+    </ol>
+    <div class="cover-foot"><div id="cover-team"></div></div>
+    <aside class="notes">단일 도구 1개를 만든 것이 아니라, 현업 비개발자가 직접 자기 업무 앱을 만들 수 있는 사내 플랫폼을 구축하고 실제 부서 업무 3가지를 개선한 결과와 전사 확장 방안을 말씀드리겠다고 시작합니다.</aside>
+  </section>
+
+  <!-- 2 Part 1-1: 앱 플랫폼 소개 (구조와 데이터 소스) -->
+  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 구조와 데이터 소스" data-speaker="2" data-secs="45">
+    <header>
+      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>구축 배경과 플랫폼 구조</p>
+      <h2>단발성 도구 대신, 현업이 직접 앱을 만드는 사내 플랫폼을 구축했습니다</h2>
+      <p class="lead">오픈소스 로우코드 플랫폼(ToolJet CE)을 사내용(<strong>THKC Tools</strong>)으로 커스텀해 AWS에 배포하고 필요한 데이터 소스를 연결했습니다.</p>
+    </header>
+    <div class="body">
+      <div class="arch-bar" role="group" aria-label="사내 앱 플랫폼 아키텍처 요약">
+        <div class="arch-node"><span class="arch-tag">접속 · 전송 보안</span><span class="arch-name">AWS CloudFront</span><span class="arch-sub">HTTPS 전용 · 웹/MCP 경로 분리</span></div>
+        <div class="arch-arr" aria-hidden="true">→</div>
+        <div class="arch-node"><span class="arch-tag">시범 서버 · 모니터링</span><span class="arch-name">EC2 t3.small · gp3 50GB</span><span class="arch-sub">직접 IP·SSH 차단 · CloudWatch Agent</span></div>
+        <div class="arch-arr" aria-hidden="true">↔</div>
+        <div class="arch-node"><span class="arch-tag">연결된 데이터 소스</span><span class="arch-name">내장 DB · S3 · gpt-6.2-sol</span><span class="arch-sub">다양한 커넥터 중 실무용 소스 연결 제공</span></div>
+        <div class="arch-arr" aria-hidden="true">↔</div>
+        <div class="arch-node"><span class="arch-tag">안전한 AI 제작 연결</span><span class="arch-name">MCP OAuth</span><span class="arch-sub">위임 인증 연결</span></div>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <span class="p-eyebrow">CUSTOM 01 · 사내 환경 최적화</span>
+          <h3>사내 전용 커스텀 및 한국어 패치</h3>
+          <ul>
+            <li><strong>THKC Tools</strong> 리브랜딩 및 기본 한국어 UI 적용</li>
+            <li>외부 원격 분석(<code>hub.tooljet.io</code>) 데이터 전송 완전 제거</li>
+            <li>워크스페이스·그룹·폴더·데이터소스 접근 권한 제어 활성화</li>
+            <li>실무 파일 호환을 위한 한글 CSV(UTF-8 BOM)·PDF 폰트 내장</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="p-eyebrow">DATA &amp; AI 02 · 데이터 소스와 통제된 제작</span>
+          <h3>데이터 소스 제공 및 AI 제작 지원</h3>
+          <ul>
+            <li>연결 가능한 다양한 데이터 소스 중 <strong>Amazon S3</strong>(퍼블릭 차단)와 <strong><code>gpt-6.2-sol</code> API</strong>를 데이터 소스로 연결해 제공</li>
+            <li>현업이 대화형 AI에 <strong>MCP OAuth</strong>를 연결해 앱을 제작할 수 있도록 지원</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="p-eyebrow">INFRA 03 · 시범 인프라 및 관측성</span>
+          <h3>구독료 0원, 실측 기반 인프라 운영</h3>
+          <ul>
+            <li>오픈소스 자체 구축으로 사용자 증가에 따른 <strong>인당 라이선스비 없음</strong></li>
+            <li><strong>CloudWatch Agent</strong>를 설치해 메모리·Swap·디스크 실사용률과 경보를 수집하며 실부하 기반 적정 스펙 산정</li>
+          </ul>
+          <div class="p-stat">현재 시범 서버 실측 <b id="plat-cost"></b><br><span>EC2 · EBS 50GB · IPv4 · CloudFront · S3 합산 (Cost Explorer 기준)</span></div>
+        </article>
+      </div>
+    </div>
+    <aside class="notes">오픈소스 ToolJet을 사내 환경에 맞게 커스텀해 AWS에 올리고, 연결 가능한 수많은 데이터 소스 중 우선 내장 DB·S3·gpt-6.2-sol API를 연결해 주었으며, 현업이 MCP OAuth로 앱을 제작할 수 있도록 구성했다는 점을 설명합니다.</aside>
+  </section>
+
+  <!-- 3 Part 1-2: 앱 플랫폼 소개 (현업이 얼마나 쉽게 개발했는지) -->
+  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식" data-speaker="2" data-secs="40">
+    <header>
+      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>비개발자 현업의 앱 제작 경험</p>
+      <h2>코딩이나 DB 문법을 몰라도, 현업이 평소 말로 업무 앱을 만들고 바로 고칩니다</h2>
+      <p class="lead">IT가 데이터 소스만 미리 연결해 두면, 화면 배치부터 데이터 연결·수정까지 비개발자가 대화만으로 완성합니다.</p>
+    </header>
+    <div class="body">
+      <ol class="flow">
+        <li class="step"><span class="who">현업 담당자</span><h3>평소 말로 화면 요청</h3><p>“재고 엑셀 올리면 납기랑 비교해서 발주 필요한 품목만 보여줘”처럼 설명합니다</p></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li class="step ai"><span class="who">AI + MCP OAuth</span><h3>화면·데이터 자동 연결</h3><p>플랫폼에 연결된 DB, S3, <code>gpt-6.2-sol</code> API를 조합해 표·입력폼·계산식을 만듭니다</p></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li class="step ai"><span class="who">AI 자동 점검</span><h3>직접 열어 동작 확인</h3><p>브라우저로 앱을 직접 열어 버튼을 눌러 보고 오류가 있으면 스스로 수정합니다</p></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li class="step"><span class="who">현업 담당자</span><h3>써 보며 한 줄로 개선</h3><p>“판정 사유 열도 옆에 띄워 줘”처럼 실무에 써 보며 그 자리에서 바로 고칩니다</p></li>
+      </ol>
+      <p class="again">기획서 작성 · 개발 대기 · 배포 요청 없이 현업에서 즉시 반복 개선</p>
+      <div class="ease-grid">
+        <article class="ease-card">
+          <span class="ease-k">EASE 01 · 기술 장벽 제거</span>
+          <h4>코딩 · SQL · 서버 배포 작업 제로</h4>
+          <p>프론트엔드 코드나 복잡한 쿼리를 직접 짜지 않고, 완성 즉시 사내 웹 주소로 동료들과 함께 씁니다.</p>
+        </article>
+        <article class="ease-card">
+          <span class="ease-k">EASE 02 · 준비된 블록 조합</span>
+          <h4>연결된 데이터 소스를 바로 호출</h4>
+          <p>API 키 관리나 스토리지 설정을 고민할 필요 없이, IT가 연결해 둔 S3와 AI 모델을 말로 불러다 씁니다.</p>
+        </article>
+        <article class="ease-card">
+          <span class="ease-k">EASE 03 · 현업 검증 완료</span>
+          <h4>비개발자 2명이 복합 앱 3종 직접 완성</h4>
+          <p>단순 입력폼 수준을 넘어 4,012행 지식 챗봇, 588품목 발주 판정 앱, 8개 화면 협업 앱까지 직접 구현했습니다.</p>
+        </article>
+      </div>
+    </div>
+    <aside class="notes">현업 담당자가 얼마나 쉽게 앱을 만들 수 있었는지만 강조합니다. 데이터 소스가 이미 연결되어 있으니 코딩을 전혀 몰라도 말로 요청하고 바로 고쳐 쓸 수 있었다는 점을 짚고 사례 발표로 넘깁니다.</aside>
+  </section>
+
+  <!-- 4 Part 2-1: 사례 1 (서비스/CRM 업무 챗봇) -->
+  <section class="slide" id="s-case-crm" data-title="2. 사례 1 · 서비스/CRM 업무 챗봇" data-speaker="0" data-secs="55">
+    <header>
+      <p class="kicker"><b>02 · 업무 개선 사례 1</b>서비스/CRM운영팀 · 서비스/CRM 업무 챗봇</p>
+      <h2>자료 6종에 흩어진 문의 응대를 챗봇 질문 한 줄로 바꿨습니다</h2>
+    </header>
+    <div class="body">
+      <div class="case">
+        <figure class="shot">
+          <img src="assets/find-chat.png" alt="서비스/CRM 업무 챗봇 화면. SPORTY 반품비를 묻자 택배사별 금액을 답하고, 이어서 대신택배 금액을 묻자 제품명을 다시 말하지 않아도 답한다." width="1396" height="912">
+          <figcaption>실제 운영 화면 · 이전 질문의 제품 맥락을 기억해 후속 질문에 바로 답합니다</figcaption>
+        </figure>
+        <div>
+          <div class="maker-row">
+            <p class="maker" data-maker="0"></p>
+            <span class="pool-chip" data-t="tools.crm.poolRef"></span>
+          </div>
+          <p class="before-box"><b>기존 불편</b>반품비·제조사 AS 주소·부품 단가·바코드 이력이 자료 <strong data-v="tools.crm.sources" data-unit="종"></strong>(<strong data-v="tools.crm.rows" data-fmt="approx" data-unit="행"></strong>)에 흩어져 문의마다 파일을 일일이 열어야 했습니다.</p>
+          <ul class="points">
+            <li>매입처, 제조사 AS 접수처, 택배사별 반품비, 부품 단가, 바코드 이력을 한 화면에서 질의응답합니다</li>
+            <li>등록된 기준자료에 있는 내용만 답하고, 근거가 없으면 임의로 추측하지 않고 못 찾았다고 안내합니다</li>
+            <li>한글로 ‘렛츠플라이’라고 물어도 자료에 적힌 영문 품목명 ‘Lets Fly’를 정확히 찾아 매칭합니다</li>
+          </ul>
+          <div class="tiles">
+            <div class="tile"><div><div class="t-label">문의 1건의 답을 확인하는 시간</div><div class="t-note">실제 문의 <span data-v="tools.crm.sample" data-unit="건"></span>을 기존 방식과 챗봇으로 비교 측정</div></div><div class="t-value" id="crm-ba"></div></div>
+            <div class="tile"><div><div class="t-label">부서 실사용 현황</div><div class="t-note">실사용자 <span data-v="tools.crm.users" data-unit="명"></span></div></div><div class="t-value"><span data-v="tools.crm.uses" data-unit="건"></span></div></div>
+            <div class="tile"><div><div class="t-label">원본 자료 대조 정확도</div><div class="t-note">실제 질문의 답변을 원본 엑셀 6종과 전수 대조</div></div><div class="t-value" id="crm-acc"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">만든 김해인 님이 직접 발표합니다. 기존에 엑셀 6개를 번갈아 열며 반품비와 AS 주소를 찾던 불편과, 직접 자료 규칙을 잡아 만든 챗봇으로 어떻게 달라졌는지를 설명합니다.</aside>
+  </section>
+
+  <!-- 5 Part 2-2: 사례 2 (구매 발주·입고·재고 관리) -->
+  <section class="slide" id="s-case-purchase" data-title="2. 사례 2 · 구매 발주·입고·재고 관리" data-speaker="1" data-secs="55">
+    <header>
+      <p class="kicker"><b>02 · 업무 개선 사례 2</b>복지용구운영팀 · 구매 발주·입고·재고 관리</p>
+      <h2>588개 품목의 수작업 발주 계산과 입고 추적을 한 앱에 모았습니다</h2>
+    </header>
+    <div class="body">
+      <div class="case">
+        <figure class="shot">
+          <img src="assets/calc-status.png" alt="구매 현황 화면. 발주가 필요한 품목 88개가 예상 소진일, 발주 참고 수량, 판정 사유와 함께 나열되어 있다." width="2159" height="1211">
+          <figcaption>실제 운영 화면 · 대외비 보호를 위해 제조사와 품목명은 마스킹했습니다</figcaption>
+        </figure>
+        <div>
+          <div class="maker-row">
+            <p class="maker" data-maker="1"></p>
+            <span class="pool-chip" data-t="tools.purchase.poolRef"></span>
+          </div>
+          <p class="before-box"><b>기존 불편</b><strong data-v="tools.purchase.items" data-unit="개"></strong> 품목의 최근 출고량·최소주문수량·납기·안전재고를 사람이 엑셀로 직접 계산해 발주하고 입고 일정을 따로 챙겨야 했습니다.</p>
+          <ul class="points">
+            <li>재고 엑셀을 올리면 월평균 판매량과 제조사별 납기를 반영해 예상 소진일을 자동 계산합니다</li>
+            <li>발주가 시급한 품목만 자동 선별하고 ‘소진까지 -4일 &lt; 납기 25일’처럼 판정 근거와 참고 수량을 함께 제시합니다</li>
+            <li>검토에서 끝나지 않고 실제 발주 등록부터 부분 입고·미입고 현황까지 하나의 앱에서 이어서 관리합니다</li>
+          </ul>
+          <div class="tiles">
+            <div class="tile"><div><div class="t-label">발주 검토 1회에 드는 시간</div><div class="t-note">발주 검토 <span data-v="tools.purchase.sample" data-unit="회"></span> 전·후 비교 측정</div></div><div class="t-value" id="purchase-ba"></div></div>
+            <div class="tile"><div><div class="t-label">발주 필요 품목 자동 선별</div><div class="t-note">전체 <span data-v="tools.purchase.items" data-unit="개"></span> 품목 중 · 재고 기준일 <span data-t="tools.purchase.stockDate"></span></div></div><div class="t-value"><span data-v="tools.purchase.flagged" data-unit="개"></span></div></div>
+            <div class="tile"><div><div class="t-label">앱으로 등록·관리한 실제 발주</div><div class="t-note">발주 등록 → 입고 예정 → 미입고 추적</div></div><div class="t-value"><span data-v="tools.purchase.orders" data-unit="건"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">박채연 님이 발표합니다. 588개 품목을 일일이 수작업으로 보던 일을 앱의 판정 사유 열 하나로 줄이고, 입고·미입고 관리까지 연결한 점을 강조합니다.</aside>
+  </section>
+
+  <!-- 6 Part 2-3: 사례 3 (전사 업무 요청·협업 관리) -->
+  <section class="slide" id="s-case-collab" data-title="2. 사례 3 · 전사 업무 요청·협업 관리" data-speaker="1" data-secs="55">
+    <header>
+      <p class="kicker"><b>02 · 업무 개선 사례 3</b>부서 간 협업 · 전사 업무 요청·협업 관리</p>
+      <h2>메신저에 흩어지던 부서 간 요청을 추적하고, 답변은 사내 지식으로 쌓습니다</h2>
+    </header>
+    <div class="body">
+      <div class="case">
+        <figure class="shot">
+          <img src="assets/track-request.png" alt="업무 요청 등록 화면. 재입고 일정 확인 요청을 적자 오른쪽 AI 도우미가 요청 요약, 추천 업무 유형, 추천 담당 부서를 판단 근거와 함께 보여 준다." width="2340" height="1500">
+          <figcaption>실제 운영 화면 · AI가 업무 유형과 담당 부서를 근거와 함께 제안하고 사람이 확인 후 반영합니다</figcaption>
+        </figure>
+        <div>
+          <div class="maker-row">
+            <p class="maker" data-maker="1"></p>
+            <span class="pool-chip" data-t="tools.collab.poolRef"></span>
+          </div>
+          <p class="before-box"><b>기존 불편</b>부서 간 요청이 전화·메신저에 흩어져 담당자와 지연 건을 매번 다시 물어야 하고, 처리 결과가 개인 기억에만 남아 같은 문의가 반복됐습니다.</p>
+          <ul class="points">
+            <li>요청 내용을 적으면 AI가 핵심 요약, 업무 유형, 담당 부서를 추천하고 희망일 경과 건은 지연 목록에 자동 집계합니다</li>
+            <li>처리가 끝난 답변은 AI가 지식 초안으로 정리하며, 검토·승인을 거친 내용만 사내 지식 검색에 공개됩니다</li>
+          </ul>
+          <ol class="loop" aria-label="요청이 사내 지식으로 축적되는 흐름">
+            <li>업무 요청</li><li class="arrow" aria-hidden="true">→</li>
+            <li>담당 처리</li><li class="arrow" aria-hidden="true">→</li>
+            <li class="ai">AI 지식 초안</li><li class="arrow" aria-hidden="true">→</li>
+            <li>검토·승인</li><li class="arrow" aria-hidden="true">→</li>
+            <li>재검색 활용</li>
+          </ol>
+          <div class="tiles">
+            <div class="tile"><div><div class="t-label">요청 1건의 진행 상황을 확인하는 시간</div><div class="t-note">실제 요청 <span data-v="tools.collab.sample" data-unit="건"></span> 전·후 비교 측정</div></div><div class="t-value" id="collab-ba"></div></div>
+            <div class="tile"><div><div class="t-label">등록된 부서 간 실제 요청</div><div class="t-note">참여 부서 <span data-v="tools.collab.depts" data-unit="개"></span> · 첫 응답 평균 <span data-v="tools.collab.firstReply"></span></div></div><div class="t-value"><span data-v="tools.collab.requests" data-unit="건"></span></div></div>
+            <div class="tile"><div><div class="t-label">승인 완료된 사내 지식</div><div class="t-note">요청·지연·지식 관리까지 총 8개 화면 운영</div></div><div class="t-value"><span data-v="tools.collab.knowledge" data-unit="건"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">요청 추적과 지연 관리뿐 아니라, 처리 결과가 승인 절차를 거쳐 사내 지식 베이스로 자동 축적되는 선순환 구조를 짚습니다.</aside>
+  </section>
+
+  <!-- 7 Part 2-4: 실사용 화면 시연 -->
+  <section class="slide" id="s-demo" data-title="2. 실사용 화면 시연" data-speaker="0" data-secs="90">
+    <header>
+      <p class="kicker"><b>02 · 업무 개선 사례</b>실사용 화면 시연</p>
+      <h2>현재 부서에서 쓰고 있는 세 가지 앱을 그대로 시연합니다</h2>
+    </header>
+    <div class="body">
+      <div class="three">
+        <article class="pain demo-step">
+          <div>
+            <span class="n">APP 01 · 서비스/CRM운영팀</span>
+            <h3>서비스/CRM 업무 챗봇</h3>
+            <span class="owner-note" data-owner-note="0"></span>
+          </div>
+          <p>실제 들어온 제품 반품비 문의를 묻고, 제품명 없이 택배사 조건만 바꿔 연속 질문합니다.</p>
+          <div class="say"><span>시연 입력</span><q>SPORTY 반품비 알려줘</q><q>대신택배로 보내면 얼마야?</q></div>
+        </article>
+        <article class="pain demo-step">
+          <div>
+            <span class="n">APP 02 · 복지용구운영팀</span>
+            <h3>구매 발주·입고·재고 관리</h3>
+            <span class="owner-note" data-owner-note="1"></span>
+          </div>
+          <p>588개 품목 중 발주가 필요한 88개 선별 결과와 품목별 판정 사유·발주 연동 화면을 확인합니다.</p>
+          <div class="say"><span>시연 흐름</span><q>구매 현황 → 소진일·납기 판정 사유 → 발주 관리</q></div>
+        </article>
+        <article class="pain demo-step">
+          <div>
+            <span class="n">APP 03 · 부서 간 협업</span>
+            <h3>전사 업무 요청·협업 관리</h3>
+            <span class="owner-note" data-owner-note="1"></span>
+          </div>
+          <p>협업 요청을 입력해 AI 담당 부서 추천을 확인하고, 지연 목록과 지식 승인 대기 화면을 확인합니다.</p>
+          <div class="say"><span>시연 흐름</span><q>요청 등록·AI 추천 → 지연 목록 → 지식 승인</q></div>
+        </article>
+      </div>
+    </div>
+    <aside class="notes">챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고 실제 운영 중인 앱을 직접 시연합니다.</aside>
+  </section>
+
+  <!-- 8 Part 2-5: 업무 개선 성과 종합 -->
+  <section class="slide" id="s-impact" data-title="2. 업무 개선 성과 종합" data-speaker="2" data-secs="45">
+    <header>
+      <p class="kicker"><b>02 · 업무 개선 사례</b>정량·정성 성과 종합</p>
+      <h2>세 가지 앱의 실사용 기록과 월간 업무 절감 시간입니다</h2>
+    </header>
+    <div class="body">
+      <div class="impact-wrap">
+        <div>
+          <table class="impact-table">
+            <thead>
+              <tr>
+                <th scope="col">업무 앱 · 부서</th>
+                <th scope="col">건당 처리 시간 (전 → 후)</th>
+                <th scope="col">월 절감 시간</th>
+                <th scope="col">실사용 현황 · 적용 수준</th>
+              </tr>
+            </thead>
+            <tbody id="impact-rows"></tbody>
+          </table>
+          <p class="fx-note"><code>월 절감 시간 = (도입 전 − 도입 후) × 월간 처리 건수</code> · 동일 실무 표본을 두 방식으로 처리하며 초시계로 실측했습니다. 측정 기간 <span data-v="project.measurePeriod" data-tbd="측정 예정"></span></p>
+        </div>
+        <div>
+          <div class="hero">
+            <div class="hero-label">세 가지 앱 합산 월간 절감</div>
+            <div class="hero-value" id="hero-total"></div>
+          </div>
+          <p class="side-h">정량 시간 외 개선 효과 <span class="pill">정성 효과</span></p>
+          <ul class="plain" id="expected"></ul>
+          <p class="side-h">실무 적용 시기</p>
+          <ul class="timing" id="timing"></ul>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">세 가지 앱의 전·후 시간, 월간 절감 시간, 실사용 건수, 적용 수준을 이 한 장에서 요약하고 Part 3(전사 확장 방안)로 넘어갑니다.</aside>
+  </section>
+
+  <!-- 9 Part 3-1: 사내 전반 확장 방안 (IT 통제 · 현업 자율) -->
+  <section class="slide" id="s-expansion" data-title="3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)" data-speaker="2" data-secs="50">
+    <header>
+      <p class="kicker"><b>03 · 사내 전반 확장 및 우려 사항</b>전사 확장 및 IT센터 협업 구조</p>
+      <h2>IT센터는 데이터 소스와 권한만 통제하고, 현업은 스스로 앱을 만듭니다</h2>
+      <p class="lead">데이터 소스만 안전하게 등록해 주면 비개발자가 쉽게 앱을 만들 수 있어, IT센터 인력 투입을 최소화하며 전사로 확장할 수 있습니다.</p>
+    </header>
+    <div class="body">
+      <div class="gov-split" role="group" aria-label="IT센터와 현업 부서의 역할 분담">
+        <div class="gov-box">
+          <span class="gov-role">IT센터 역할 · 최소 투입으로 핵심 통제</span>
+          <strong>데이터 소스 등록 · 권한 부여 · 전용 API 제공</strong>
+          <span>부서 워크스페이스 분리, DB 읽기 전용 View·전용 API·알림 커넥터 연결 및 보안 관리</span>
+        </div>
+        <div class="gov-mid" aria-hidden="true">⇄</div>
+        <div class="gov-box">
+          <span class="gov-role">현업 부서 역할 · 개발 대기 없는 자율 제작</span>
+          <strong>지정 빌더가 화면·로직 제작 · 부서원은 즉시 사용</strong>
+          <span>연결된 데이터 소스를 조합해 원하는 업무 앱을 직접 만들고 실무 변화에 맞춰 즉시 수정</span>
+        </div>
+      </div>
+      <div class="exp-grid">
+        <article class="exp-card">
+          <span class="exp-k">GOVERNANCE 01 · 공간 및 역할 분리</span>
+          <h3>부서별 워크스페이스 분리 · 빌더 권한 차등</h3>
+          <p>부서마다 독립된 워크스페이스를 만들어 앱과 데이터를 격리합니다. <strong>일부 지정 담당자에게만 ‘빌더(개발) 권한’</strong>을 부여하고, 일반 구성원은 배포된 앱을 <strong>‘실행(사용)만’</strong> 하도록 분리합니다.</p>
+        </article>
+        <article class="exp-card">
+          <span class="exp-k">DATA 02 · 안전한 사내 DB 조회</span>
+          <h3>타 부서 공개 가능 View 전용 DB 권한 제공</h3>
+          <p>사내 운영 DB 원본을 직접 열지 않고, <strong>공개 가능한 범위만 추린 읽기 전용 View 권한</strong>만 데이터 소스로 등록해 원본 데이터 훼손·유출 위험 없이 실시간 조회 앱을 만듭니다.</p>
+        </article>
+        <article class="exp-card accent-top">
+          <span class="exp-k">API 03 · IT센터 개발 공수 최소화</span>
+          <h3>완성된 화면 공유 + 사내 데이터 반영 전용 API</h3>
+          <p>사내 데이터 변경 등 IT센터 도움이 꼭 필요한 기능은 <strong>현업이 먼저 완성한 화면을 함께 전달해 요구사항을 명확히 소통</strong>하고, IT센터는 <strong>안전한 전용 API만 만들어 연결</strong>해 줍니다.</p>
+        </article>
+        <article class="exp-card accent-top">
+          <span class="exp-k">CONNECTOR 04 · 손쉬운 기능 확장</span>
+          <h3>Slack 메시지 알림 등 다양한 데이터 소스 연동</h3>
+          <p>현재 연결한 S3·<code>gpt-6.2-sol</code> API처럼 <strong>Slack 메시지 알림</strong>, 사내 문서·외부 서비스 등 데이터 소스만 추가 등록하면 비개발자가 알림·자동화 기능까지 즉시 확장합니다.</p>
+        </article>
+      </div>
+    </div>
+    <aside class="notes">핵심은 ‘IT센터 인력 도움을 최소화하면서 현업 비개발자가 안전하게 원하는 앱을 만드는 구조’입니다. 부서별 워크스페이스와 빌더 권한 분리, 공개 View 전용 DB 권한, 완성된 화면 기반 전용 API 협업, Slack 알림 연동을 차례로 짚습니다.</aside>
+  </section>
+
+  <!-- 10 Part 3-2: 외부 도입 검증 사례 (Toss Social Proof) -->
+  <section class="slide" id="s-toss" data-title="3. 외부 도입 검증 · 토스(Toss) 사례" data-speaker="2" data-secs="30">
+    <header>
+      <p class="kicker"><b>03 · 사내 전반 확장 및 우려 사항</b>외부 도입 검증 사례 (Social Proof)</p>
+      <h2>토스(Toss) 역시 동일한 오픈소스(ToolJet)로 전사 사내 도구를 확장했습니다</h2>
+      <p class="lead">중앙 개발팀의 병목을 줄이고 부서별 실무 도구를 빠르게 보급하기 위해 국내 대규모 조직에서 이미 장기간 검증된 플랫폼입니다.</p>
+    </header>
+    <div class="body">
+      <div class="proof-stats" id="toss-stats"></div>
+      <div class="proof-compare">
+        <article class="pc-card">
+          <span class="pc-tag">TOSS CASE · 토스의 도입 배경과 성과</span>
+          <h3>프론트엔드 대기열과 상용 툴 비용을 동시에 해결</h3>
+          <ul>
+            <li>어드민·백오피스 요청마다 프론트엔드 인력이 묶이고, Retool 등 상용 SaaS는 인당 비용이 높아 ToolJet 도입</li>
+            <li><strong>6개 부서</strong>가 중앙 개발팀 대기 없이 자체적으로 사내 도구를 제작·운영</li>
+            <li>몇 주씩 걸리던 단기 실무 앱을 <strong>몇 시간~며칠 만에 배포</strong>하며 3년 이상 전사 정착</li>
+          </ul>
+        </article>
+        <article class="pc-card ours">
+          <span class="pc-tag">OUR APPROACH · 우리 회사의 한 단계 더 나아간 적용</span>
+          <h3>검증된 플랫폼 + MCP AI 제작으로 비개발자까지 확장</h3>
+          <ul>
+            <li>토스는 백엔드 개발자 중심 UI 제작에 활용했으나, 우리는 <strong>MCP OAuth 기반 AI 제작</strong>을 결합해 <strong>현업 비개발자</strong>가 직접 제작</li>
+            <li>IT센터는 데이터 소스와 권한 통제에만 집중</li>
+            <li>이미 검증된 엔터프라이즈급 플랫폼 위에서 개발 인력 병목 없이 사내 도구를 자급자족</li>
+          </ul>
+        </article>
+      </div>
+      <p class="proof-src">출처: ToolJet 공식 고객 사례 — How Toss helped 6 departments and saved 10 frontend dev cycles using ToolJet (tooljet.com/case-study/toss)</p>
+    </div>
+    <aside class="notes">‘이 오픈소스를 전사로 넓혀도 괜찮을까?’라는 의문에 대한 검증 사례입니다. 토스도 같은 ToolJet으로 6개 부서에서 300개 넘는 사내 앱을 만들어 프론트엔드 10명분 공수를 아꼈고, 우리는 여기에 AI 제작까지 붙여 비개발자 현업이 직접 만든다는 점을 짚습니다.</aside>
+  </section>
+
+  <!-- 11 Part 3-3: 우려 사항 정리 (보안, 적정 스펙/비용, 운영/라이선스) -->
+  <section class="slide" id="s-concerns" data-title="3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)" data-speaker="2" data-secs="45">
+    <header>
+      <p class="kicker"><b>03 · 사내 전반 확장 및 우려 사항</b>리스크 점검 및 대응 기준</p>
+      <h2>전사 확장 시 우려되는 보안·인프라 비용·운영 기준을 정리했습니다</h2>
+    </header>
+    <div class="body">
+      <div class="concerns-three">
+        <article class="c3-card">
+          <span class="c3-tag">CONCERN 01 · 보안 및 데이터 통제</span>
+          <h3>네트워크·DB 권한 격리</h3>
+          <div class="c3-block">
+            <span class="c-badge now">현재 적용</span>
+            <p><strong>CloudFront HTTPS</strong> 전용 인입(EC2 직접 IP·SSH 차단), S3 퍼블릭 전면 차단, 외부 텔레메트리 제거</p>
+          </div>
+          <div class="c3-block plan">
+            <span class="c-badge plan">확장 보완</span>
+            <p>사내 IP에서만 접근 가능하도록 제한, 사내 DB는 공개 View·전용 API만 허용, SSO 연동(네이버웍스 혹은 아마란스 10)</p>
+          </div>
+        </article>
+
+        <article class="c3-card">
+          <span class="c3-tag">CONCERN 02 · 적정 스펙 및 비용</span>
+          <h3>모니터링 실측 기반 스펙 산정 및 비용 관리</h3>
+          <div class="c3-block">
+            <span class="c-badge now">현재 적용</span>
+            <p>오픈소스 자체 구축으로 <strong>인당 라이선스비 0원</strong>. 시범 서버 실측 <strong id="concern-aws-cost"></strong> + <code>gpt-6.2-sol</code> API <span id="concern-ai-cost"></span>. <strong>CloudWatch Agent</strong>(메모리·Swap·디스크·경보) 실시간 수집 가동</p>
+          </div>
+          <div class="c3-block plan">
+            <span class="c-badge plan">확장 보완</span>
+            <p>추측이 아닌 시범 운영 기간의 <strong>CloudWatch 실측 메모리·디스크 피크치</strong>를 근거로 전사 확장 적정 스펙(Right-sizing)·DB 분리 사양을 산정하고 부서별 AI API 한도 적용</p>
+          </div>
+        </article>
+
+        <article class="c3-card">
+          <span class="c3-tag">CONCERN 03 · 운영 주체 및 라이선스</span>
+          <h3>현업·IT 역할 분담 및 오픈소스 적법성</h3>
+          <div class="c3-block">
+            <span class="c-badge now">현재 적용</span>
+            <p><strong>화면·업무 규칙 수정은 현업 빌더</strong>가 직접 처리하고, <strong>AWS 인프라·데이터 소스 권한 등록은 IT 센터</strong>가 전담 운영. <span data-v="license.note" data-tbd="라이선스 확인 예정"></span></p>
+          </div>
+          <div class="c3-block plan">
+            <span class="c-badge plan">확장 보완</span>
+            <p>신규 데이터 소스 등록 보안 체크리스트 및 부서별 빌더 권한 부여·운영 가이드라인 표준화</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <aside class="notes">심사위원이 우려할 보안(네트워크·권한), 스펙·비용(인당 구독료 0원 + CloudWatch Agent 실측 기반 적정 스펙 산정), 운영 주체·AGPL-3.0 라이선스 세 가지를 명확히 짚어 해소합니다.</aside>
+  </section>
+
+  <!-- 12 팀 역할 -->
+  <section class="slide" id="s-team" data-title="팀 역할 (3개 부서 협업)" data-speaker="2" data-secs="25">
+    <header>
+      <p class="kicker"><b>04 · 팀 구성</b>다부서 프로젝트 협업 R&amp;R</p>
+      <h2>플랫폼·데이터 소스 구축부터 현업 앱 제작·검증까지 역할을 나눴습니다</h2>
+    </header>
+    <div class="body"><div class="team" id="team"></div></div>
+    <aside class="notes">다부서 협업 가점의 근거입니다. 플랫폼과 데이터 소스를 준비한 역할과 실제 현업 앱 3종을 직접 만든 두 부서 담당자의 기여를 짚습니다.</aside>
+  </section>
+
+  <!-- 13 마무리 -->
+  <section class="slide cover close" id="s-close" data-title="마무리" data-speaker="2" data-secs="20">
+    <div class="cover-meta"><span data-t="project.event"></span><span>감사합니다 · 질문을 받겠습니다</span></div>
+    <h1>일회성 AI 체험이 아니라,<br>현업이 직접 도구를 만드는 기반을 세웠습니다</h1>
+    <ol class="next" id="next"></ol>
+    <aside class="notes">플랫폼 구축 → 3개 실무 앱 증명 → IT 최소 개입·현업 자율 전사 확장 세 줄로 마무리하고 질문을 받습니다.</aside>
+  </section>
+
+</main>
+
+<div class="hud" id="hud" role="toolbar" aria-label="슬라이드 조작">
+  <button type="button" id="btn-prev" aria-label="이전 슬라이드">←</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button type="button" id="btn-next" aria-label="다음 슬라이드">→</button>
+  <span class="sep"></span>
+  <button type="button" id="btn-all">전체 보기</button>
+  <button type="button" id="btn-full">전체 화면</button>
+  <span class="sep sep-check"></span>
+  <button type="button" id="btn-check">발표 전 점검 <span class="n" id="check-n">0</span></button>
+</div>
+
+<dialog class="check" id="check" closedby="any" aria-labelledby="check-title">
+  <header>
+    <h1 id="check-title">발표 전 점검</h1>
+    <form method="dialog"><button type="submit" class="x" autofocus>닫기</button></form>
+  </header>
+  <div id="check-body"></div>
+  <footer>값은 <code>data.js</code> 에서 고칩니다. 화면 캡처는 <code>assets</code> 폴더의 같은 이름 파일을 바꿔 넣습니다.</footer>
+</dialog>
+
+<noscript><p style="color:#fff;padding:24px">이 발표 자료는 자바스크립트를 켜야 숫자가 채워집니다.</p></noscript>
+
+<script src="data.js"></script>
+<script src="fields.js"></script>
+<script>
+(function () {
+  "use strict";
+  const D = window.DECK;
+  const FIELDS = window.FIELDS || [];
+  const CONFIRMS = window.CONFIRMS || [];
+  if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p style="color:#fff;padding:24px">data.js 를 불러오지 못했습니다.</p>'); return; }
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const get = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), D);
+  const isNum = (v) => typeof v === "number" && isFinite(v);
+  const nf = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1 });
+  const num = (v) => nf.format(v);
+  const tbd = (label) => `<span class="tbd">${esc(label || "측정 예정")}</span>`;
+  const unit = (u) => (u ? `<span class="unit">${esc(u)}</span>` : "");
+  const qty = (q) => (q && isNum(q.value) ? num(q.value) + unit(q.unit) : tbd());
+  const val = (v, u, label) => (isNum(v) ? num(v) + unit(u) : typeof v === "string" && v ? esc(v) : tbd(label));
+
+  const TOOLS = ["crm", "purchase", "collab"];
+  const PER = { crm: "건", purchase: "회", collab: "건" };
+  const STAGES = ["아이디어", "Prototype", "사용가능", "적용중"];
+  const TIMING = ["즉시 적용", "단기 보완", "추가 개발", "중장기"];
+  const SEC = { "초": 1, "분": 60, "시간": 3600 };
+  const toSec = (q) => (q && isNum(q.value) && SEC[q.unit] ? q.value * SEC[q.unit] : null);
+  const hours = (h) => (h >= 10 ? Math.round(h) : Math.round(h * 10) / 10);
+  const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+  const DOWN = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg>';
+
+  /* ── 절감 시간 계산 ── */
+  const derived = {};
+  let total = 0, complete = true;
+  TOOLS.forEach((k) => {
+    const t = D.tools[k], b = toSec(t.before), a = toSec(t.after), d = (derived[k] = {});
+    d.w = b && a != null ? Math.max(a / b, 0.012) : null;
+    d.cut = b && a != null && a < b ? Math.round((1 - a / b) * 100) : null;
+    d.saved = b != null && a != null && isNum(t.perMonth) ? hours(Math.max(0, (b - a) * t.perMonth) / 3600) : null;
+    if (d.saved == null) complete = false; else total += d.saved;
+  });
+  derived.total = complete ? Math.round(total * 10) / 10 : null;
+
+  /* ── 글자·값 바인딩 ── */
+  $$("[data-t]").forEach((el) => { const v = get(el.dataset.t); el.textContent = v == null ? "" : String(v); });
+  $$("[data-v]").forEach((el) => {
+    const v = get(el.dataset.v), ds = el.dataset;
+    if (v && typeof v === "object" && "value" in v) { el.innerHTML = qty(v); return; }
+    if (typeof v === "boolean") { el.textContent = v ? ds.true || "" : ds.false || ""; return; }
+    const lead = "join" in ds ? " " : "";
+    if (isNum(v) && ds.fmt === "approx") { el.innerHTML = "약 " + num(Math.round(v / 1000) * 1000) + unit(ds.unit); return; }
+    if (isNum(v) && ds.fmt === "won") { el.innerHTML = "약 " + num(v) + unit("원"); return; }
+    el.innerHTML = lead + val(v, ds.unit, ds.tbd);
+  });
+  $$(".before-box .unit, .t-note .unit, .plain .unit, .c3-block .unit").forEach((u) => { u.style.fontSize = "1em"; u.style.fontWeight = "inherit"; u.style.marginLeft = "0"; });
+
+  const person = (i) => D.team[i] || { name: "", dept: "" };
+  const who = (i) => { const p = person(i); return esc(p.name) + (p.dept ? ` · ${esc(p.dept)}` : ""); };
+
+  /* ── 플랫폼·비용 표시 ── */
+  const P = D.platform || {};
+  const awsCostStr = isNum(P.awsMonthlyKrw)
+    ? `월 약 ${num(P.awsMonthlyKrw)}원 ($${num(P.awsMonthlyUsd)})`
+    : "집계 예정";
+  if ($("#plat-cost")) $("#plat-cost").textContent = awsCostStr;
+  if ($("#concern-aws-cost")) $("#concern-aws-cost").textContent = awsCostStr;
+
+  const aiMonthly = D.cost && D.cost.aiMonthly;
+  const aiCostHtml = isNum(aiMonthly)
+    ? `<strong>월 약 ${num(aiMonthly)}원</strong> (합산 월 약 ${num((P.awsMonthlyKrw || 0) + aiMonthly)}원)`
+    : tbd("청구액 집계 예정");
+  if ($("#concern-ai-cost")) $("#concern-ai-cost").innerHTML = aiCostHtml;
+
+  /* ── 표지 ── */
+  $("#cover-team").innerHTML = D.team.map((p) => esc(p.name) + (p.dept ? ` <span style="color:#98A1AE">${esc(p.dept)}</span>` : "")).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+
+  /* ── 사례 슬라이드 ── */
+  const short = (k) => {
+    const t = D.tools[k];
+    return toSec(t.before) != null && toSec(t.after) != null
+      ? `${num(t.before.value)}${unit(t.before.unit)}<span class="unit" style="margin:0 .25em">→</span>${num(t.after.value)}${unit(t.after.unit)}`
+      : tbd();
+  };
+  TOOLS.forEach((k) => { const el = $("#" + k + "-ba"); if (el) el.innerHTML = short(k); });
+  (function () {
+    const t = D.tools.crm;
+    $("#crm-acc").innerHTML = isNum(t.checked) && isNum(t.correct) && t.checked > 0
+      ? `${num(t.correct)}<span class="unit"> / ${num(t.checked)}건</span>`
+      : tbd();
+  })();
+  $$("[data-maker]").forEach((el) => {
+    const p = person(+el.dataset.maker);
+    el.innerHTML = `<span>만든 사람</span><strong>${esc(p.name)}</strong>${p.dept ? `<em>${esc(p.dept)}</em>` : ""}`;
+  });
+  $$("[data-owner-note]").forEach((el) => {
+    el.textContent = "제작·시연: " + who(+el.dataset.ownerNote);
+  });
+
+  /* ── 성과 종합 표 ── */
+  function beforeAfter(k) {
+    const t = D.tools[k], d = derived[k];
+    const line = (label, cls, w, q, extra) => `<div class="ba-line"><span class="ba-k">${label}</span><span class="ba-plot"><span class="ba-bar ${cls}" style="--w:${w}"></span><span class="ba-val">${qty(q)}</span>${extra || ""}</span></div>`;
+    const ready = d.w != null;
+    const chip = d.cut != null ? `<span class="delta">${DOWN}${d.cut}%<span class="sr"> 단축</span></span>` : "";
+    return line("전", ready ? "before" : "pending", ready ? 1 : 0.85, t.before) +
+      line("후", ready ? "after" : "pending", ready ? d.w : 0.3, t.after, chip);
+  }
+  const usage = {
+    crm: (t) => (isNum(t.users) && isNum(t.uses) ? `<strong>${num(t.users)}명</strong> · 질문 <strong>${num(t.uses)}건</strong>` : tbd("사용 기록 집계 예정")) + `<small>기준자료 ${num(t.sources)}종 (${num(t.rows)}행) 연동</small>`,
+    purchase: (t) => (isNum(t.orders) ? `실제 발주 <strong>${num(t.orders)}건</strong> 등록` : tbd("사용 기록 집계 예정")) + `<small>${num(t.items)}품목 중 ${num(t.flagged)}품목 발주 선별</small>`,
+    collab: (t) => (isNum(t.depts) && isNum(t.requests) ? `<strong>${num(t.depts)}개 부서</strong> · 요청 <strong>${num(t.requests)}건</strong>` : tbd("사용 기록 집계 예정")) + `<small>지식 승인 ${isNum(t.knowledge) ? num(t.knowledge) + "건" : "집계 예정"} · 8개 화면</small>`,
+  };
+  const stageBadge = (i) => `<span class="stage-pill${i === 3 ? " live" : ""}">${i === 3 ? CHECK : ""}${esc(STAGES[i] || "")}</span>`;
+
+  $("#impact-rows").innerHTML = TOOLS.map((k) => {
+    const t = D.tools[k], d = derived[k], ownerDept = person(t.owner).dept || person(t.owner).name;
+    const saveCell = d.saved != null
+      ? `<span class="save-cell">${num(d.saved)}${unit("시간")}</span><span class="save-sub">월 ${num(t.perMonth)}${PER[k]} 기준</span>`
+      : `${tbd("절감 계산 예정")}<span class="save-sub">월 건수 ${isNum(t.perMonth) ? num(t.perMonth) + PER[k] : "입력 예정"}</span>`;
+    return `<tr><th scope="row"><span class="app-domain">${esc(ownerDept)}</span><span class="app-title">${esc(t.name)}</span></th><td>${beforeAfter(k)}</td><td>${saveCell}</td><td class="use-cell">${usage[k](t)}${stageBadge(t.stage)}</td></tr>`;
+  }).join("");
+
+  $("#hero-total").innerHTML = derived.total != null ? `${num(derived.total)}${unit("시간")}` : tbd("측정 후 자동 합산");
+  $("#expected").innerHTML = (D.expected || []).map((s) => `<li>${esc(s)}</li>`).join("");
+  $("#timing").innerHTML = TOOLS.map((k) => `<li><span>${esc(D.tools[k].name)}</span><b>${esc(TIMING[D.tools[k].timing] || "")}</b></li>`).join("");
+
+  /* ── 토스(Toss) 소셜 프루프 지표 ── */
+  if ($("#toss-stats") && D.socialProof && D.socialProof.metrics) {
+    $("#toss-stats").innerHTML = D.socialProof.metrics.map((m) =>
+      `<div class="p-metric"><div class="pm-val">${esc(m.value)}${unit(m.unit)}</div><div class="pm-label">${esc(m.label)}</div><div class="pm-note">${esc(m.note)}</div></div>`
+    ).join("");
+  }
+
+  /* ── 팀·운영·마무리 ── */
+  $("#team").innerHTML = D.team.map((p) => `<article class="member"><span class="m-part">${esc(p.part)}</span><h3 class="m-name">${esc(p.name)}</h3><div class="m-dept">${p.dept ? esc(p.dept) : tbd("소속 입력 예정")}</div><ul class="m-did">${p.did.map((s) => `<li>${esc(s).replace(/[^\s]*·[^\s]*/g, (w) => `<span style="white-space:nowrap">${w}</span>`)}</li>`).join("")}</ul></article>`).join("");
+  $("#next").innerHTML = (D.next || []).map((s) => `<li>${esc(s)}</li>`).join("");
+
+  /* ── 슬라이드 감싸기, 번호, 발표 메모 ── */
+  const slides = $$("section.slide");
+  const main = slides.filter((s) => !s.hasAttribute("data-appendix"));
+  const label = (s) => (main.indexOf(s) >= 0 ? String(main.indexOf(s) + 1) : "부록 " + s.dataset.appendix);
+  const units = slides.map((s) => {
+    const u = document.createElement("div"); u.className = "pg";
+    const f = document.createElement("div"); f.className = "frame";
+    s.before(u); f.append(s); u.append(f);
+    const mi = main.indexOf(s);
+    s.setAttribute("aria-roledescription", "슬라이드");
+    s.setAttribute("aria-label", `${label(s)}: ${s.dataset.title || ""}`);
+    if (!s.classList.contains("cover")) {
+      s.insertAdjacentHTML("beforeend", `<footer class="foot"><span>Re:Work · 실무혁신 AI 챌린지 2026 4Q</span><span>${mi >= 0 ? String(mi + 1).padStart(2, "0") + " / " + String(main.length).padStart(2, "0") : "부록 " + s.dataset.appendix}</span></footer>`);
+    }
+    const talk = (window.TALK || []).find((t) => t.id === s.id);
+    if (talk) { s.dataset.speaker = talk.speaker; s.dataset.secs = talk.secs; }
+    const n = $(".notes", s);
+    if (n) {
+      const sp = s.dataset.speaker != null ? person(+s.dataset.speaker).name : "";
+      n.innerHTML = `<b>${label(s)}. ${esc(s.dataset.title || "")}</b>${sp ? ` · 발표 ${esc(sp)}` : ""}${s.dataset.secs ? ` · 약 ${s.dataset.secs}초` : ""}<br>${n.innerHTML}`;
+      u.append(n);
+    } else {
+      u.insertAdjacentHTML("beforeend", `<aside class="notes"><b>${label(s)}. ${esc(s.dataset.title || "")}</b> · 질의응답 시 참고용 슬라이드입니다</aside>`);
+    }
+    return u;
+  });
+  const indexOfId = (id) => slides.findIndex((s) => s.id === id);
+  $$("[data-ref]").forEach((el) => {
+    const refs = el.dataset.ref.split(" ").map((id) => indexOfId(id)).filter((i) => i >= 0);
+    el.textContent = refs.map((i) => label(slides[i])).join(", ") + "장";
+  });
+
+  /* ── 발표 전 점검 다이얼로그 ── */
+  const dialog = $("#check");
+  const empty = (v) => v === null || v === undefined || v === "";
+  const missing = FIELDS.filter((f) => empty(get(f.path)));
+  const unconfirmed = CONFIRMS.filter((c) => !(D.confirm && D.confirm[c.key]));
+  const notLive = TOOLS.filter((k) => D.tools[k].stage < 3);
+  const todoCount = missing.length + unconfirmed.length + notLive.length;
+  (function () {
+    const n = $("#check-n"); n.textContent = todoCount ? String(todoCount) : "완료"; n.classList.toggle("ok", !todoCount);
+    if (!todoCount) { $("#check-body").innerHTML = '<p class="done">비어 있는 값이 없습니다. 발표해도 됩니다.</p>'; return; }
+    const link = (id) => { const i = indexOfId(id); return i >= 0 ? `<a href="#${i + 1}" data-go="${i}">${label(slides[i])}장 보기</a>` : ""; };
+    let html = "";
+    if (notLive.length) html += `<section><h2>적용 수준</h2><ul>${notLive.map((k) => `<li><b>${esc(D.tools[k].name)}</b>${link("s-impact")}<p>현재 표시는 ‘${STAGES[D.tools[k].stage]}’입니다. 부서 실무 적용이 시작되면 data.js 의 stage 를 3으로 바꿉니다.</p></li>`).join("")}</ul></section>`;
+    D.team.forEach((p, i) => {
+      const items = missing.filter((f) => f.owner === i).map((f) => `<li><b>${esc(f.group)} · ${esc(f.label)}</b>${link(f.slide)}<p>${esc(f.how)}</p></li>`)
+        .concat(unconfirmed.filter((c) => c.owner === i).map((c) => `<li><b>확인 · ${esc(c.label)}</b>${link(c.slide)}<p>확인했으면 data.js 의 confirm.${c.key} 를 true 로 바꿉니다.</p></li>`));
+      if (items.length) html += `<section><h2>${esc(p.name)} · ${items.length}개</h2><ul>${items.join("")}</ul></section>`;
+    });
+    $("#check-body").innerHTML = html;
+  })();
+
+  /* ── 화면 모드 전환과 네비게이션 ── */
+  const pos = $("#pos"), btnAll = $("#btn-all");
+  let cur = 0;
+  const isPresent = () => document.body.classList.contains("present");
+  function fit() {
+    const w = document.documentElement.clientWidth, h = window.innerHeight;
+    const k = isPresent() ? Math.min(w / 1920, h / 1080) : Math.min((w - 32) / 1920, 0.62);
+    document.documentElement.style.setProperty("--k", String(k));
+  }
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    units.forEach((u, n) => u.classList.toggle("is-current", n === cur));
+    const s = slides[cur];
+    pos.textContent = main.indexOf(s) >= 0 ? `${main.indexOf(s) + 1} / ${main.length}` : label(s);
+    try { history.replaceState(null, "", "#" + (cur + 1)); } catch (e) { /* file:// 무시 */ }
+  }
+  function setMode(m) {
+    document.body.classList.toggle("present", m === "present");
+    document.body.classList.toggle("review", m === "review");
+    btnAll.textContent = m === "review" ? "발표 화면" : "전체 보기";
+    fit();
+    if (m === "review" && units[cur] && units[cur].scrollIntoView) units[cur].scrollIntoView({ block: "center" });
+  }
+  function toggleFull() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) { setMode("present"); document.documentElement.requestFullscreen(); }
+  }
+  function openCheck() { if (!dialog.open) dialog.showModal(); }
+
+  $("#btn-prev").addEventListener("click", () => go(cur - 1));
+  $("#btn-next").addEventListener("click", () => go(cur + 1));
+  btnAll.addEventListener("click", () => setMode(isPresent() ? "review" : "present"));
+  $("#btn-full").addEventListener("click", toggleFull);
+  $("#btn-check").addEventListener("click", openCheck);
+  dialog.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-go]");
+    if (a) { e.preventDefault(); dialog.close(); setMode("present"); go(+a.dataset.go); }
+  });
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+      if (isDialogContent) return;
+      dialog.close();
+    });
+  }
+
+  units.forEach((u, i) => $(".frame", u).addEventListener("click", (e) => {
+    if (e.target.closest("a,button")) return;
+    if (!isPresent()) { go(i); setMode("present"); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    go(cur + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+  }));
+
+  addEventListener("keydown", (e) => {
+    if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, onControl = e.target.closest && e.target.closest("button,a");
+    if (k === "f" || k === "F") { toggleFull(); return; }
+    if (k === "a" || k === "A") { setMode(isPresent() ? "review" : "present"); return; }
+    if (k === "c" || k === "C") { openCheck(); return; }
+    if (!isPresent()) return;
+    if (k === "ArrowRight" || k === "PageDown" || ((k === " " || k === "Enter") && !onControl)) { e.preventDefault(); go(cur + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+    else if (k === "Home") go(0);
+    else if (k === "End") go(slides.length - 1);
+  });
+
+  let tx = null;
+  addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", (e) => {
+    if (tx == null || !isPresent() || dialog.open) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  let idleTimer;
+  function wake() { document.body.classList.remove("idle"); clearTimeout(idleTimer); idleTimer = setTimeout(() => document.body.classList.add("idle"), 2600); }
+  ["mousemove", "keydown", "touchstart"].forEach((n) => addEventListener(n, wake, { passive: true }));
+
+  addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", fit);
+  addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n !== cur + 1) go(n - 1); });
+
+  const start = parseInt(location.hash.slice(1), 10);
+  const wantAll = /[?&]view=all\b/.test(location.search) || document.documentElement.clientWidth < 900;
+  go(start >= 1 ? start - 1 : 0);
+  setMode(wantAll ? "review" : "present");
+  wake();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Re:Work 팀 전략과 일정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#F6F6F3;
+  --card:#FFFFFF;
+  --ink:#141A22;
+  --ink-2:#555E6B;
+  --rule:#D4D7DC;
+  --accent:#D9480F;
+  --good:#0B6B24;
+  --good-bg:#DCF2E0;
+  --todo:#6B5200;
+  --todo-bg:#FFF3C4;
+  --todo-line:#C9A227;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-mono:"IBM Plex Mono","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:0 auto;padding:40px 20px 96px}
+a{color:var(--ink);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,.scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+strong{font-weight:700}
+
+.top{padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.eyebrow{margin:0 0 10px;font-family:var(--font-mono);font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:11px;height:11px;background:var(--accent)}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.meta{margin:12px 0 0;color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;padding:10px 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.inside{margin:22px 0 0;padding:12px 16px;border:1px solid var(--todo-line);border-radius:8px;background:var(--todo-bg);color:var(--todo);font-size:15px;line-height:1.6}
+
+section{padding-top:44px}
+h2{margin:0 0 14px;font-size:26px;line-height:1.3;letter-spacing:-.02em;text-wrap:balance;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink-2)}
+h3{margin:28px 0 8px;font-size:18px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:70ch}
+.one{margin:0 0 16px;padding:4px 0 4px 20px;border-left:5px solid var(--accent);font-size:clamp(21px,3.6vw,26px);line-height:1.45;font-weight:700;letter-spacing:-.02em;max-width:none}
+ul.plain{margin:0 0 12px;padding:0;list-style:none}
+ul.plain li{position:relative;padding:3px 0 3px 22px;max-width:70ch}
+ul.plain li::before{content:"";position:absolute;left:0;top:.95em;width:11px;height:2px;background:var(--ink)}
+
+.scroll{overflow-x:auto;margin:0 0 12px;border-top:2px solid var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.55}
+table.wide{min-width:640px}
+thead{position:sticky;inset-block-start:0;z-index:1;background:var(--paper)}
+th{padding:10px 12px 10px 0;text-align:left;font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--ink-2);border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody th{font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--ink);white-space:normal;vertical-align:top;padding:11px 12px 11px 0}
+td{padding:11px 12px 11px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+td b{font-weight:600}
+tfoot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.small{font-size:14px;color:var(--ink-2)}
+
+.who{display:inline-block;margin-right:6px;padding:1px 8px;border:1px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;background:var(--card)}
+.day{margin:0 0 6px;border-top:1px solid var(--rule);padding-top:18px}
+.day:first-of-type{border-top:0;padding-top:0}
+.day h3{margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:20px}
+.day h3 span{font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink-2)}
+.todo{margin:8px 0 14px;padding:0;list-style:none}
+.todo li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;padding:7px 0}
+.todo input{width:20px;height:20px;margin:4px 0 0;accent-color:var(--ink)}
+.todo label{cursor:pointer}
+.todo input:checked+label{color:var(--ink-2);text-decoration:line-through;text-decoration-color:#A9AFB8}
+.goal{margin:0 0 14px;padding:12px 16px;background:var(--card);border:1px solid var(--rule);border-radius:8px;font-size:15px}
+
+.state{display:inline-block;padding:1px 8px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.state.todo-s{background:var(--todo-bg);color:var(--todo);border:1px dashed var(--todo-line)}
+.state.ok{background:var(--good-bg);color:var(--good)}
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:15px}
+.meter{flex:1;max-width:320px;height:8px;border-radius:999px;background:#F3C9B4;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
+code{font-family:var(--font-mono);font-size:.92em;background:#ECEDE8;border-radius:4px;padding:1px 6px}
+kbd{font-family:var(--font-mono);font-size:.9em;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;background:var(--card);padding:0 6px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+@media (max-width:520px){body{font-size:16px}.wrap{padding:28px 16px 72px}}
+@media print{.links,.inside{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">Re:Work 실무혁신 AI 챌린지 · 팀 내부 공유</p>
+    <h1>발표 구성 전략과 남은 일</h1>
+    <p class="meta">2026. 12. 8. 기준 · 제출 12. 14.(월) · 발표 12. 16.(수)</p>
+    <div class="links">
+      <a class="btn" href="index.html">발표 자료 열기</a>
+      <a class="btn ghost" href="index.html?view=all">슬라이드 한꺼번에 보기</a>
+    </div>
+    <p class="inside">이 페이지는 우리 팀 내부용입니다. 발표 자료와 같은 주소에 올리면 주소를 아는 사람은 열 수 있으므로 거래처명이나 민감 개인정보는 적지 않습니다.</p>
+  </header>
+
+  <section>
+    <h2><span>1</span>발표 3단 구성 전략</h2>
+    <p class="one">1. 사내 앱 플랫폼 소개 → 2. 현업이 만든 앱 3종의 업무 개선 사례 → 3. 전사 확장(토스 검증 사례 포함) 및 우려 사항 정리</p>
+    <p>우리 팀의 핵심 메시지는 분명합니다. <strong>오픈소스 ToolJet을 사내 환경(THKC Tools)에 맞게 커스텀해 AWS에 구축하고 필요한 데이터 소스(내장 DB·S3·<code>gpt-6.2-sol</code> API)만 연결해 주었더니, 비개발자인 현업 담당자 두 사람이 자기 부서 앱을 너무나 쉽게 직접 만들어 실무를 개선했다</strong>는 것입니다.</p>
+    <p>전사 확장 역시 IT센터가 모든 화면을 개발하는 대신, <strong>워크스페이스·빌더 권한 분리, 공개 가능 View 전용 DB 권한, 완성된 화면 기반 전용 API 협업, Slack 알림 등 데이터 소스 등록과 통제만 맡아 IT 인력 투입을 최소화</strong>하는 구조로 설득합니다. 여기에 <strong>토스(Toss)의 ToolJet 300+ 사내 앱 도입 사례</strong>를 근거로 제시합니다.</p>
+  </section>
+
+  <section>
+    <h2><span>2</span>평가 배점과 대응 슬라이드</h2>
+    <p>기본 100점 중 75점이 문제해결 효과, 실제 적용 수준, 확산 가능성에 배정되어 있습니다.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="챌린지 평가 항목별 준비 현황">
+      <table class="wide">
+        <thead><tr><th scope="col">평가 항목</th><th scope="col">배점</th><th scope="col">현재 상태</th><th scope="col">12/11까지 채울 근거</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">문제해결 효과·기대성과</th><td class="n">30</td><td>전·후 실측 시간 입력 전</td><td>3개 앱 각각의 전·후 처리 시간과 월간 합산 절감 시간 (4~6, 8장)</td></tr>
+          <tr><th scope="row">실제 업무 적용 수준</th><td class="n">25</td><td>사용가능 (제작자 위주 테스트)</td><td>적용중 전환 — 두 부서 동료가 실제 업무에 사용한 기록 (4~8장)</td></tr>
+          <tr><th scope="row">확산 가능성</th><td class="n">20</td><td>확장 아키텍처·토스 사례 반영</td><td>워크스페이스·DB View·전용 API·Slack 확장 구조 + 토스 사례 (2~3, 9~10장)</td></tr>
+          <tr><th scope="row">적용 시기·실행 가능성</th><td class="n">15</td><td>AWS 배포 및 CloudWatch 가동</td><td>즉시 적용 + 보안·모니터링 기반 적정 스펙/비용·운영 기준 (8, 11장)</td></tr>
+          <tr><th scope="row">혁신성·AI 활용 적절성</th><td class="n">10</td><td>MCP OAuth 제작 연결</td><td>S3·gpt-6.2-sol 연동 및 MCP OAuth 기반 현업 앱 제작 (2~3, 11장)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>다부서 팀 가점은 인원 3명(+3점) + 부서 3개(+4점)로 최대 107점입니다. Project Plan에 등록한 R&amp;R과 실제 기여가 일치해야 인정되므로 앱 목록의 제작자 표시 화면도 함께 캡처해 둡니다.</p>
+  </section>
+
+  <section>
+    <h2><span>3</span>확인된 플랫폼·AWS·모니터링 스펙</h2>
+    <ul class="plain">
+      <li><strong>플랫폼 기반:</strong> ToolJet Community Edition(<code>v4.0.2-beta</code>, AGPL-3.0) 커스텀 → <code>THKC Tools</code> 리브랜딩, 한국어 기본화, 외부 텔레메트리(<code>hub.tooljet.io</code>) 제거, 한글 CSV(UTF-8 BOM)·PDF(<code>Noto Sans KR</code>) 패치.</li>
+      <li><strong>데이터 소스 및 AI 제작:</strong> 다양한 데이터 소스 중 내장 DB, <code>Amazon S3</code>, <code>gpt-6.2-sol</code> API를 연결해 제공하고, 현업이 <code>MCP OAuth</code>로 앱을 제작할 수 있도록 지원.</li>
+      <li><strong>AWS 아키텍처 및 CloudWatch 모니터링:</strong> <code>ap-southeast-2</code> 리전 <code>EC2 t3.small</code>(2 vCPU, 2 GiB) + <code>EBS gp3 50 GiB</code> + <code>S3</code>(퍼블릭 차단) + <code>CloudFront</code>(HTTPS 전용, EC2 직접 IP·SSH 차단). <strong>CloudWatch Agent(<code>CWAgent</code>) 및 메모리·디스크 85% 경보 설치 완료</strong> (초기 점검: 메모리 약 57% 사용, 루트 디스크 50GB 중 40GB[79%, 8GB 스왑파일 포함] 사용 중 → 실사용 기간 부하를 계측해 적정 스펙 산정).</li>
+      <li><strong>AWS 실측 비용:</strong> Cost Explorer 실측 일평균 <code>$0.91</code> → 30일 환산 <strong>월 약 3.9만 원(<code>$27.4</code>/월)</strong>. 여기에 <code>gpt-6.2-sol</code> API 월 청구액만 확인해 <code>data.js</code>의 <code>cost.aiMonthly</code>에 입력하면 됩니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span>4</span>날짜별 할 일</h2>
+    <p class="small">체크 표시는 현재 브라우저에만 저장됩니다.</p>
+
+    <div class="day">
+      <h3>12/8 (화) <span>앱 정식 출시 및 도입 전 시간 실측</span></h3>
+      <ul class="todo">
+        <li><input type="checkbox" id="t-1"><label for="t-1"><span class="who">김대현</span>발표 대상 앱 3종(서비스/CRM 챗봇, 구매·재고, 업무 요청)을 출시하고 두 부서 동료 계정을 발급합니다.</label></li>
+        <li><input type="checkbox" id="t-2"><label for="t-2"><span class="who">김대현</span><span class="who">김해인</span>챗봇을 하나로 통합합니다. 사용 기록이 남는 김해인 님 앱에 연속 질문과 이미지 기능을 반영합니다.</label></li>
+        <li><input type="checkbox" id="t-3"><label for="t-3"><span class="who">김해인</span>챗봇 도입 전 시간을 잽니다. 지난주 실제 문의 10건을 기존 방식(엑셀·대화방)으로 다시 찾으며 초시계로 측정합니다.</label></li>
+        <li><input type="checkbox" id="t-4"><label for="t-4"><span class="who">박채연</span>발주 검토와 부서 간 업무 요청 확인의 도입 전 시간을 측정합니다.</label></li>
+        <li><input type="checkbox" id="t-5"><label for="t-5"><span class="who">김해인</span><span class="who">박채연</span>팀 동료와 팀장께 이번 주 실무 사용을 안내합니다.</label></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <h3>12/8 (화) ~ 12/11 (금) <span>실무 사용, CloudWatch 부하 관찰, 거버넌스 점검</span></h3>
+      <ul class="todo">
+        <li><input type="checkbox" id="t-6"><label for="t-6"><span class="who">김해인</span>실제 문의를 챗봇으로 먼저 확인하고, 원본 자료 30건 대조 정확도를 기록합니다.</label></li>
+        <li><input type="checkbox" id="t-7"><label for="t-7"><span class="who">박채연</span>이번 주 발주 검토를 앱으로 수행하고 실제 발주 건을 앱에 등록합니다.</label></li>
+        <li><input type="checkbox" id="t-8"><label for="t-8"><span class="who">박채연</span>타 부서 협업 요청을 앱으로 등록·처리하고 완료 건을 지식으로 승인합니다.</label></li>
+        <li><input type="checkbox" id="t-9"><label for="t-9"><span class="who">김대현</span>매일 앱 사용 로그와 CloudWatch 메모리·디스크 지표를 확인합니다.</label></li>
+        <li><input type="checkbox" id="t-10"><label for="t-10"><span class="who">김대현</span>수급자 개인정보 미포함 여부, <code>gpt-6.2-sol</code> API 월 사용료, 정보보안 담당 확인 결과를 <code>data.js</code>에 반영합니다.</label></li>
+      </ul>
+      <p class="goal"><strong>이번 주 실사용 목표(예시)</strong> · 챗봇 질문 100건 및 사용자 3명 이상 · 실제 발주 1회차 이상 등록 · 협업 요청 20건, 2개 부서 참여, 승인 지식 5건 이상.</p>
+    </div>
+
+    <div class="day">
+      <h3>12/11 (금) <span>수치 확정 및 캡처 교체</span></h3>
+      <ul class="todo">
+        <li><input type="checkbox" id="t-11"><label for="t-11"><span class="who">김해인</span><span class="who">박채연</span>도입 후 시간을 실측해 <code>data.js</code>에 반영합니다.</label></li>
+        <li><input type="checkbox" id="t-12"><label for="t-12"><span class="who">김해인</span><span class="who">박채연</span>동료 사용 피드백과 향후 지속 사용 여부를 팀장께 확인받습니다.</label></li>
+        <li><input type="checkbox" id="t-13"><label for="t-13"><span class="who">김대현</span>실사용 DB 로그를 집계하고 민감정보를 가린 최신 운영 화면 캡처로 교체합니다.</label></li>
+        <li><input type="checkbox" id="t-14"><label for="t-14"><span class="who">전원</span>각 앱의 <code>stage</code>를 <code>3</code>(적용중)으로 전환할 수 있는지 확인합니다.</label></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <h3>12/12 (토) ~ 12/16 (수) <span>마감, 제출, 발표</span></h3>
+      <ul class="todo">
+        <li><input type="checkbox" id="t-15"><label for="t-15"><span class="who">김대현</span>12/13까지 발표 자료를 최종 마감하고 비상용 데모 영상을 녹화합니다.</label></li>
+        <li><input type="checkbox" id="t-16"><label for="t-16"><span class="who">전원</span>본인이 발표할 슬라이드의 문구와 측정 수치를 점검합니다.</label></li>
+        <li><input type="checkbox" id="t-17"><label for="t-17"><span class="who">김대현</span>12/14(월) 발표 자료 PDF, 산출물, 기여도를 제출합니다.</label></li>
+        <li><input type="checkbox" id="t-18"><label for="t-18"><span class="who">전원</span>12/15(화) 시간 측정 리허설 3회 및 우려 사항 Q&amp;A 문답을 연습합니다.</label></li>
+        <li><input type="checkbox" id="t-19"><label for="t-19"><span class="who">전원</span>12/16(수) 최종 발표.</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>5</span>숫자 입력 현황</h2>
+    <div class="progress"><span id="prog-text"></span><span class="meter" role="img" aria-label="채운 비율"><i id="prog-bar"></i></span></div>
+    <div id="field-tables"></div>
+    <p class="small">모든 값은 <code>data.js</code> 한 곳에서 수정하면 슬라이드와 이 표에 동시에 반영됩니다.</p>
+  </section>
+
+  <section>
+    <h2><span>6</span>발표 순서와 예상 시간</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="슬라이드별 발표 순서와 시간">
+      <table>
+        <thead><tr><th scope="col">장</th><th scope="col">슬라이드</th><th scope="col">발표자</th><th scope="col">예상 시간</th></tr></thead>
+        <tbody id="talk-rows"></tbody>
+        <tfoot><tr><td></td><td>합계</td><td></td><td class="n" id="talk-total"></td></tr></tfoot>
+      </table>
+    </div>
+    <p>발표 제한 시간이 5~7분으로 짧을 경우 7장(시연)을 30~40초 핵심 영상으로 압축하고 12장(팀 역할)을 짧게 브리핑합니다. 현업 담당자가 직접 말하는 사례 3장(4~6장)과 확장·토스 사례·우려 사항(9~11장)은 핵심 설득 포인트이므로 유지합니다.</p>
+  </section>
+
+  <section>
+    <h2><span>7</span>예상 질문과 답변 담당</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="심사위원 예상 질문과 담당자">
+      <table class="wide">
+        <thead><tr><th scope="col">예상 질문</th><th scope="col">담당</th><th scope="col">핵심 답변 근거</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">AWS 서버와 회사 정보는 안전합니까?</th><td><span class="who">김대현</span></td><td>CloudFront HTTPS 전용 인입(EC2 직접 IP·SSH 차단), S3 퍼블릭 전면 차단, 외부 텔레메트리 제거, 사내 DB는 공개 View·전용 API만 연결</td></tr>
+          <tr><th scope="row">현재 서버 스펙이 적정한지 어떻게 아나요?</th><td><span class="who">김대현</span></td><td>EC2에 CloudWatch Agent와 85% 경보를 설치해 메모리·Swap·디스크 사용률을 1분 단위로 실측 중이며, 시범 운영 피크치를 근거로 전사 확장 적정 스펙을 산정</td></tr>
+          <tr><th scope="row">전사 확장 시 비용이 크게 늘지 않습니까?</th><td><span class="who">김대현</span></td><td>오픈소스라 인당 라이선스비 0원, 현재 시범 서버 실측 월 약 3.9만 원($27.4/월) + gpt-6.2-sol API 종량 과금, 부서별 API 한도 및 실측 기반 증설로 통제</td></tr>
+          <tr><th scope="row">전사로 넓히면 IT센터 일이 더 많아지지 않나요?</th><td><span class="who">김대현</span></td><td>화면은 부서별 지정 빌더가 직접 만들고 IT는 데이터 소스 권한 부여만 담당. 사내 데이터 반영 기능도 현업이 완성한 화면을 보고 전용 API만 만들어 주어 소통 공수 최소화</td></tr>
+          <tr><th scope="row">발주 수량 판정 기준은 무엇입니까?</th><td><span class="who">박채연</span></td><td>월평균 판매량·제조사 납기·미입고·안전재고 기반 예상 소진일 산식 및 판정 사유 명시</td></tr>
+          <tr><th scope="row">ToolJet 오픈소스 라이선스(AGPL-3.0)는 괜찮습니까?</th><td><span class="who">김대현</span></td><td>외부 고객 대상 서비스 제공이 아닌 사내 임직원 내부 전용 운영이므로 소스 공개 의무 대상 아님 (토스 등 국내 기업도 내부 어드민 플랫폼으로 3년 이상 활용)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>이 페이지와 발표 자료(<code>index.html</code>)는 동일한 <code>data.js</code> 와 <code>fields.js</code> 를 읽습니다.</footer>
+</div>
+
+<script src="data.js"></script>
+<script src="fields.js"></script>
+<script>
+(function () {
+  "use strict";
+  const D = window.DECK, FIELDS = window.FIELDS || [], CONFIRMS = window.CONFIRMS || [], TALK = window.TALK || [];
+  if (!D) return;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const get = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), D);
+  const empty = (v) => v === null || v === undefined || v === "";
+  const name = (i) => (D.team[i] ? D.team[i].name : "");
+  const nf = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1 });
+  const show = (f) => {
+    const v = get(f.path);
+    if (empty(v)) return '<span class="state todo-s">비어 있음</span>';
+    let text = typeof v === "number" ? nf.format(v) : v === true ? "확인함" : String(v);
+    if (/\.value$/.test(f.path)) { const q = get(f.path.replace(/\.value$/, "")); if (q && q.unit) text += q.unit; }
+    return `<span class="state ok">${esc(text)}</span>`;
+  };
+
+  /* 숫자 입력 현황 */
+  const filled = FIELDS.filter((f) => !empty(get(f.path))).length + CONFIRMS.filter((c) => D.confirm && D.confirm[c.key]).length;
+  const all = FIELDS.length + CONFIRMS.length;
+  $("#prog-text").innerHTML = `<strong>${filled}</strong> / ${all}개 채움`;
+  $("#prog-bar").style.width = (all ? (filled / all) * 100 : 0) + "%";
+  $("#field-tables").innerHTML = D.team.map((p, i) => {
+    const rows = FIELDS.filter((f) => f.owner === i).map((f) => `<tr><th scope="row">${esc(f.group)} · ${esc(f.label)}<div class="small">${esc(f.how)}</div></th><td>${show(f)}</td></tr>`)
+      .concat(CONFIRMS.filter((c) => c.owner === i).map((c) => `<tr><th scope="row">확인 · ${esc(c.label)}</th><td>${D.confirm && D.confirm[c.key] ? '<span class="state ok">확인함</span>' : '<span class="state todo-s">확인 전</span>'}</td></tr>`));
+    return rows.length ? `<h3>${esc(p.name)}</h3><div class="scroll" tabindex="0" role="region" aria-label="${esc(p.name)} 입력 항목"><table><thead><tr><th scope="col">항목과 측정 방법</th><th scope="col">현재 값</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>` : "";
+  }).join("");
+
+  /* 발표 순서 */
+  const mmss = (s) => (s >= 60 ? Math.floor(s / 60) + "분 " : "") + (s % 60 ? (s % 60) + "초" : s >= 60 ? "" : "0초");
+  $("#talk-rows").innerHTML = TALK.map((t, i) => `<tr><td class="n">${i + 1}</td><td>${esc(t.title)}</td><td><span class="who">${esc(name(t.speaker))}</span></td><td class="n">${mmss(t.secs)}</td></tr>`).join("");
+  $("#talk-total").textContent = mmss(TALK.reduce((a, t) => a + t.secs, 0)).trim();
+
+  /* 체크 표시 저장 */
+  const KEY = "rework-team-todo";
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  document.querySelectorAll(".todo input").forEach((box) => {
+    box.checked = !!saved[box.id];
+    box.addEventListener("change", () => { saved[box.id] = box.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* 무시 */ } });
+  });
+})();
+</script>
+</body>
+</html>
