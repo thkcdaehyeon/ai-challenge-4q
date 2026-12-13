@@ -59,8 +59,8 @@ window.FIELDS = [
     how: "예) 12/8~12/11" },
   { path: "team.2.dept", label: "김대현 소속 부서명", owner: 2, slide: "s-team", group: "공통·거버넌스",
     how: "챌린지 부서 인정 단위에 맞는 이름으로 적습니다. 예) IT센터" },
-  { path: "cost.aiMonthly", label: "월 AI API(gpt-6.2-sol) 사용료(원)", owner: 2, slide: "s-concerns", group: "공통·거버넌스",
-    how: "gpt-6.2-sol API 청구액(원)을 적습니다. AWS 인프라 실측 월 39,000원과 합산해 총 운영비로 표시됩니다." },
+  { path: "cost.aiMonthly", label: "월 AI API(gpt-6-luna) 사용료(원)", owner: 2, slide: "s-concerns", group: "공통·거버넌스",
+    how: "gpt-6-luna API 청구액(원)을 적습니다. AWS 인프라 실측 월 39,000원과 합산해 총 운영비로 표시됩니다." },
 ];
 
 window.CONFIRMS = [
@@ -77,8 +77,8 @@ window.CONFIRMS = [
 */
 window.TALK = [
   { id: "s-cover", title: "표지", speaker: 2, secs: 20 },
-  { id: "s-platform", title: "1. 앱 플랫폼 소개 · 구조와 데이터 소스", speaker: 2, secs: 45 },
-  { id: "s-workflow", title: "1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식", speaker: 2, secs: 40 },
+  { id: "s-workflow", title: "1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식", speaker: 2, secs: 55 },
+  { id: "s-platform", title: "1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반", speaker: 2, secs: 30 },
   { id: "s-case-crm", title: "2. 사례 1 · 서비스/CRM 업무 챗봇", speaker: 0, secs: 55 },
   { id: "s-case-purchase", title: "2. 사례 2 · 구매 발주·입고·재고 관리", speaker: 1, secs: 55 },
   { id: "s-case-collab", title: "2. 사례 3 · 전사 업무 요청·협업 관리", speaker: 1, secs: 55 },

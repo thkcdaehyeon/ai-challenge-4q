@@ -23,7 +23,7 @@ window.DECK = {
     ossBase: "ToolJet CE (v4.0.2-beta · AGPL-3.0) 자체 커스텀",
     compute: "AWS EC2 t3.small (2 vCPU · 2 GiB) + EBS gp3 50 GiB (시범 운영 사양)",
     network: "CloudFront HTTPS 전용 인입 (EC2 직접 IP·SSH 차단) + S3 퍼블릭 차단",
-    dataSources: "다양한 연동 커넥터 중 내장 DB · Amazon S3 · gpt-6.2-sol API 연결 제공",
+    dataSources: "다양한 연동 커넥터 중 내장 DB · Amazon S3 · gpt-6-luna API 연결 제공",
     aiControl: "현업 MCP OAuth 제작 연결 지원",
     monitoring: "CloudWatch Agent(메모리·Swap·디스크 사용률) 실시간 수집 기반 적정 스펙 산정",
     awsDailyUsd: 0.91,     // Cost Explorer 11/26~12/06 일평균 실측 ($0.9116/일)
@@ -72,7 +72,7 @@ window.DECK = {
       part: "앱 플랫폼 커스텀·AWS·데이터소스 연결",
       did: [
         "ToolJet 사내 맞춤 커스텀 및 AWS 배포·CloudWatch 모니터링 구축",
-        "S3 · gpt-6.2-sol API 데이터 소스 연결 및 MCP OAuth 제작 환경 제공",
+        "S3 · gpt-6-luna API 데이터 소스 연결 및 MCP OAuth 제작 환경 제공",
         "현업 앱 제작 지원",
       ],
     },
@@ -164,7 +164,7 @@ window.DECK = {
 
   // 우려 사항 슬라이드에 반영되는 비용·라이선스 항목
   cost: {
-    aiMonthly: null,         // 월 AI API(gpt-6.2-sol) 사용료(원). 예) 30000 (AWS 서버 월 약 39,000원과 합산 표시)
+    aiMonthly: null,         // 월 AI API(gpt-6-luna) 사용료(원). 예) 30000 (AWS 서버 월 약 39,000원과 합산 표시)
   },
   license: {
     note: "ToolJet CE(AGPL-3.0) — 외부 공개 SaaS가 아닌 사내 임직원 전용 내부 사용 시 소스 공개 의무 없음",

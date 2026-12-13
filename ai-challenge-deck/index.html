@@ -76,42 +76,56 @@ strong{font-weight:700}
 .next li+li{padding-left:36px;border-left:1px solid rgba(255,255,255,.24)}
 .next li::before{content:"다음 단계 " counter(nx);display:block;margin-bottom:10px;font-family:var(--font-mono);font-size:18px;color:var(--accent-on-ink)}
 
-/* ───────── Part 1: 앱 플랫폼 소개 (2장) ───────── */
-.arch-bar{display:grid;grid-template-columns:1fr 36px 1.15fr 36px 1.35fr 36px 1.3fr;align-items:center;padding:22px 28px;background:var(--ink);color:#F3F4F1;border-radius:12px;margin-bottom:26px}
-.arch-node{display:flex;flex-direction:column;gap:4px}
-.arch-tag{font-family:var(--font-mono);font-size:16px;color:var(--accent-on-ink)}
-.arch-name{font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
-.arch-sub{font-size:18px;color:#C5CCD6;line-height:1.35}
-.arch-arr{text-align:center;font-family:var(--font-mono);font-size:24px;color:#8E98A6}
+/* ───────── Part 1: 앱 플랫폼 소개 (2~3장) ───────── */
+/* 2장(핵심 강조): 비개발자 현업이 쉽게 만드는 방식 */
+.wf-shift{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1.28fr);align-items:center;padding:19px 28px;background:var(--ink);color:#F3F4F1;border-radius:12px;margin-bottom:22px}
+.wf-before,.wf-after{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wf-tag{font-family:var(--font-mono);font-size:16px;font-weight:600;color:#AEB6C2}
+.wf-after .wf-tag{color:var(--accent-on-ink)}
+.wf-before p{margin:0;font-size:21px;color:#C5CCD6;line-height:1.38}
+.wf-after p{margin:0;font-size:25px;font-weight:700;color:#FFFFFF;letter-spacing:-.02em;line-height:1.35}
+.wf-after p em{font-style:normal;color:var(--accent-on-ink)}
+.wf-mid{text-align:center;font-family:var(--font-mono);font-size:28px;color:var(--accent-on-ink)}
 
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px;border-top:2px solid var(--ink);flex:1}
-.pillar{padding:24px 0 0;display:flex;flex-direction:column;gap:14px}
-.pillar+.pillar{padding-left:36px;border-left:1px solid var(--rule)}
-.p-eyebrow{font-family:var(--font-mono);font-size:18px;font-weight:600;color:var(--accent)}
-.pillar h3{margin:0;font-size:35px;line-height:1.24;font-weight:700;letter-spacing:-.025em}
-.pillar ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-size:23px;line-height:1.45;color:var(--ink)}
-.pillar li{position:relative;padding-left:26px}
-.pillar li::before{content:"";position:absolute;left:0;top:.66em;width:14px;height:3px;background:var(--accent)}
-.p-stat{margin-top:auto;padding:15px 20px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:0 10px 10px 0;font-size:20px;line-height:1.42}
-.p-stat b{font-size:26px;color:var(--ink);margin-right:4px}
-
-/* 3장: 현업이 쉽게 개발하는 방식 */
-.flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;margin:0;padding:0;list-style:none}
-.flow .step{padding:26px 28px 28px;background:var(--card);border:1px solid var(--rule);border-radius:12px;border-top:5px solid var(--ink)}
-.flow .step.ai{border-top-color:var(--accent)}
-.flow .who{font-family:var(--font-mono);font-size:19px;font-weight:600;color:var(--ink-2)}
-.flow .step.ai .who{color:var(--accent)}
-.flow h3{margin:10px 0 12px;font-size:35px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
-.flow p{margin:0;font-size:23px;line-height:1.48;color:var(--ink-2)}
-.flow .arr{display:grid;place-items:center;color:var(--ink-2)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch;margin:0;padding:0;list-style:none}
+.flow .step{padding:22px 24px 24px;background:var(--card);border:1.5px solid var(--rule);border-radius:12px;border-top:6px solid var(--ink);display:flex;flex-direction:column;box-shadow:0 14px 30px -24px rgba(20,26,34,.45)}
+.flow .step.human{border-color:var(--ink);border-top-color:var(--ink)}
+.flow .step.ai{background:#FFFDFB;border-color:#EFC3AC;border-top-color:var(--accent)}
+.flow .who{display:inline-flex;align-self:flex-start;align-items:center;padding:3px 11px;border-radius:999px;font-family:var(--font-mono);font-size:16px;font-weight:600;background:var(--ink);color:#fff}
+.flow .step.ai .who{background:var(--accent-soft);color:var(--accent);border:1px solid #EFC3AC}
+.flow h3{margin:12px 0 10px;font-size:32px;line-height:1.24;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+.flow .quote{margin:0 0 10px;padding:9px 13px;border-radius:8px;background:var(--subtle);border-left:3.5px solid var(--accent);font-size:20px;font-weight:600;line-height:1.38;color:var(--ink)}
+.flow p{margin:0;font-size:21px;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.flow .arr{display:grid;place-items:center;color:var(--accent)}
 .flow .arr svg{width:28px;height:28px}
-.again{display:flex;align-items:center;gap:18px;margin:20px 0 26px;font-family:var(--font-mono);font-size:19px;color:var(--ink-2)}
-.again::before,.again::after{content:"";flex:1;height:1px;background:var(--rule)}
-.ease-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;border-top:2px solid var(--ink);padding-top:24px;margin-top:auto}
-.ease-card{padding:22px 26px;background:var(--card);border:1px solid var(--rule);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+
+.ease-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;border-top:2px solid var(--ink);padding-top:20px;margin-top:auto}
+.ease-card{padding:20px 24px;background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.ease-card.highlight{background:var(--accent-soft);border-color:#EAB499;border-left-color:var(--accent)}
 .ease-k{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--accent)}
-.ease-card h4{margin:0;font-size:29px;line-height:1.26;letter-spacing:-.02em}
-.ease-card p{margin:0;font-size:22px;line-height:1.46;color:var(--ink-2)}
+.ease-card h4{margin:0;font-size:28px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.ease-card p{margin:0;font-size:21px;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.ease-card.highlight p{color:var(--ink)}
+
+/* 3장(간결 뒷받침): 이를 가능하게 한 사내 플랫폼 기반 */
+.arch-bar{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.08fr) 32px minmax(0,1.24fr) 32px minmax(0,1.15fr);align-items:center;padding:18px 26px;background:var(--subtle);color:var(--ink);border:1px solid var(--rule);border-radius:12px;margin-bottom:24px}
+.arch-node{display:flex;flex-direction:column;gap:3px;min-width:0}
+.arch-tag{font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--ink-2)}
+.arch-name{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.arch-sub{font-size:18px;color:var(--ink-2);line-height:1.35}
+.arch-arr{text-align:center;font-family:var(--font-mono);font-size:22px;color:var(--ink-2)}
+
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;border-top:1.5px solid var(--rule);flex:1}
+.pillar{padding:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.pillar+.pillar{padding-left:36px;border-left:1px solid var(--rule)}
+.p-eyebrow{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--ink-2)}
+.pillar h3{margin:0;font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.024em;text-wrap:balance}
+.pillar ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-size:22px;line-height:1.48;color:var(--ink-2)}
+.pillar li{position:relative;padding-left:24px;text-wrap:pretty}
+.pillar li strong{color:var(--ink)}
+.pillar li::before{content:"";position:absolute;left:0;top:.68em;width:12px;height:2.5px;background:var(--ink-2)}
+.p-stat{margin-top:auto;padding:14px 18px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:0 10px 10px 0;font-size:19px;line-height:1.42;color:var(--ink-2)}
+.p-stat b{font-size:24px;color:var(--ink);margin-right:4px}
 
 /* ───────── Part 2: 업무 개선 사례 ───────── */
 .case{display:grid;grid-template-columns:950px minmax(0,1fr);column-gap:52px;align-items:start}
@@ -324,13 +338,13 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     <div>
       <p class="cover-kicker" data-t="project.name"></p>
       <h1>현업이 직접 만들어 쓰는<br>사내 업무 앱 플랫폼</h1>
-      <p class="cover-sub">오픈소스 ToolJet을 사내 환경에 맞게 커스텀해 AWS에 구축하고, 현업 담당자가 각자 업무 앱을 직접 만들어 실무를 개선했습니다.</p>
+      <p class="cover-sub">현업 담당자가 코딩 없이 평소 말로 업무 앱을 직접 만들어 실무를 개선할 수 있도록, 사내 전용 앱 플랫폼을 구축했습니다.</p>
     </div>
     <ol class="cover-three">
       <li>
         <span class="c-part">PART 01 · 앱 플랫폼 소개</span>
-        <span class="c-title">사내 전용 앱 제작 환경</span>
-        <span class="c-desc">ToolJet 커스텀 · S3/gpt-6.2-sol 연동 · 통제된 MCP 제작</span>
+        <span class="c-title">말로 만드는 앱 제작 환경</span>
+        <span class="c-desc">비개발자 대화형 즉시 제작 · 사내 전용 플랫폼 기반</span>
       </li>
       <li>
         <span class="c-part">PART 02 · 업무 개선 사례</span>
@@ -347,93 +361,119 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     <aside class="notes">단일 도구 1개를 만든 것이 아니라, 현업 비개발자가 직접 자기 업무 앱을 만들 수 있는 사내 플랫폼을 구축하고 실제 부서 업무 3가지를 개선한 결과와 전사 확장 방안을 말씀드리겠다고 시작합니다.</aside>
   </section>
 
-  <!-- 2 Part 1-1: 앱 플랫폼 소개 (구조와 데이터 소스) -->
-  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 구조와 데이터 소스" data-speaker="2" data-secs="45">
+  <!-- 2 Part 1-1(핵심 강조): 앱 플랫폼 소개 (현업이 얼마나 쉽게 개발했는지) -->
+  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식" data-speaker="2" data-secs="55">
     <header>
-      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>구축 배경과 플랫폼 구조</p>
-      <h2>단발성 도구 대신, 현업이 직접 앱을 만드는 사내 플랫폼을 구축했습니다</h2>
-      <p class="lead">오픈소스 로우코드 플랫폼(ToolJet CE)을 사내용(<strong>THKC Tools</strong>)으로 커스텀해 AWS에 배포하고 필요한 데이터 소스를 연결했습니다.</p>
+      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>비개발자 현업의 앱 제작 경험</p>
+      <h2>코딩 없이 평소 말로, 현업이 직접 업무 앱을 만들고 바로 고칩니다</h2>
+      <p class="lead">복잡한 기획서 작성이나 개발 대기 없이, 실무를 가장 잘 아는 담당자가 대화만으로 필요한 도구를 완성합니다.</p>
     </header>
     <div class="body">
-      <div class="arch-bar" role="group" aria-label="사내 앱 플랫폼 아키텍처 요약">
-        <div class="arch-node"><span class="arch-tag">접속 · 전송 보안</span><span class="arch-name">AWS CloudFront</span><span class="arch-sub">HTTPS 전용 · 웹/MCP 경로 분리</span></div>
+      <div class="wf-shift" role="group" aria-label="기존 개발 요청 방식과 현업 직접 제작 방식 비교">
+        <div class="wf-before">
+          <span class="wf-tag">기존 방식 · 수 주 소요</span>
+          <p>기획서 작성 → 개발팀 일정 대기 → 배포 및 수정 재요청</p>
+        </div>
+        <div class="wf-mid" aria-hidden="true">→</div>
+        <div class="wf-after">
+          <span class="wf-tag">사내 앱 플랫폼 도입 후 · 당일 제작·반영</span>
+          <p>현업이 <em>평소 말로 설명</em>하면 AI가 즉시 제작·점검하고 <em>그 자리에서 바로 개선</em></p>
+        </div>
+      </div>
+      <ol class="flow">
+        <li class="step human">
+          <span class="who">STEP 01 · 현업 담당자</span>
+          <h3>평소 말로 화면 요청</h3>
+          <p class="quote">“재고 엑셀 올리면 납기랑 비교해서 발주 필요한 품목만 보여줘”</p>
+          <p>개발 용어 없이 평소 업무를 설명하듯 필요한 화면을 말합니다.</p>
+        </li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li class="step ai">
+          <span class="who">STEP 02 · AI 자동 제작</span>
+          <h3>화면·데이터 자동 완성</h3>
+          <p>사내 플랫폼에 미리 연결된 저장소와 AI를 알아서 조합해 표·입력폼·계산식을 만듭니다.</p>
+        </li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li class="step ai">
+          <span class="who">STEP 03 · AI 스스로 점검</span>
+          <h3>직접 열어 동작 확인</h3>
+          <p>AI가 완성된 화면을 직접 열어 버튼을 눌러 보고, 오류가 있으면 스스로 고쳐 마무리합니다.</p>
+        </li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li class="step human">
+          <span class="who">STEP 04 · 현업 담당자</span>
+          <h3>써 보며 한 줄로 개선</h3>
+          <p class="quote">“판정 사유 열도 옆에 바로 띄워 줘”</p>
+          <p>실무에 바로 써 보며 수정할 점을 말 한마디로 그 자리에서 고칩니다.</p>
+        </li>
+      </ol>
+      <div class="ease-grid">
+        <article class="ease-card">
+          <span class="ease-k">EASE 01 · 기술 장벽 제로</span>
+          <h4>코딩 · DB 문법 · 배포 작업 0건</h4>
+          <p>복잡한 코드나 설치 과정 없이, 완성 즉시 사내 웹 주소 하나로 부서 동료들과 함께 씁니다.</p>
+        </article>
+        <article class="ease-card">
+          <span class="ease-k">EASE 02 · 개발 대기 제로</span>
+          <h4>업무 기준이 바뀌면 현업에서 즉시 수정</h4>
+          <p>작은 문구나 계산 규칙 하나를 바꾸려고 요청서를 쓰고 기다릴 필요 없이 담당자가 바로 반영합니다.</p>
+        </article>
+        <article class="ease-card highlight">
+          <span class="ease-k">EASE 03 · 현업 실증 완료</span>
+          <h4>비개발자 2명이 복합 앱 3종 직접 완성</h4>
+          <p><strong>4,012행 지식 챗봇</strong>, <strong>588품목 발주 판정 앱</strong>, <strong>8개 화면 협업 앱</strong>까지 현업이 직접 구현했습니다.</p>
+        </article>
+      </div>
+    </div>
+    <aside class="notes">가장 먼저 강조할 핵심 메시지입니다. 비개발자 현업 담당자가 기획서나 개발 대기 없이 평소 말로 업무 앱을 만들고, 실무에 써 보며 한 줄 대화로 즉시 고쳐 썼다는 경험을 생생하게 전달합니다.</aside>
+  </section>
+
+  <!-- 3 Part 1-2(간결 뒷받침): 앱 플랫폼 소개 (이를 가능하게 한 사내 플랫폼 기반) -->
+  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반" data-speaker="2" data-secs="30">
+    <header>
+      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>이를 뒷받침하는 사내 플랫폼 기반</p>
+      <h2>현업이 안심하고 만들 수 있도록 사내 전용 앱 플랫폼을 구축했습니다</h2>
+      <p class="lead">검증된 오픈소스(ToolJet)를 우리 회사 환경(<strong>THKC Tools</strong>)에 맞게 다듬어, 보안·데이터 연결·구독료 부담을 해결했습니다.</p>
+    </header>
+    <div class="body">
+      <div class="arch-bar" role="group" aria-label="사내 앱 플랫폼 구성 요약">
+        <div class="arch-node"><span class="arch-tag">안전한 접속 통로</span><span class="arch-name">사내 전용 보안 접속</span><span class="arch-sub">암호화 통신(HTTPS) · 외부 직접 접근 차단</span></div>
         <div class="arch-arr" aria-hidden="true">→</div>
-        <div class="arch-node"><span class="arch-tag">시범 서버 · 모니터링</span><span class="arch-name">EC2 t3.small · gp3 50GB</span><span class="arch-sub">직접 IP·SSH 차단 · CloudWatch Agent</span></div>
+        <div class="arch-node"><span class="arch-tag">사내 맞춤 앱 플랫폼</span><span class="arch-name">THKC Tools (AWS)</span><span class="arch-sub">한국어 화면 · 부서별 접근 권한 분리</span></div>
         <div class="arch-arr" aria-hidden="true">↔</div>
-        <div class="arch-node"><span class="arch-tag">연결된 데이터 소스</span><span class="arch-name">내장 DB · S3 · gpt-6.2-sol</span><span class="arch-sub">다양한 커넥터 중 실무용 소스 연결 제공</span></div>
+        <div class="arch-node"><span class="arch-tag">미리 연결된 업무 재료</span><span class="arch-name">데이터(DB) · 파일(S3) · 사내 AI</span><span class="arch-sub">복잡한 설정 없이 현업이 바로 활용</span></div>
         <div class="arch-arr" aria-hidden="true">↔</div>
-        <div class="arch-node"><span class="arch-tag">안전한 AI 제작 연결</span><span class="arch-name">MCP OAuth</span><span class="arch-sub">위임 인증 연결</span></div>
+        <div class="arch-node"><span class="arch-tag">통제된 대화형 제작</span><span class="arch-name">승인된 AI 제작 연결(MCP)</span><span class="arch-sub">인가된 계정으로만 안전하게 앱 생성</span></div>
       </div>
       <div class="pillars">
         <article class="pillar">
-          <span class="p-eyebrow">CUSTOM 01 · 사내 환경 최적화</span>
-          <h3>사내 전용 커스텀 및 한국어 패치</h3>
+          <span class="p-eyebrow">FOUNDATION 01 · 사내 맞춤 환경</span>
+          <h3>현업 눈높이에 맞춘 한국어·문서 환경</h3>
           <ul>
-            <li><strong>THKC Tools</strong> 리브랜딩 및 기본 한국어 UI 적용</li>
-            <li>외부 원격 분석(<code>hub.tooljet.io</code>) 데이터 전송 완전 제거</li>
-            <li>워크스페이스·그룹·폴더·데이터소스 접근 권한 제어 활성화</li>
-            <li>실무 파일 호환을 위한 한글 CSV(UTF-8 BOM)·PDF 폰트 내장</li>
+            <li><strong>THKC Tools</strong> 사내 전용 화면과 한국어 메뉴를 기본 적용하고 외부 데이터 전송을 차단</li>
+            <li>실무에서 자주 쓰는 <strong>한글 엑셀(CSV)·PDF 문서 호환</strong>과 부서·폴더별 접근 권한 제어 내장</li>
           </ul>
         </article>
         <article class="pillar">
-          <span class="p-eyebrow">DATA &amp; AI 02 · 데이터 소스와 통제된 제작</span>
-          <h3>데이터 소스 제공 및 AI 제작 지원</h3>
+          <span class="p-eyebrow">DATA &amp; AI 02 · 준비된 업무 재료</span>
+          <h3>저장소와 AI를 미리 연결해 제공</h3>
           <ul>
-            <li>연결 가능한 다양한 데이터 소스 중 <strong>Amazon S3</strong>(퍼블릭 차단)와 <strong><code>gpt-6.2-sol</code> API</strong>를 데이터 소스로 연결해 제공</li>
-            <li>현업이 대화형 AI에 <strong>MCP OAuth</strong>를 연결해 앱을 제작할 수 있도록 지원</li>
+            <li>파일 보관함(<strong>Amazon S3</strong>), 자체 DB, <strong><code>gpt-6-luna</code> AI 모델</strong>을 플랫폼에 사전 연결</li>
+            <li>현업은 복잡한 설정 없이 <strong>승인된 AI 연결(MCP OAuth)</strong>만으로 안전하게 앱을 제작</li>
           </ul>
         </article>
         <article class="pillar">
-          <span class="p-eyebrow">INFRA 03 · 시범 인프라 및 관측성</span>
-          <h3>구독료 0원, 실측 기반 인프라 운영</h3>
+          <span class="p-eyebrow">COST 03 · 부담 없는 운영</span>
+          <h3>인당 구독료 0원, 가벼운 운영 비용</h3>
           <ul>
-            <li>오픈소스 자체 구축으로 사용자 증가에 따른 <strong>인당 라이선스비 없음</strong></li>
-            <li><strong>CloudWatch Agent</strong>를 설치해 메모리·Swap·디스크 실사용률과 경보를 수집하며 실부하 기반 적정 스펙 산정</li>
+            <li>오픈소스 자체 구축으로 전사 사용자가 늘어나도 <strong>인당 라이선스 구독료 없음</strong></li>
+            <li>실시간 서버 모니터링(<strong>CloudWatch</strong>)을 통해 실제 사용량에 맞는 적정 비용만 유지</li>
           </ul>
-          <div class="p-stat">현재 시범 서버 실측 <b id="plat-cost"></b><br><span>EC2 · EBS 50GB · IPv4 · CloudFront · S3 합산 (Cost Explorer 기준)</span></div>
+          <div class="p-stat">현재 시범 서버 실측 <b id="plat-cost"></b><br><span>AWS 서버 · 저장소 · 보안 네트워크 합산 실측 비용</span></div>
         </article>
       </div>
     </div>
-    <aside class="notes">오픈소스 ToolJet을 사내 환경에 맞게 커스텀해 AWS에 올리고, 연결 가능한 수많은 데이터 소스 중 우선 내장 DB·S3·gpt-6.2-sol API를 연결해 주었으며, 현업이 MCP OAuth로 앱을 제작할 수 있도록 구성했다는 점을 설명합니다.</aside>
-  </section>
-
-  <!-- 3 Part 1-2: 앱 플랫폼 소개 (현업이 얼마나 쉽게 개발했는지) -->
-  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식" data-speaker="2" data-secs="40">
-    <header>
-      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>비개발자 현업의 앱 제작 경험</p>
-      <h2>코딩이나 DB 문법을 몰라도, 현업이 평소 말로 업무 앱을 만들고 바로 고칩니다</h2>
-      <p class="lead">IT가 데이터 소스만 미리 연결해 두면, 화면 배치부터 데이터 연결·수정까지 비개발자가 대화만으로 완성합니다.</p>
-    </header>
-    <div class="body">
-      <ol class="flow">
-        <li class="step"><span class="who">현업 담당자</span><h3>평소 말로 화면 요청</h3><p>“재고 엑셀 올리면 납기랑 비교해서 발주 필요한 품목만 보여줘”처럼 설명합니다</p></li>
-        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-        <li class="step ai"><span class="who">AI + MCP OAuth</span><h3>화면·데이터 자동 연결</h3><p>플랫폼에 연결된 DB, S3, <code>gpt-6.2-sol</code> API를 조합해 표·입력폼·계산식을 만듭니다</p></li>
-        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-        <li class="step ai"><span class="who">AI 자동 점검</span><h3>직접 열어 동작 확인</h3><p>브라우저로 앱을 직접 열어 버튼을 눌러 보고 오류가 있으면 스스로 수정합니다</p></li>
-        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
-        <li class="step"><span class="who">현업 담당자</span><h3>써 보며 한 줄로 개선</h3><p>“판정 사유 열도 옆에 띄워 줘”처럼 실무에 써 보며 그 자리에서 바로 고칩니다</p></li>
-      </ol>
-      <p class="again">기획서 작성 · 개발 대기 · 배포 요청 없이 현업에서 즉시 반복 개선</p>
-      <div class="ease-grid">
-        <article class="ease-card">
-          <span class="ease-k">EASE 01 · 기술 장벽 제거</span>
-          <h4>코딩 · SQL · 서버 배포 작업 제로</h4>
-          <p>프론트엔드 코드나 복잡한 쿼리를 직접 짜지 않고, 완성 즉시 사내 웹 주소로 동료들과 함께 씁니다.</p>
-        </article>
-        <article class="ease-card">
-          <span class="ease-k">EASE 02 · 준비된 블록 조합</span>
-          <h4>연결된 데이터 소스를 바로 호출</h4>
-          <p>API 키 관리나 스토리지 설정을 고민할 필요 없이, IT가 연결해 둔 S3와 AI 모델을 말로 불러다 씁니다.</p>
-        </article>
-        <article class="ease-card">
-          <span class="ease-k">EASE 03 · 현업 검증 완료</span>
-          <h4>비개발자 2명이 복합 앱 3종 직접 완성</h4>
-          <p>단순 입력폼 수준을 넘어 4,012행 지식 챗봇, 588품목 발주 판정 앱, 8개 화면 협업 앱까지 직접 구현했습니다.</p>
-        </article>
-      </div>
-    </div>
-    <aside class="notes">현업 담당자가 얼마나 쉽게 앱을 만들 수 있었는지만 강조합니다. 데이터 소스가 이미 연결되어 있으니 코딩을 전혀 몰라도 말로 요청하고 바로 고쳐 쓸 수 있었다는 점을 짚고 사례 발표로 넘깁니다.</aside>
+    <aside class="notes">앞 장에서 본 쉬운 앱 제작이 가능했던 이유를 비개발자 눈높이로 짧게 뒷받침합니다. 사내 전용 한국어 환경에 저장소와 AI를 미리 안전하게 연결해 두었고, 인당 구독료도 0원이라는 점만 짚고 바로 현업 사례 발표로 넘깁니다.</aside>
   </section>
 
   <!-- 4 Part 2-1: 사례 1 (서비스/CRM 업무 챗봇) -->
@@ -661,7 +701,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         <article class="exp-card accent-top">
           <span class="exp-k">CONNECTOR 04 · 손쉬운 기능 확장</span>
           <h3>Slack 메시지 알림 등 다양한 데이터 소스 연동</h3>
-          <p>현재 연결한 S3·<code>gpt-6.2-sol</code> API처럼 <strong>Slack 메시지 알림</strong>, 사내 문서·외부 서비스 등 데이터 소스만 추가 등록하면 비개발자가 알림·자동화 기능까지 즉시 확장합니다.</p>
+          <p>현재 연결한 S3·<code>gpt-6-luna</code> API처럼 <strong>Slack 메시지 알림</strong>, 사내 문서·외부 서비스 등 데이터 소스만 추가 등록하면 비개발자가 알림·자동화 기능까지 즉시 확장합니다.</p>
         </article>
       </div>
     </div>
@@ -728,7 +768,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           <h3>모니터링 실측 기반 스펙 산정 및 비용 관리</h3>
           <div class="c3-block">
             <span class="c-badge now">현재 적용</span>
-            <p>오픈소스 자체 구축으로 <strong>인당 라이선스비 0원</strong>. 시범 서버 실측 <strong id="concern-aws-cost"></strong> + <code>gpt-6.2-sol</code> API <span id="concern-ai-cost"></span>. <strong>CloudWatch Agent</strong>(메모리·Swap·디스크·경보) 실시간 수집 가동</p>
+            <p>오픈소스 자체 구축으로 <strong>인당 라이선스비 0원</strong>. 시범 서버 실측 <strong id="concern-aws-cost"></strong> + <code>gpt-6-luna</code> API <span id="concern-ai-cost"></span>. <strong>CloudWatch Agent</strong>(메모리·Swap·디스크·경보) 실시간 수집 가동</p>
           </div>
           <div class="c3-block plan">
             <span class="c-badge plan">확장 보완</span>
