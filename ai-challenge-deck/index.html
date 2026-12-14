@@ -421,7 +421,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         <article class="ease-card highlight">
           <span class="ease-k">EASE 03 · 현업 실증 완료</span>
           <h4>비개발자 2명이 복합 앱 3종 직접 완성</h4>
-          <p><strong>4,012행 지식 챗봇</strong>, <strong>588품목 발주 판정 앱</strong>, <strong>8개 화면 협업 앱</strong>까지 현업이 직접 구현했습니다.</p>
+          <p><strong>4,012행 지식 챗봇</strong>, <strong>588품목 발주 판정 앱</strong>, <strong>5개 메뉴(11개 화면) 협업·지식 앱</strong>까지 현업이 직접 구현했습니다.</p>
         </article>
       </div>
     </div>
@@ -461,6 +461,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             <li>파일 보관함(<strong>Amazon S3</strong>), 자체 DB, <strong><code>gpt-6-luna</code> AI 모델</strong>을 플랫폼에 사전 연결</li>
             <li>현업은 복잡한 설정 없이 <strong>승인된 AI 연결(MCP OAuth)</strong>만으로 안전하게 앱을 제작</li>
           </ul>
+          <div class="p-stat">12월 AI API 실측 <b id="plat-ai-cost"></b><br><span id="plat-ai-usage"></span></div>
         </article>
         <article class="pillar">
           <span class="p-eyebrow">COST 03 · 부담 없는 운영</span>
@@ -548,40 +549,40 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   <section class="slide" id="s-case-collab" data-title="2. 사례 3 · 전사 업무 요청·협업 관리" data-speaker="1" data-secs="55">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례 3</b>부서 간 협업 · 전사 업무 요청·협업 관리</p>
-      <h2>메신저에 흩어지던 부서 간 요청을 추적하고, 답변은 사내 지식으로 쌓습니다</h2>
+      <h2>흩어진 부서 간 요청을 모으고, 답변과 제품 자료를 업무 지식으로 쌓습니다</h2>
     </header>
     <div class="body">
       <div class="case">
         <figure class="shot">
           <img src="assets/track-request.png" alt="업무 요청 등록 화면. 재입고 일정 확인 요청을 적자 오른쪽 AI 도우미가 요청 요약, 추천 업무 유형, 추천 담당 부서를 판단 근거와 함께 보여 준다." width="2340" height="1500">
-          <figcaption>실제 운영 화면 · AI가 업무 유형과 담당 부서를 근거와 함께 제안하고 사람이 확인 후 반영합니다</figcaption>
+          <figcaption>실제 운영 화면(v1 미리보기) · AI는 정리·추천하고 최종 결정과 지식 승인은 사람이 수행합니다</figcaption>
         </figure>
         <div>
           <div class="maker-row">
             <p class="maker" data-maker="1"></p>
             <span class="pool-chip" data-t="tools.collab.poolRef"></span>
           </div>
-          <p class="before-box"><b>기존 불편</b>부서 간 요청이 전화·메신저에 흩어져 담당자와 지연 건을 매번 다시 물어야 하고, 처리 결과가 개인 기억에만 남아 같은 문의가 반복됐습니다.</p>
+          <p class="before-box"><b>기존 불편</b>요청이 메신저·전화·이메일에 흩어져 진행 상황과 지연을 매번 다시 물어야 하고, 답변과 제조사별 제품설명서가 개인에게만 남아 반복 문의가 이어졌습니다.</p>
           <ul class="points">
-            <li>요청 내용을 적으면 AI가 핵심 요약, 업무 유형, 담당 부서를 추천하고 희망일 경과 건은 지연 목록에 자동 집계합니다</li>
-            <li>처리가 끝난 답변은 AI가 지식 초안으로 정리하며, 검토·승인을 거친 내용만 사내 지식 검색에 공개됩니다</li>
+            <li>AI가 요청 요약·업무 유형·담당 부서를 근거와 함께 추천하고, 상태 6단계 이력 기록과 희망일 경과 건(‘N일 지연’) 자동 집계를 수행합니다</li>
+            <li>완료 답변의 AI 지식 후보(개인정보 가림)부터 매뉴얼·엑셀·제조사 설명서(AI 항목·출처 쪽 판독)까지 사람 승인 후 근거 기반으로 검색합니다</li>
           </ul>
-          <ol class="loop" aria-label="요청이 사내 지식으로 축적되는 흐름">
-            <li>업무 요청</li><li class="arrow" aria-hidden="true">→</li>
-            <li>담당 처리</li><li class="arrow" aria-hidden="true">→</li>
-            <li class="ai">AI 지식 초안</li><li class="arrow" aria-hidden="true">→</li>
-            <li>검토·승인</li><li class="arrow" aria-hidden="true">→</li>
-            <li>재검색 활용</li>
+          <ol class="loop" aria-label="요청과 자료가 사내 지식으로 축적되는 흐름">
+            <li>업무 요청·자료</li><li class="arrow" aria-hidden="true">→</li>
+            <li>처리·이력</li><li class="arrow" aria-hidden="true">→</li>
+            <li class="ai">AI 후보·판독</li><li class="arrow" aria-hidden="true">→</li>
+            <li>사람 승인</li><li class="arrow" aria-hidden="true">→</li>
+            <li>근거 검색</li>
           </ol>
           <div class="tiles">
-            <div class="tile"><div><div class="t-label">요청 1건의 진행 상황을 확인하는 시간</div><div class="t-note">실제 요청 <span data-v="tools.collab.sample" data-unit="건"></span> 전·후 비교 측정</div></div><div class="t-value" id="collab-ba"></div></div>
-            <div class="tile"><div><div class="t-label">등록된 부서 간 실제 요청</div><div class="t-note">참여 부서 <span data-v="tools.collab.depts" data-unit="개"></span> · 첫 응답 평균 <span data-v="tools.collab.firstReply"></span></div></div><div class="t-value"><span data-v="tools.collab.requests" data-unit="건"></span></div></div>
-            <div class="tile"><div><div class="t-label">승인 완료된 사내 지식</div><div class="t-note">요청·지연·지식 관리까지 총 8개 화면 운영</div></div><div class="t-value"><span data-v="tools.collab.knowledge" data-unit="건"></span></div></div>
+            <div class="tile"><div><div class="t-label">반복 문의 1건 해결 시간 (예상치)</div><div class="t-note">담당자 문의 → 지식 검색 · 제품 정보 <span id="collab-prod-ba"></span> · 진행 문의 −<span data-v="tools.collab.statusAskCutPct" data-unit="%"></span></div></div><div class="t-value" id="collab-ba"></div></div>
+            <div class="tile"><div><div class="t-label">전사 적용 시 예상 절감 (중간 시나리오)</div><div class="t-note">월 <span data-v="tools.collab.savedMonthlyHours" data-unit="시간"></span> · 요청 월 <span data-v="tools.collab.perMonth" data-unit="건"></span>·제품 문의 <span data-v="tools.collab.productPerMonth" data-unit="건"></span> (보수 130~낙관 896시간/년)</div></div><div class="t-value"><span class="unit" style="margin:0 .12em 0 0">연</span><span data-v="tools.collab.savedYearlyHours" data-unit="시간"></span></div></div>
+            <div class="tile"><div><div class="t-label">시범 운영 실측 (<span data-t="tools.collab.verifiedDate"></span> 확인 · <span data-v="tools.collab.menus" data-unit="개"></span> 메뉴 <span data-v="tools.collab.screens" data-unit="개"></span> 화면)</div><div class="t-note">완료 <span data-v="tools.collab.requestsDone"></span>·지연 <span data-v="tools.collab.requestsDelayed"></span> · 매뉴얼 <span data-v="tools.collab.manuals"></span> · 승인 엑셀 <span data-v="tools.collab.excels" data-unit="개"></span>(<span data-v="tools.collab.excelRows" data-unit="행"></span>) · 제품 <span data-v="tools.collab.productsTotal" data-unit="개"></span>(승인 <span data-v="tools.collab.productsApproved"></span>)</div></div><div class="t-value"><span class="unit" style="margin:0 .12em 0 0">요청</span><span data-v="tools.collab.requests" data-unit="건"></span> <span class="unit" style="margin:0 .12em">· 승인</span><span data-v="tools.collab.knowledge" data-unit="건"></span></div></div>
           </div>
         </div>
       </div>
     </div>
-    <aside class="notes">요청 추적과 지연 관리뿐 아니라, 처리 결과가 승인 절차를 거쳐 사내 지식 베이스로 자동 축적되는 선순환 구조를 짚습니다.</aside>
+    <aside class="notes">요청·지연 추적과 AI 주간 보고서뿐 아니라, 완료 답변·매뉴얼·엑셀(1,089행)·제조사 제품설명서까지 AI가 정리하고 사람이 승인해 지식으로 쌓는 구조임을 설명합니다. 시간 절감 수치는 전사 적용 시나리오 예상치(연 344시간, 월 28.6시간)이며 12/10 시범 운영 실측 데이터와 명확히 구분해 말씀드립니다.</aside>
   </section>
 
   <!-- 7 Part 2-4: 실사용 화면 시연 -->
@@ -616,12 +617,12 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             <h3>전사 업무 요청·협업 관리</h3>
             <span class="owner-note" data-owner-note="1"></span>
           </div>
-          <p>협업 요청을 입력해 AI 담당 부서 추천을 확인하고, 지연 목록과 지식 승인 대기 화면을 확인합니다.</p>
-          <div class="say"><span>시연 흐름</span><q>요청 등록·AI 추천 → 지연 목록 → 지식 승인</q></div>
+          <p>대시보드 지연 업무 확인부터 AI 담당 부서 추천, 답변의 지식 승인·근거 검색, 제품설명서 질문까지 이어서 확인합니다.</p>
+          <div class="say"><span>시연 흐름</span><q>대시보드 지연 확인 → 요청 AI 추천 → 답변 지식 승인</q><q>지식·제품 질문: “SS 지팡이 최대하중은?”</q></div>
         </article>
       </div>
     </div>
-    <aside class="notes">챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고 실제 운영 중인 앱을 직접 시연합니다.</aside>
+    <aside class="notes">챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고 실제 운영 중인 앱을 시연합니다. 업무 요청 앱은 관리자 한 계정으로 요청자·담당자 흐름을 모두 보여 주므로 ‘지금부터 담당자 입장’이라고 말로 구분하고, 승인 전 답변은 검색되지 않는 점을 함께 짚습니다.</aside>
   </section>
 
   <!-- 8 Part 2-5: 업무 개선 성과 종합 -->
@@ -644,7 +645,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             </thead>
             <tbody id="impact-rows"></tbody>
           </table>
-          <p class="fx-note"><code>월 절감 시간 = (도입 전 − 도입 후) × 월간 처리 건수</code> · 동일 실무 표본을 두 방식으로 처리하며 초시계로 실측했습니다. 측정 기간 <span data-v="project.measurePeriod" data-tbd="측정 예정"></span></p>
+          <p class="fx-note"><code>앱 1·2 = (도입 전 − 도입 후) × 월간 건수 실측</code> · <code>앱 3 = 반복·진행·제품 문의 중간 시나리오 예상치(월 28.6시간, 연 344시간 · 보수 130~낙관 896시간/년)</code> · 측정 기간 <span data-v="project.measurePeriod" data-tbd="측정 예정"></span></p>
         </div>
         <div>
           <div class="hero">
@@ -874,7 +875,9 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     const t = D.tools[k], b = toSec(t.before), a = toSec(t.after), d = (derived[k] = {});
     d.w = b && a != null ? Math.max(a / b, 0.012) : null;
     d.cut = b && a != null && a < b ? Math.round((1 - a / b) * 100) : null;
-    d.saved = b != null && a != null && isNum(t.perMonth) ? hours(Math.max(0, (b - a) * t.perMonth) / 3600) : null;
+    d.saved = isNum(t.savedMonthlyHours)
+      ? t.savedMonthlyHours
+      : (b != null && a != null && isNum(t.perMonth) ? hours(Math.max(0, (b - a) * t.perMonth) / 3600) : null);
     if (d.saved == null) complete = false; else total += d.saved;
   });
   derived.total = complete ? Math.round(total * 10) / 10 : null;
@@ -890,7 +893,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     if (isNum(v) && ds.fmt === "won") { el.innerHTML = "약 " + num(v) + unit("원"); return; }
     el.innerHTML = lead + val(v, ds.unit, ds.tbd);
   });
-  $$(".before-box .unit, .t-note .unit, .plain .unit, .c3-block .unit").forEach((u) => { u.style.fontSize = "1em"; u.style.fontWeight = "inherit"; u.style.marginLeft = "0"; });
+  $$(".before-box .unit, .t-label .unit, .t-note .unit, .plain .unit, .c3-block .unit").forEach((u) => { u.style.fontSize = "1em"; u.style.fontWeight = "inherit"; u.style.marginLeft = "0"; });
 
   const person = (i) => D.team[i] || { name: "", dept: "" };
   const who = (i) => { const p = person(i); return esc(p.name) + (p.dept ? ` · ${esc(p.dept)}` : ""); };
@@ -903,9 +906,27 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   if ($("#plat-cost")) $("#plat-cost").textContent = awsCostStr;
   if ($("#concern-aws-cost")) $("#concern-aws-cost").textContent = awsCostStr;
 
-  const aiMonthly = D.cost && D.cost.aiMonthly;
+  const C = D.cost || {};
+  const aiMonthly = C.aiMonthly;
+  const aiUsdStr = isNum(C.aiSpendUsd) ? ` ($${C.aiSpendUsd.toFixed(2)})` : "";
+  if ($("#plat-ai-cost")) {
+    $("#plat-ai-cost").textContent = isNum(aiMonthly) ? `약 ${num(aiMonthly)}원${aiUsdStr}` : "집계 예정";
+  }
+  if ($("#plat-ai-usage")) {
+    const usageMeta = [
+      isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : "",
+      isNum(C.aiTokens) ? `${num(C.aiTokens)} 토큰` : "",
+    ].filter(Boolean).join(" · ");
+    const budgetSuffix = isNum(C.aiBudgetUsd) ? ` (월 한도 $${num(C.aiBudgetUsd)})` : "";
+    $("#plat-ai-usage").textContent = usageMeta + budgetSuffix;
+  }
+  const aiDetailParts = [
+    isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : "",
+    isNum(C.aiTokens) ? `${num(Math.round(C.aiTokens / 10000))}만 토큰` : "",
+    `합산 월 약 ${num((P.awsMonthlyKrw || 0) + (aiMonthly || 0))}원`,
+  ].filter(Boolean);
   const aiCostHtml = isNum(aiMonthly)
-    ? `<strong>월 약 ${num(aiMonthly)}원</strong> (합산 월 약 ${num((P.awsMonthlyKrw || 0) + aiMonthly)}원)`
+    ? `<strong>${esc(C.aiPeriod || "월")} 약 ${num(aiMonthly)}원${aiUsdStr}</strong> (${aiDetailParts.join(" · ")})`
     : tbd("청구액 집계 예정");
   if ($("#concern-ai-cost")) $("#concern-ai-cost").innerHTML = aiCostHtml;
 
@@ -920,6 +941,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       : tbd();
   };
   TOOLS.forEach((k) => { const el = $("#" + k + "-ba"); if (el) el.innerHTML = short(k); });
+  if ($("#collab-prod-ba") && D.tools.collab && D.tools.collab.productBefore && D.tools.collab.productAfter) {
+    const pb = D.tools.collab.productBefore, pa = D.tools.collab.productAfter;
+    $("#collab-prod-ba").textContent = `${num(pb.value)}${pb.unit} → ${num(pa.value)}${pa.unit}`;
+  }
   (function () {
     const t = D.tools.crm;
     $("#crm-acc").innerHTML = isNum(t.checked) && isNum(t.correct) && t.checked > 0
@@ -940,20 +965,24 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     const line = (label, cls, w, q, extra) => `<div class="ba-line"><span class="ba-k">${label}</span><span class="ba-plot"><span class="ba-bar ${cls}" style="--w:${w}"></span><span class="ba-val">${qty(q)}</span>${extra || ""}</span></div>`;
     const ready = d.w != null;
     const chip = d.cut != null ? `<span class="delta">${DOWN}${d.cut}%<span class="sr"> 단축</span></span>` : "";
+    const note = t.baNote ? `<span class="save-sub">${esc(t.baNote)}</span>` : "";
     return line("전", ready ? "before" : "pending", ready ? 1 : 0.85, t.before) +
-      line("후", ready ? "after" : "pending", ready ? d.w : 0.3, t.after, chip);
+      line("후", ready ? "after" : "pending", ready ? d.w : 0.3, t.after, chip) + note;
   }
   const usage = {
     crm: (t) => (isNum(t.users) && isNum(t.uses) ? `<strong>${num(t.users)}명</strong> · 질문 <strong>${num(t.uses)}건</strong>` : tbd("사용 기록 집계 예정")) + `<small>기준자료 ${num(t.sources)}종 (${num(t.rows)}행) 연동</small>`,
     purchase: (t) => (isNum(t.orders) ? `실제 발주 <strong>${num(t.orders)}건</strong> 등록` : tbd("사용 기록 집계 예정")) + `<small>${num(t.items)}품목 중 ${num(t.flagged)}품목 발주 선별</small>`,
-    collab: (t) => (isNum(t.depts) && isNum(t.requests) ? `<strong>${num(t.depts)}개 부서</strong> · 요청 <strong>${num(t.requests)}건</strong>` : tbd("사용 기록 집계 예정")) + `<small>지식 승인 ${isNum(t.knowledge) ? num(t.knowledge) + "건" : "집계 예정"} · 8개 화면</small>`,
+    collab: (t) => (isNum(t.requests) ? `시범 요청 <strong>${num(t.requests)}건</strong>(완료 ${num(t.requestsDone || 0)}·지연 ${num(t.requestsDelayed || 0)}) · <strong>${num(t.depts)}개 부서</strong>` : tbd("사용 기록 집계 예정")) + `<small>매뉴얼 ${num(t.manuals || 0)} · 승인 엑셀 ${num(t.excels || 0)}개(${num(t.excelRows || 0)}행) · 제품 ${num(t.productsTotal || 0)}개(승인 ${num(t.productsApproved || 0)})</small>`,
   };
   const stageBadge = (i) => `<span class="stage-pill${i === 3 ? " live" : ""}">${i === 3 ? CHECK : ""}${esc(STAGES[i] || "")}</span>`;
 
   $("#impact-rows").innerHTML = TOOLS.map((k) => {
     const t = D.tools[k], d = derived[k], ownerDept = person(t.owner).dept || person(t.owner).name;
+    const saveSub = t.isEstimate && isNum(t.savedYearlyHours)
+      ? `예상치 · 연 ${num(t.savedYearlyHours)}시간 (중간)`
+      : `월 ${num(t.perMonth)}${PER[k]} 기준`;
     const saveCell = d.saved != null
-      ? `<span class="save-cell">${num(d.saved)}${unit("시간")}</span><span class="save-sub">월 ${num(t.perMonth)}${PER[k]} 기준</span>`
+      ? `<span class="save-cell">${num(d.saved)}${unit("시간")}</span><span class="save-sub">${esc(saveSub)}</span>`
       : `${tbd("절감 계산 예정")}<span class="save-sub">월 건수 ${isNum(t.perMonth) ? num(t.perMonth) + PER[k] : "입력 예정"}</span>`;
     return `<tr><th scope="row"><span class="app-domain">${esc(ownerDept)}</span><span class="app-title">${esc(t.name)}</span></th><td>${beforeAfter(k)}</td><td>${saveCell}</td><td class="use-cell">${usage[k](t)}${stageBadge(t.stage)}</td></tr>`;
   }).join("");

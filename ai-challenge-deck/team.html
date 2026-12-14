@@ -135,7 +135,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
       <li><strong>플랫폼 기반:</strong> ToolJet Community Edition(<code>v4.0.2-beta</code>, AGPL-3.0) 커스텀 → <code>THKC Tools</code> 리브랜딩, 한국어 기본화, 외부 텔레메트리(<code>hub.tooljet.io</code>) 제거, 한글 CSV(UTF-8 BOM)·PDF(<code>Noto Sans KR</code>) 패치.</li>
       <li><strong>데이터 소스 및 AI 제작:</strong> 다양한 데이터 소스 중 내장 DB, <code>Amazon S3</code>, <code>gpt-6-luna</code> API를 연결해 제공하고, 현업이 <code>MCP OAuth</code>로 앱을 제작할 수 있도록 지원.</li>
       <li><strong>AWS 아키텍처 및 CloudWatch 모니터링:</strong> <code>ap-southeast-2</code> 리전 <code>EC2 t3.small</code>(2 vCPU, 2 GiB) + <code>EBS gp3 50 GiB</code> + <code>S3</code>(퍼블릭 차단) + <code>CloudFront</code>(HTTPS 전용, EC2 직접 IP·SSH 차단). <strong>CloudWatch Agent(<code>CWAgent</code>) 및 메모리·디스크 85% 경보 설치 완료</strong> (초기 점검: 메모리 약 57% 사용, 루트 디스크 50GB 중 40GB[79%, 8GB 스왑파일 포함] 사용 중 → 실사용 기간 부하를 계측해 적정 스펙 산정).</li>
-      <li><strong>AWS 실측 비용:</strong> Cost Explorer 실측 일평균 <code>$0.91</code> → 30일 환산 <strong>월 약 3.9만 원(<code>$27.4</code>/월)</strong>. 여기에 <code>gpt-6-luna</code> API 월 청구액만 확인해 <code>data.js</code>의 <code>cost.aiMonthly</code>에 입력하면 됩니다.</li>
+      <li><strong>AWS 및 AI API 실측 비용:</strong> AWS Cost Explorer 실측 일평균 <code>$0.91</code> → 30일 환산 <strong>월 약 3.9만 원(<code>$27.4</code>/월)</strong>. <code>gpt-6-luna</code> API 12월 실측 <strong><code>$0.17</code>(약 240원 · 212회 호출 · 1,110,071 토큰 · 월 한도 <code>$100</code>)</strong> 반영 완료.</li>
     </ul>
   </section>
 
@@ -215,9 +215,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
         <tbody>
           <tr><th scope="row">AWS 서버와 회사 정보는 안전합니까?</th><td><span class="who">김대현</span></td><td>CloudFront HTTPS 전용 인입(EC2 직접 IP·SSH 차단), S3 퍼블릭 전면 차단, 외부 텔레메트리 제거, 사내 DB는 공개 View·전용 API만 연결</td></tr>
           <tr><th scope="row">현재 서버 스펙이 적정한지 어떻게 아나요?</th><td><span class="who">김대현</span></td><td>EC2에 CloudWatch Agent와 85% 경보를 설치해 메모리·Swap·디스크 사용률을 1분 단위로 실측 중이며, 시범 운영 피크치를 근거로 전사 확장 적정 스펙을 산정</td></tr>
-          <tr><th scope="row">전사 확장 시 비용이 크게 늘지 않습니까?</th><td><span class="who">김대현</span></td><td>오픈소스라 인당 라이선스비 0원, 현재 시범 서버 실측 월 약 3.9만 원($27.4/월) + gpt-6-luna API 종량 과금, 부서별 API 한도 및 실측 기반 증설로 통제</td></tr>
+          <tr><th scope="row">전사 확장 시 비용이 크게 늘지 않습니까?</th><td><span class="who">김대현</span></td><td>오픈소스라 인당 라이선스비 0원, 현재 시범 서버 실측 월 약 3.9만 원($27.4/월) + gpt-6-luna API 12월 실측 약 240원($0.17 · 212회 호출 · 111만 토큰), 월 예산 한도($100) 및 실측 기반 증설로 통제</td></tr>
           <tr><th scope="row">전사로 넓히면 IT센터 일이 더 많아지지 않나요?</th><td><span class="who">김대현</span></td><td>화면은 부서별 지정 빌더가 직접 만들고 IT는 데이터 소스 권한 부여만 담당. 사내 데이터 반영 기능도 현업이 완성한 화면을 보고 전용 API만 만들어 주어 소통 공수 최소화</td></tr>
           <tr><th scope="row">발주 수량 판정 기준은 무엇입니까?</th><td><span class="who">박채연</span></td><td>월평균 판매량·제조사 납기·미입고·안전재고 기반 예상 소진일 산식 및 판정 사유 명시</td></tr>
+          <tr><th scope="row">업무 요청 앱은 일반 게시판과 무엇이 다르고, 잘못된 지식이 쌓이진 않나요?</th><td><span class="who">박채연</span></td><td>상태 6단계·담당·기한 관리(‘N일 지연’ 자동 집계)에 더해 답변·매뉴얼·엑셀(1,089행)·제조사 제품설명서를 지식으로 연결하며, AI는 개인정보를 가린 후보까지만 만들고 사람이 검토·승인한 내용만 검색에 노출(수정 이력 보관)</td></tr>
+          <tr><th scope="row">업무 요청 앱의 연 344시간 절감은 어떻게 계산했습니까?</th><td><span class="who">박채연</span></td><td>전사 적용 중간 시나리오 예상치(반복 문의 638분 + 진행 확인 문의 600분 + 제품 문의 480분 = 월 1,718분 ≈ 28.6시간, 보수 130~낙관 896시간/년)임을 명시하고 12/10 시범 운영 실측(요청 4건·승인 자료 5건)과 구분해 제시, 운영 3개월 후 실데이터로 재산정</td></tr>
           <tr><th scope="row">ToolJet 오픈소스 라이선스(AGPL-3.0)는 괜찮습니까?</th><td><span class="who">김대현</span></td><td>외부 고객 대상 서비스 제공이 아닌 사내 임직원 내부 전용 운영이므로 소스 공개 의무 대상 아님 (토스 등 국내 기업도 내부 어드민 플랫폼으로 3년 이상 활용)</td></tr>
         </tbody>
       </table>
