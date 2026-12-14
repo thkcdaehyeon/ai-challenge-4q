@@ -24,19 +24,7 @@ window.FIELDS = [
   { path: "tools.crm.correct", label: "그중 답이 정확했던 수", owner: 0, slide: "s-case-crm", group: "서비스/CRM 챗봇",
     how: "틀린 답과 못 찾은 답은 따로 기록해 자료를 보강합니다." },
 
-  // 사례 2: 구매 발주·입고·재고 관리
-  { path: "tools.purchase.before.value", label: "발주 검토 1회 소요 시간 · 도입 전", owner: 1, slide: "s-case-purchase", group: "구매·재고 관리",
-    how: "엑셀로 품목별 소진일과 발주 수량을 계산하던 방식으로 한 번 수행하며 시간을 잽니다." },
-  { path: "tools.purchase.after.value", label: "발주 검토 1회 소요 시간 · 도입 후", owner: 1, slide: "s-case-purchase", group: "구매·재고 관리",
-    how: "같은 검토를 앱으로 수행합니다. 엑셀 업로드부터 발주 품목 확정까지 시간을 잽니다." },
-  { path: "tools.purchase.sample", label: "전·후를 잰 발주 검토 횟수", owner: 1, slide: "s-case-purchase", group: "구매·재고 관리",
-    how: "위 측정을 몇 회 수행했는지 적습니다." },
-  { path: "tools.purchase.perMonth", label: "한 달 발주 검토 횟수", owner: 1, slide: "s-impact", group: "구매·재고 관리",
-    how: "통상 한 달에 몇 번 발주 검토를 하는지 적습니다." },
-  { path: "tools.purchase.orders", label: "앱으로 등록한 실제 발주 건수", owner: 1, slide: "s-case-purchase", group: "구매·재고 관리",
-    how: "이번 주 실제 발주를 앱의 [발주 관리]에 등록한 건수입니다." },
-
-  // 사례 3: 전사 업무 요청·협업 관리 (2026-12-10 시범 운영 실측 + 전사 적용 예상 시나리오 반영)
+  // 사례 2: 전사 업무 요청·협업 관리 (2026-12-10 시범 운영 실측 + 전사 적용 예상 시나리오 반영)
   { path: "tools.collab.before.value", label: "반복 문의 1건 해결 시간 · 도입 전(예상치)", owner: 1, slide: "s-case-collab", group: "업무 요청·협업",
     how: "담당자에게 직접 문의해 해결하던 평균 예상 소요 시간(20분)입니다." },
   { path: "tools.collab.after.value", label: "반복 문의 1건 해결 시간 · 도입 후(예상치)", owner: 1, slide: "s-case-collab", group: "업무 요청·협업",
@@ -66,7 +54,7 @@ window.FIELDS = [
 window.CONFIRMS = [
   { key: "projectName", label: "프로젝트명이 Project Plan 등록명과 일치하는지", owner: 2, slide: "s-cover" },
   { key: "team", label: "구성원별 기여 내용이 Project Plan의 R&R과 일치하는지", owner: 2, slide: "s-team" },
-  { key: "screenshots", label: "사례 3장의 화면 캡처를 실사용 화면(민감정보 마스킹)으로 교체했는지", owner: 2, slide: "s-case-crm" },
+  { key: "screenshots", label: "사례 2장의 화면 캡처를 실사용 화면(민감정보 마스킹)으로 교체했는지", owner: 2, slide: "s-case-crm" },
   { key: "claims", label: "각 사례 슬라이드의 기능 설명이 실제 동작과 일치하는지", owner: 0, slide: "s-case-crm" },
   { key: "license", label: "AGPL-3.0 사내 내부 전용 사용 조건을 최종 확인했는지", owner: 2, slide: "s-concerns" },
 ];
@@ -80,9 +68,8 @@ window.TALK = [
   { id: "s-workflow", title: "1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식", speaker: 2, secs: 55 },
   { id: "s-platform", title: "1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반", speaker: 2, secs: 30 },
   { id: "s-case-crm", title: "2. 사례 1 · 서비스/CRM 업무 챗봇", speaker: 0, secs: 55 },
-  { id: "s-case-purchase", title: "2. 사례 2 · 구매 발주·입고·재고 관리", speaker: 1, secs: 55 },
-  { id: "s-case-collab", title: "2. 사례 3 · 전사 업무 요청·협업 관리", speaker: 1, secs: 55 },
-  { id: "s-demo", title: "2. 실사용 화면 시연", speaker: 0, secs: 90 },
+  { id: "s-case-collab", title: "2. 사례 2 · 전사 업무 요청·협업 관리", speaker: 1, secs: 60 },
+  { id: "s-demo", title: "2. 실사용 화면 시연", speaker: 0, secs: 75 },
   { id: "s-impact", title: "2. 업무 개선 성과 종합", speaker: 2, secs: 45 },
   { id: "s-expansion", title: "3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)", speaker: 2, secs: 50 },
   { id: "s-toss", title: "3. 외부 도입 검증 · 토스(Toss) 사례", speaker: 2, secs: 30 },

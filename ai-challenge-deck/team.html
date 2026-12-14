@@ -106,7 +106,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
 
   <section>
     <h2><span>1</span>발표 3단 구성 전략</h2>
-    <p class="one">1. 사내 앱 플랫폼 소개 → 2. 현업이 만든 앱 3종의 업무 개선 사례 → 3. 전사 확장(토스 검증 사례 포함) 및 우려 사항 정리</p>
+    <p class="one">1. 사내 앱 플랫폼 소개 → 2. 현업이 만든 앱 2종의 업무 개선 사례 → 3. 전사 확장(토스 검증 사례 포함) 및 우려 사항 정리</p>
     <p>우리 팀의 핵심 메시지는 분명합니다. <strong>오픈소스 ToolJet을 사내 환경(THKC Tools)에 맞게 커스텀해 AWS에 구축하고 필요한 데이터 소스(내장 DB·S3·<code>gpt-6-luna</code> API)만 연결해 주었더니, 비개발자인 현업 담당자 두 사람이 자기 부서 앱을 너무나 쉽게 직접 만들어 실무를 개선했다</strong>는 것입니다.</p>
     <p>전사 확장 역시 IT센터가 모든 화면을 개발하는 대신, <strong>워크스페이스·빌더 권한 분리, 공개 가능 View 전용 DB 권한, 완성된 화면 기반 전용 API 협업, Slack 알림 등 데이터 소스 등록과 통제만 맡아 IT 인력 투입을 최소화</strong>하는 구조로 설득합니다. 여기에 <strong>토스(Toss)의 ToolJet 300+ 사내 앱 도입 사례</strong>를 근거로 제시합니다.</p>
   </section>
@@ -118,11 +118,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
       <table class="wide">
         <thead><tr><th scope="col">평가 항목</th><th scope="col">배점</th><th scope="col">현재 상태</th><th scope="col">12/11까지 채울 근거</th></tr></thead>
         <tbody>
-          <tr><th scope="row">문제해결 효과·기대성과</th><td class="n">30</td><td>전·후 실측 시간 입력 전</td><td>3개 앱 각각의 전·후 처리 시간과 월간 합산 절감 시간 (4~6, 8장)</td></tr>
-          <tr><th scope="row">실제 업무 적용 수준</th><td class="n">25</td><td>사용가능 (제작자 위주 테스트)</td><td>적용중 전환 — 두 부서 동료가 실제 업무에 사용한 기록 (4~8장)</td></tr>
-          <tr><th scope="row">확산 가능성</th><td class="n">20</td><td>확장 아키텍처·토스 사례 반영</td><td>워크스페이스·DB View·전용 API·Slack 확장 구조 + 토스 사례 (2~3, 9~10장)</td></tr>
-          <tr><th scope="row">적용 시기·실행 가능성</th><td class="n">15</td><td>AWS 배포 및 CloudWatch 가동</td><td>즉시 적용 + 보안·모니터링 기반 적정 스펙/비용·운영 기준 (8, 11장)</td></tr>
-          <tr><th scope="row">혁신성·AI 활용 적절성</th><td class="n">10</td><td>MCP OAuth 제작 연결</td><td>S3·gpt-6-luna 연동 및 MCP OAuth 기반 현업 앱 제작 (2~3, 11장)</td></tr>
+          <tr><th scope="row">문제해결 효과·기대성과</th><td class="n">30</td><td>전·후 실측 시간 입력 전</td><td>2개 앱 각각의 처리 시간과 월간 절감 시간 (4~5, 7장)</td></tr>
+          <tr><th scope="row">실제 업무 적용 수준</th><td class="n">25</td><td>사용가능 (제작자 위주 테스트)</td><td>적용중 전환 — 부서 동료 실무 사용 및 시범 운영 기록 (4~7장)</td></tr>
+          <tr><th scope="row">확산 가능성</th><td class="n">20</td><td>확장 아키텍처·토스 사례 반영</td><td>워크스페이스·DB View·전용 API·Slack 확장 구조 + 토스 사례 (2~3, 8~9장)</td></tr>
+          <tr><th scope="row">적용 시기·실행 가능성</th><td class="n">15</td><td>AWS 배포 및 CloudWatch 가동</td><td>즉시 적용 + 보안·모니터링 기반 적정 스펙/비용·운영 기준 (7, 10장)</td></tr>
+          <tr><th scope="row">혁신성·AI 활용 적절성</th><td class="n">10</td><td>MCP OAuth 제작 연결</td><td>S3·gpt-6-luna 연동 및 MCP OAuth 기반 현업 앱 제작 (2~3, 10장)</td></tr>
         </tbody>
       </table>
     </div>
@@ -146,10 +146,10 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
     <div class="day">
       <h3>12/8 (화) <span>앱 정식 출시 및 도입 전 시간 실측</span></h3>
       <ul class="todo">
-        <li><input type="checkbox" id="t-1"><label for="t-1"><span class="who">김대현</span>발표 대상 앱 3종(서비스/CRM 챗봇, 구매·재고, 업무 요청)을 출시하고 두 부서 동료 계정을 발급합니다.</label></li>
+        <li><input type="checkbox" id="t-1"><label for="t-1"><span class="who">김대현</span>발표 대상 앱 2종(서비스/CRM 챗봇, 전사 업무 요청·협업 관리)을 출시하고 두 부서 동료 계정을 발급합니다.</label></li>
         <li><input type="checkbox" id="t-2"><label for="t-2"><span class="who">김대현</span><span class="who">김해인</span>챗봇을 하나로 통합합니다. 사용 기록이 남는 김해인 님 앱에 연속 질문과 이미지 기능을 반영합니다.</label></li>
         <li><input type="checkbox" id="t-3"><label for="t-3"><span class="who">김해인</span>챗봇 도입 전 시간을 잽니다. 지난주 실제 문의 10건을 기존 방식(엑셀·대화방)으로 다시 찾으며 초시계로 측정합니다.</label></li>
-        <li><input type="checkbox" id="t-4"><label for="t-4"><span class="who">박채연</span>발주 검토와 부서 간 업무 요청 확인의 도입 전 시간을 측정합니다.</label></li>
+        <li><input type="checkbox" id="t-4"><label for="t-4"><span class="who">박채연</span>전사 업무 요청·협업 관리 앱의 시범 데이터와 예상 절감 시나리오를 정리합니다.</label></li>
         <li><input type="checkbox" id="t-5"><label for="t-5"><span class="who">김해인</span><span class="who">박채연</span>팀 동료와 팀장께 이번 주 실무 사용을 안내합니다.</label></li>
       </ul>
     </div>
@@ -158,12 +158,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
       <h3>12/8 (화) ~ 12/11 (금) <span>실무 사용, CloudWatch 부하 관찰, 거버넌스 점검</span></h3>
       <ul class="todo">
         <li><input type="checkbox" id="t-6"><label for="t-6"><span class="who">김해인</span>실제 문의를 챗봇으로 먼저 확인하고, 원본 자료 30건 대조 정확도를 기록합니다.</label></li>
-        <li><input type="checkbox" id="t-7"><label for="t-7"><span class="who">박채연</span>이번 주 발주 검토를 앱으로 수행하고 실제 발주 건을 앱에 등록합니다.</label></li>
-        <li><input type="checkbox" id="t-8"><label for="t-8"><span class="who">박채연</span>타 부서 협업 요청을 앱으로 등록·처리하고 완료 건을 지식으로 승인합니다.</label></li>
+        <li><input type="checkbox" id="t-8"><label for="t-8"><span class="who">박채연</span>타 부서 협업 요청·매뉴얼·제품설명서를 앱으로 등록·검증하고 완료 건을 지식으로 승인합니다.</label></li>
         <li><input type="checkbox" id="t-9"><label for="t-9"><span class="who">김대현</span>매일 앱 사용 로그와 CloudWatch 메모리·디스크 지표를 확인합니다.</label></li>
         <li><input type="checkbox" id="t-10"><label for="t-10"><span class="who">김대현</span>수급자 개인정보 미포함 여부, <code>gpt-6-luna</code> API 월 사용료, 정보보안 담당 확인 결과를 <code>data.js</code>에 반영합니다.</label></li>
       </ul>
-      <p class="goal"><strong>이번 주 실사용 목표(예시)</strong> · 챗봇 질문 100건 및 사용자 3명 이상 · 실제 발주 1회차 이상 등록 · 협업 요청 20건, 2개 부서 참여, 승인 지식 5건 이상.</p>
+      <p class="goal"><strong>이번 주 실사용·시범 목표(예시)</strong> · 챗봇 질문 100건 및 사용자 3명 이상 · 협업 요청·매뉴얼·엑셀·제품설명서 승인 검증 완료.</p>
     </div>
 
     <div class="day">
@@ -204,7 +203,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
         <tfoot><tr><td></td><td>합계</td><td></td><td class="n" id="talk-total"></td></tr></tfoot>
       </table>
     </div>
-    <p>발표 제한 시간이 5~7분으로 짧을 경우 7장(시연)을 30~40초 핵심 영상으로 압축하고 12장(팀 역할)을 짧게 브리핑합니다. 현업 담당자가 직접 말하는 사례 3장(4~6장)과 확장·토스 사례·우려 사항(9~11장)은 핵심 설득 포인트이므로 유지합니다.</p>
+    <p>발표 제한 시간이 5~7분으로 짧을 경우 6장(시연)을 30~40초 핵심 영상으로 압축하고 11장(팀 역할)을 짧게 브리핑합니다. 현업 담당자가 직접 말하는 사례 2장(4~5장)과 확장·토스 사례·우려 사항(8~10장)은 핵심 설득 포인트이므로 유지합니다.</p>
   </section>
 
   <section>
@@ -217,7 +216,6 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
           <tr><th scope="row">현재 서버 스펙이 적정한지 어떻게 아나요?</th><td><span class="who">김대현</span></td><td>EC2에 CloudWatch Agent와 85% 경보를 설치해 메모리·Swap·디스크 사용률을 1분 단위로 실측 중이며, 시범 운영 피크치를 근거로 전사 확장 적정 스펙을 산정</td></tr>
           <tr><th scope="row">전사 확장 시 비용이 크게 늘지 않습니까?</th><td><span class="who">김대현</span></td><td>오픈소스라 인당 라이선스비 0원, 현재 시범 서버 실측 월 약 3.9만 원($27.4/월) + gpt-6-luna API 12월 실측 약 240원($0.17 · 212회 호출 · 111만 토큰), 월 예산 한도($100) 및 실측 기반 증설로 통제</td></tr>
           <tr><th scope="row">전사로 넓히면 IT센터 일이 더 많아지지 않나요?</th><td><span class="who">김대현</span></td><td>화면은 부서별 지정 빌더가 직접 만들고 IT는 데이터 소스 권한 부여만 담당. 사내 데이터 반영 기능도 현업이 완성한 화면을 보고 전용 API만 만들어 주어 소통 공수 최소화</td></tr>
-          <tr><th scope="row">발주 수량 판정 기준은 무엇입니까?</th><td><span class="who">박채연</span></td><td>월평균 판매량·제조사 납기·미입고·안전재고 기반 예상 소진일 산식 및 판정 사유 명시</td></tr>
           <tr><th scope="row">업무 요청 앱은 일반 게시판과 무엇이 다르고, 잘못된 지식이 쌓이진 않나요?</th><td><span class="who">박채연</span></td><td>상태 6단계·담당·기한 관리(‘N일 지연’ 자동 집계)에 더해 답변·매뉴얼·엑셀(1,089행)·제조사 제품설명서를 지식으로 연결하며, AI는 개인정보를 가린 후보까지만 만들고 사람이 검토·승인한 내용만 검색에 노출(수정 이력 보관)</td></tr>
           <tr><th scope="row">업무 요청 앱의 연 344시간 절감은 어떻게 계산했습니까?</th><td><span class="who">박채연</span></td><td>전사 적용 중간 시나리오 예상치(반복 문의 638분 + 진행 확인 문의 600분 + 제품 문의 480분 = 월 1,718분 ≈ 28.6시간, 보수 130~낙관 896시간/년)임을 명시하고 12/10 시범 운영 실측(요청 4건·승인 자료 5건)과 구분해 제시, 운영 3개월 후 실데이터로 재산정</td></tr>
           <tr><th scope="row">ToolJet 오픈소스 라이선스(AGPL-3.0)는 괜찮습니까?</th><td><span class="who">김대현</span></td><td>외부 고객 대상 서비스 제공이 아닌 사내 임직원 내부 전용 운영이므로 소스 공개 의무 대상 아님 (토스 등 국내 기업도 내부 어드민 플랫폼으로 3년 이상 활용)</td></tr>
