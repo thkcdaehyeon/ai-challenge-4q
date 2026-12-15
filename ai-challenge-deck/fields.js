@@ -35,7 +35,7 @@ window.FIELDS = [
     how: "중간 시나리오 기준 연 344시간(보수 130시간 ~ 낙관 896시간) 예상치입니다." },
   { path: "tools.collab.requests", label: "12/10 시범 운영 실측 업무 요청 수", owner: 1, slide: "s-case-collab", group: "업무 요청·협업",
     how: "2026-12-10 실제 앱 확인 기준 등록된 요청 건수(완료 3 · 지연 1)입니다." },
-  { path: "tools.collab.depts", label: "대시보드 현황 관리 부서 수", owner: 1, slide: "s-case-collab", group: "업무 요청·협업",
+  { path: "tools.collab.depts", label: "업무 현황 화면 관리 부서 수", owner: 1, slide: "s-case-collab", group: "업무 요청·협업",
     how: "부서별 현황에 구성된 7개 부서(SCM·인프라·CX·물류·디자인·IT·경영지원)입니다." },
   { path: "tools.collab.knowledge", label: "12/10 시범 운영 승인 지식·자료 수", owner: 1, slide: "s-case-collab", group: "업무 요청·협업",
     how: "매뉴얼 1건 + 승인 엑셀 3개 + 승인 제품 1개 합계입니다." },
@@ -47,8 +47,8 @@ window.FIELDS = [
     how: "예) 12/8~12/11" },
   { path: "team.2.dept", label: "김대현 소속 부서명", owner: 2, slide: "s-team", group: "공통·거버넌스",
     how: "챌린지 부서 인정 단위에 맞는 이름으로 적습니다. 예) IT센터" },
-  { path: "cost.aiMonthly", label: "월 AI API(gpt-6-luna) 사용료(원)", owner: 2, slide: "s-concerns", group: "공통·거버넌스",
-    how: "gpt-6-luna API 청구액(원)을 적습니다. AWS 인프라 실측 월 39,000원과 합산해 총 운영비로 표시됩니다." },
+  { path: "cost.aiMonthly", label: "월 AI API(Claude Haiku 5.5·OpenAI 임베딩) 사용료(원)", owner: 2, slide: "s-concerns", group: "공통·거버넌스",
+    how: "Claude API와 OpenAI API 청구액 합계(원)를 적습니다. Claude 금액은 Console 청구액 또는 토큰 × 정가 환산치를 씁니다. AWS 인프라 실측 월 39,000원과 합산해 총 운영비로 표시됩니다." },
 ];
 
 window.CONFIRMS = [

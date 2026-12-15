@@ -23,12 +23,25 @@ window.DECK = {
     ossBase: "ToolJet CE (v4.0.2-beta · AGPL-3.0) 자체 커스텀",
     compute: "AWS EC2 t3.small (2 vCPU · 2 GiB) + EBS gp3 50 GiB (시범 운영 사양)",
     network: "CloudFront HTTPS 전용 인입 (EC2 직접 IP·SSH 차단) + S3 퍼블릭 차단",
-    dataSources: "다양한 연동 커넥터 중 내장 DB · Amazon S3 · gpt-6-luna API 연결 제공",
+    dataSources: "다양한 연동 커넥터 중 내장 DB · Amazon S3 · Claude Haiku 5.5 API · Qdrant 벡터 검색 연결 제공", // 12/15 출시 버전 기준 (임베딩은 OpenAI text-embedding-3-small)
     aiControl: "현업 MCP OAuth 제작 연결 지원",
     monitoring: "CloudWatch Agent(메모리·Swap·디스크 사용률) 실시간 수집 기반 적정 스펙 산정",
     awsDailyUsd: 0.91,     // Cost Explorer 11/26~12/06 일평균 실측 ($0.9116/일)
     awsMonthlyUsd: 27.4,   // 30일 환산 실측 ($27.35/월)
     awsMonthlyKrw: 39000,  // 환율 반영 월 약 3.9만 원 (EC2·EBS·IPv4·CloudFront·S3 합산)
+    awsMtdUsd: 12.83,      // AWS 콘솔 홈 '이번 달' 12월 누적 비용 (12/15 확인 · 약 14일분 → 일평균 약 $0.92로 위 월 환산과 일치)
+    awsMtdAsOf: "12/15",   // 위 누적 비용 확인일
+    // 참고: 12/15 기준 AWS 크레딧 잔액 US$79.22 (저렴한 서버 비용으로 운영 가능함을 보여 주는 근거 수치)
+    // CloudWatch 개요 화면 12/15 확인 (CWAgent 경보 2종: thkc-tooljet-mem-used-high · thkc-tooljet-disk-used-high, 기준 85%)
+    stability: {
+      checked: "12/15",     // 확인일
+      period: "최근 1주",    // 그래프 조회 범위 (12/8~12/15)
+      memPct: "40~70",      // 메모리 사용률 범위(%) — 순간 피크 약 70%
+      diskPct: "77~79",     // 디스크 사용률 범위(%) — 12/12경 79% → 77%로 감소
+      alarmPct: 85,         // 경보 기준(%)
+      alarms: 2,            // 설정된 경보 수
+      alarmsFiring: 0,      // 경보 상태인 경보 수 (2종 모두 정상)
+    },
   },
 
   // 외부 검증 사례 (Social Proof: Toss 공식 ToolJet 도입 사례 https://tooljet.com/case-study/toss)
@@ -61,7 +74,7 @@ window.DECK = {
       dept: "복지용구운영팀",
       part: "전사 업무 요청·지식 앱 제작",
       did: [
-        "전사 업무 요청·협업 관리 앱(5개 메뉴·11개 화면) 직접 제작",
+        "전사 업무 요청·협업 관리 앱(6개 메뉴·10개 화면) 직접 제작",
         "AI 담당 부서 추천·지연 자동 집계 및 답변 지식 승인 구조 설계",
         "매뉴얼·엑셀(1,089행)·제조사 제품설명서 AI 판독 시범 검증",
       ],
@@ -72,7 +85,7 @@ window.DECK = {
       part: "앱 플랫폼 커스텀·AWS·데이터소스 연결",
       did: [
         "ToolJet 사내 맞춤 커스텀 및 AWS 배포·CloudWatch 모니터링 구축",
-        "S3 · gpt-6-luna API 데이터 소스 연결 및 MCP OAuth 제작 환경 제공",
+        "S3 · Claude API 데이터 소스 연결 및 MCP OAuth 제작 환경 제공",
         "현업 앱 제작 지원",
       ],
     },
@@ -87,7 +100,7 @@ window.DECK = {
     sample          전·후를 잴 때 쓴 실제 표본 수.
   */
   tools: {
-    // 사례 1: 서비스/CRM 문의 응대
+    // 사례 1: 서비스/CRM 문의 응대 (12/15 출시 버전 v16 · Claude Haiku 5.5 · 사진 첨부 질문·답변 근거 열람·대화 저장)
     crm: {
       domain: "서비스/CRM 문의 응대",
       name: "서비스/CRM 업무 챗봇",
@@ -110,13 +123,13 @@ window.DECK = {
       sources: 6,    // 연결한 자료 종류 (12/7 확인)
       rows: 4012,    // 자료 행 수 (12/7 확인)
     },
-    // 사례 2: 부서 간 요청·지식 자산화 (박채연 2026-12-10 실제 앱 확인 및 인수인계 매뉴얼 기준)
+    // 사례 2: 부서 간 요청·지식 자산화 (12/15 출시 버전 v4 · Claude Haiku 5.5 · 실측 건수는 박채연 2026-12-10 실제 앱 확인 기준)
     collab: {
       domain: "부서 간 요청·지식 관리",
       name: "전사 업무 요청·협업 관리",
       poolRef: "과제 Pool 09 · 10",
       owner: 1,
-      stage: 2,          // v1 미리보기 · 시범 운영 확인 완료 (사용가능)
+      stage: 2,          // v4 출시 · 시범 운영 확인 완료 (사용가능)
       timing: 0,         // 핵심 기능 구현 완료 (즉시 적용 · 알림/SSO 등은 확장 보완)
       problem: "부서 간 요청이 메신저·전화·이메일에 흩어져 진행 상황과 지연을 매번 다시 물어야 하고, 답변과 제조사별 설명서가 개인에게만 남아 반복 문의가 이어짐",
       metric: "반복 문의 1건 해결 시간 (예상치)",
@@ -133,9 +146,9 @@ window.DECK = {
       savedYearlyHours: 344,                   // 중간 시나리오 연 절감 시간 (344시간/년 · 1인 근무일 약 43일)
       savedRangeYearly: "130~896",             // 보수적 130시간/년 ~ 낙관적 896시간/년
       verifiedDate: "12/10",                   // 실제 앱 확인일 (2026-12-10 시범 운영 실측)
-      menus: 5,                                // 왼쪽 메뉴 5개 (대시보드·업무 관리·지식/매뉴얼·제품 정보·데이터/설정)
-      screens: 11,                             // 상단 탭 포함 하위 화면 11개
-      depts: 7,                                // 대시보드 부서별 현황 등록 부서 수 (SCM·인프라·CX·물류·디자인·IT·경영지원)
+      menus: 6,                                // v4 왼쪽 메뉴 6개 (업무 현황·내 업무·통합 검색·요청 작성·제품 정보·데이터·설정)
+      screens: 10,                             // v4 화면 10개 (메뉴 6 + 부서별 업무 현황·업무 이력 조회·매뉴얼·FAQ 관리·지식 검토)
+      depts: 7,                                // 업무 현황 부서별 현황 등록 부서 수 (SCM·인프라·CX·물류·디자인·IT·경영지원)
       requests: 4,                             // 12/10 시범 운영 실측 업무 요청 4건
       requestsDone: 3,                         // 완료 3건
       requestsDelayed: 1,                      // 지연 1건
@@ -163,12 +176,17 @@ window.DECK = {
   ],
 
   // 우려 사항·플랫폼 슬라이드에 반영되는 AI API 실측 사용량·비용 및 라이선스 항목
+  // 12/15 확인: OpenAI Platform 사용액 실측 + Claude Console 토큰 실측을 합산했습니다. Claude 금액은 Console 청구액이 아니라 토큰 × 정가 환산 추정치입니다.
   cost: {
-    aiMonthly: 240,          // 12월 AI API 실측 사용료(원) — US$0.17 (환율 약 1,426원 기준)
-    aiSpendUsd: 0.17,        // OpenAI Platform 12월 누적 사용액 (US$0.17)
-    aiBudgetUsd: 100,        // 월간 예산 한도 (US$100.00, 잔여 크레딧 US$4.83)
-    aiRequests: 212,         // 총 API 호출 수 (Responses 및 Chat Completions 212건)
-    aiTokens: 1110071,       // 총 토큰 사용량 (1,110,071 tokens)
+    aiMonthly: 340,          // 12월 AI API 사용료(원) — OpenAI US$0.21 + Claude 약 US$0.03 = US$0.24 (환율 약 1,426원 기준)
+    aiSpendUsd: 0.24,        // OpenAI + Claude 합계
+    aiOpenaiUsd: 0.21,       // OpenAI Platform December spend 실측 (US$0.21 / 한도 US$100.00)
+    aiClaudeUsd: 0.03,       // Claude Console 실측 토큰(입력 213,708 · 출력 18,036, 최근 30일) × Haiku 5.5 정가($0.10 / $0.50 per 1M) 환산 추정치
+    aiBudgetUsd: 100,        // OpenAI 월간 예산 한도 (US$100.00, 잔여 크레딧 US$4.79)
+    aiRequests: 290,         // OpenAI API 호출 수 (Responses 및 Chat Completions 290건 · Claude 호출 수는 미집계)
+    aiTokens: 1722605,       // 총 토큰 사용량 (OpenAI 1,490,861 + Claude 231,744)
+    aiOpenaiTokens: 1490861, // OpenAI 총 토큰 (프롬프트 캐시 적중률 30.9%)
+    aiClaudeTokens: 231744,  // Claude 총 토큰 (입력 213,708 + 출력 18,036)
     aiPeriod: "12월 실측",    // 집계 기준
   },
   license: {

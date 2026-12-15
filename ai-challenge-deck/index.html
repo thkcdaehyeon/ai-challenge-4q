@@ -421,7 +421,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         <article class="ease-card highlight">
           <span class="ease-k">EASE 03 · 현업 실증 완료</span>
           <h4>비개발자 2명이 복합 실무 앱 2종 직접 완성</h4>
-          <p><strong>6종 자료(4,012행) 지식 챗봇</strong>과 <strong>5개 메뉴(11개 화면) 협업·지식 앱</strong>을 현업이 직접 구현했습니다.</p>
+          <p><strong>6종 자료(4,012행) 지식 챗봇</strong>과 <strong>6개 메뉴(10개 화면) 협업·지식 앱</strong>을 현업이 직접 구현했습니다.</p>
         </article>
       </div>
     </div>
@@ -458,7 +458,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           <span class="p-eyebrow">DATA &amp; AI 02 · 준비된 업무 재료</span>
           <h3>저장소와 AI를 미리 연결해 제공</h3>
           <ul>
-            <li>파일 보관함(<strong>Amazon S3</strong>), 자체 DB, <strong><code>gpt-6-luna</code> AI 모델</strong>을 플랫폼에 사전 연결</li>
+            <li>파일 보관함(<strong>Amazon S3</strong>), 자체 DB, <strong>Claude Haiku 5.5 AI</strong>, 벡터 검색(<strong>Qdrant</strong>)을 사전 연결</li>
             <li>현업은 복잡한 설정 없이 <strong>승인된 AI 연결(MCP OAuth)</strong>만으로 안전하게 앱을 제작</li>
           </ul>
           <div class="p-stat">12월 AI API 실측 <b id="plat-ai-cost"></b><br><span id="plat-ai-usage"></span></div>
@@ -470,7 +470,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             <li>오픈소스 자체 구축으로 전사 사용자가 늘어나도 <strong>인당 라이선스 구독료 없음</strong></li>
             <li>실시간 서버 모니터링(<strong>CloudWatch</strong>)을 통해 실제 사용량에 맞는 적정 비용만 유지</li>
           </ul>
-          <div class="p-stat">현재 시범 서버 실측 <b id="plat-cost"></b><br><span>AWS 서버 · 저장소 · 보안 네트워크 합산 실측 비용</span></div>
+          <div class="p-stat">현재 시범 서버 실측 <b id="plat-cost"></b><br><span id="plat-cost-note">AWS 서버 · 저장소 · 보안 네트워크 합산 실측 비용</span></div>
         </article>
       </div>
     </div>
@@ -487,7 +487,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       <div class="case">
         <figure class="shot">
           <img src="assets/find-chat.png" alt="서비스/CRM 업무 챗봇 화면. SPORTY 반품비를 묻자 택배사별 금액을 답하고, 이어서 대신택배 금액을 묻자 제품명을 다시 말하지 않아도 답한다." width="1396" height="912">
-          <figcaption>실제 운영 화면 · 이전 질문의 제품 맥락을 기억해 후속 질문에 바로 답합니다</figcaption>
+          <figcaption>초기 화면(현재 v16 출시) · 이전 질문의 제품 맥락을 기억해 후속 질문에 바로 답합니다</figcaption>
         </figure>
         <div>
           <div class="maker-row">
@@ -496,8 +496,8 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           </div>
           <p class="before-box"><b>기존 불편</b>반품비·제조사 AS 주소·부품 단가·바코드 이력이 자료 <strong data-v="tools.crm.sources" data-unit="종"></strong>(<strong data-v="tools.crm.rows" data-fmt="approx" data-unit="행"></strong>)에 흩어져 문의마다 파일을 일일이 열어야 했습니다.</p>
           <ul class="points">
-            <li>매입처, 제조사 AS 접수처, 택배사별 반품비, 부품 단가, 바코드 이력을 한 화면에서 질의응답합니다</li>
-            <li>등록된 기준자료에 있는 내용만 답하고, 근거가 없으면 임의로 추측하지 않고 못 찾았다고 안내합니다</li>
+            <li>매입처, 제조사 AS 접수처, 택배사별 반품비, 부품 단가, 바코드 이력을 글이나 제품 사진으로 한 화면에서 묻습니다</li>
+            <li>기준자료에 있는 내용만 답하고 근거를 함께 보여 주며, 근거가 없으면 추측하지 않고 못 찾았다고 안내합니다</li>
             <li>한글로 ‘렛츠플라이’라고 물어도 자료에 적힌 영문 품목명 ‘Lets Fly’를 정확히 찾아 매칭합니다</li>
           </ul>
           <div class="tiles">
@@ -521,7 +521,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       <div class="case">
         <figure class="shot">
           <img src="assets/track-request.png" alt="업무 요청 등록 화면. 재입고 일정 확인 요청을 적자 오른쪽 AI 도우미가 요청 요약, 추천 업무 유형, 추천 담당 부서를 판단 근거와 함께 보여 준다." width="2340" height="1500">
-          <figcaption>실제 운영 화면(v1 미리보기) · AI는 정리·추천하고 최종 결정과 지식 승인은 사람이 수행합니다</figcaption>
+          <figcaption>초기 화면(현재 v4 출시) · AI는 정리·추천하고 최종 결정과 지식 승인은 사람이 수행합니다</figcaption>
         </figure>
         <div>
           <div class="maker-row">
@@ -574,8 +574,8 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             <h3>전사 업무 요청·협업 관리</h3>
             <span class="owner-note" data-owner-note="1"></span>
           </div>
-          <p>대시보드 지연 업무 확인부터 AI 담당 부서 추천, 답변의 지식 승인·근거 검색, 제품설명서 질문까지 이어서 확인합니다.</p>
-          <div class="say"><span>시연 흐름</span><q>대시보드 지연 확인 → 요청 AI 추천 → 답변 지식 승인</q><q>지식·제품 질문: “SS 지팡이 최대하중은?”</q></div>
+          <p>업무 현황의 지연 업무 확인부터 AI 담당 부서 추천, 답변의 지식 승인·근거 검색, 제품설명서 질문까지 이어서 확인합니다.</p>
+          <div class="say"><span>시연 흐름</span><q>업무 현황 지연 확인 → 요청 작성 AI 추천 → 지식 검토 승인</q><q>통합 검색·제품 질문: “SS 지팡이 최대하중은?”</q></div>
         </article>
       </div>
     </div>
@@ -659,7 +659,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         <article class="exp-card accent-top">
           <span class="exp-k">CONNECTOR 04 · 손쉬운 기능 확장</span>
           <h3>Slack 메시지 알림 등 다양한 데이터 소스 연동</h3>
-          <p>현재 연결한 S3·<code>gpt-6-luna</code> API처럼 <strong>Slack 메시지 알림</strong>, 사내 문서·외부 서비스 등 데이터 소스만 추가 등록하면 비개발자가 알림·자동화 기능까지 즉시 확장합니다.</p>
+          <p>현재 연결한 S3·Claude API처럼 <strong>Slack 메시지 알림</strong>, 사내 문서·외부 서비스 등 데이터 소스만 추가 등록하면 비개발자가 알림·자동화 기능까지 즉시 확장합니다.</p>
         </article>
       </div>
     </div>
@@ -726,7 +726,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           <h3>모니터링 실측 기반 스펙 산정 및 비용 관리</h3>
           <div class="c3-block">
             <span class="c-badge now">현재 적용</span>
-            <p>오픈소스 자체 구축으로 <strong>인당 라이선스비 0원</strong>. 시범 서버 실측 <strong id="concern-aws-cost"></strong> + <code>gpt-6-luna</code> API <span id="concern-ai-cost"></span>. <strong>CloudWatch Agent</strong>(메모리·Swap·디스크·경보) 실시간 수집 가동</p>
+            <p>오픈소스 자체 구축으로 <strong>인당 라이선스비 0원</strong>. 시범 서버 실측 <strong id="concern-aws-cost"></strong> + AI API <span id="concern-ai-cost"></span>. <span id="concern-stability"><strong>CloudWatch Agent</strong>(메모리·Swap·디스크·경보) 실시간 수집 가동</span></p>
           </div>
           <div class="c3-block plan">
             <span class="c-badge plan">확장 보완</span>
@@ -748,7 +748,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
       </div>
     </div>
-    <aside class="notes">심사위원이 우려할 보안(네트워크·권한), 스펙·비용(인당 구독료 0원 + CloudWatch Agent 실측 기반 적정 스펙 산정), 운영 주체·AGPL-3.0 라이선스 세 가지를 명확히 짚어 해소합니다.</aside>
+    <aside class="notes">심사위원이 우려할 보안(네트워크·권한), 스펙·비용(인당 구독료 0원 + CloudWatch Agent 실측 기반 적정 스펙 산정 · 12/15 확인 기준 최근 1주 메모리 40~70%, 디스크 77~79%로 85% 경보 2종 모두 정상), 운영 주체·AGPL-3.0 라이선스 세 가지를 명확히 짚어 해소합니다.</aside>
   </section>
 
   <!-- 11 팀 역할 -->
@@ -861,25 +861,35 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     ? `월 약 ${num(P.awsMonthlyKrw)}원 ($${num(P.awsMonthlyUsd)})`
     : "집계 예정";
   if ($("#plat-cost")) $("#plat-cost").textContent = awsCostStr;
+  if ($("#plat-cost-note") && isNum(P.awsMtdUsd)) {
+    $("#plat-cost-note").textContent = `12월 누적 $${P.awsMtdUsd.toFixed(2)}${P.awsMtdAsOf ? ` (${P.awsMtdAsOf} 기준)` : ""} · 서버·저장소·네트워크 합산`;
+  }
+  const S = P.stability;
+  if ($("#concern-stability") && S && S.memPct && S.diskPct) {
+    $("#concern-stability").innerHTML = `<strong>CloudWatch 경보 ${num(S.alarms)}종</strong>(${num(S.alarmPct)}%) ${S.alarmsFiring ? `중 ${num(S.alarmsFiring)}종 발생` : "정상"} · ${esc(S.period)} 메모리 ${esc(S.memPct)}%·디스크 ${esc(S.diskPct)}%`;
+  }
   if ($("#concern-aws-cost")) $("#concern-aws-cost").textContent = awsCostStr;
 
   const C = D.cost || {};
   const aiMonthly = C.aiMonthly;
   const aiUsdStr = isNum(C.aiSpendUsd) ? ` ($${C.aiSpendUsd.toFixed(2)})` : "";
+  const aiSplit = isNum(C.aiOpenaiUsd) && isNum(C.aiClaudeUsd)
+    ? `OpenAI $${C.aiOpenaiUsd.toFixed(2)} + Claude 약 $${C.aiClaudeUsd.toFixed(2)}`
+    : "";
   if ($("#plat-ai-cost")) {
     $("#plat-ai-cost").textContent = isNum(aiMonthly) ? `약 ${num(aiMonthly)}원${aiUsdStr}` : "집계 예정";
   }
   if ($("#plat-ai-usage")) {
     const usageMeta = [
-      isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : "",
-      isNum(C.aiTokens) ? `${num(C.aiTokens)} 토큰` : "",
+      aiSplit || (isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : ""),
+      isNum(C.aiTokens) ? (aiSplit ? `총 ${num(Math.round(C.aiTokens / 10000))}만 토큰` : `${num(C.aiTokens)} 토큰`) : "",
     ].filter(Boolean).join(" · ");
-    const budgetSuffix = isNum(C.aiBudgetUsd) ? ` (월 한도 $${num(C.aiBudgetUsd)})` : "";
+    const budgetSuffix = !aiSplit && isNum(C.aiBudgetUsd) ? ` (월 한도 $${num(C.aiBudgetUsd)})` : "";
     $("#plat-ai-usage").textContent = usageMeta + budgetSuffix;
   }
   const aiDetailParts = [
-    isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : "",
-    isNum(C.aiTokens) ? `${num(Math.round(C.aiTokens / 10000))}만 토큰` : "",
+    aiSplit ? "" : (isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : ""),
+    isNum(C.aiTokens) ? `${aiSplit ? "OpenAI·Claude " : ""}${num(Math.round(C.aiTokens / 10000))}만 토큰` : "",
     `합산 월 약 ${num((P.awsMonthlyKrw || 0) + (aiMonthly || 0))}원`,
   ].filter(Boolean);
   const aiCostHtml = isNum(aiMonthly)

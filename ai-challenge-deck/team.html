@@ -107,7 +107,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
   <section>
     <h2><span>1</span>발표 3단 구성 전략</h2>
     <p class="one">1. 사내 앱 플랫폼 소개 → 2. 현업이 만든 앱 2종의 업무 개선 사례 → 3. 전사 확장(토스 검증 사례 포함) 및 우려 사항 정리</p>
-    <p>우리 팀의 핵심 메시지는 분명합니다. <strong>오픈소스 ToolJet을 사내 환경(THKC Tools)에 맞게 커스텀해 AWS에 구축하고 필요한 데이터 소스(내장 DB·S3·<code>gpt-6-luna</code> API)만 연결해 주었더니, 비개발자인 현업 담당자 두 사람이 자기 부서 앱을 너무나 쉽게 직접 만들어 실무를 개선했다</strong>는 것입니다.</p>
+    <p>우리 팀의 핵심 메시지는 분명합니다. <strong>오픈소스 ToolJet을 사내 환경(THKC Tools)에 맞게 커스텀해 AWS에 구축하고 필요한 데이터 소스(내장 DB·S3·<code>Claude Haiku 5.5</code> API)만 연결해 주었더니, 비개발자인 현업 담당자 두 사람이 자기 부서 앱을 너무나 쉽게 직접 만들어 실무를 개선했다</strong>는 것입니다.</p>
     <p>전사 확장 역시 IT센터가 모든 화면을 개발하는 대신, <strong>워크스페이스·빌더 권한 분리, 공개 가능 View 전용 DB 권한, 완성된 화면 기반 전용 API 협업, Slack 알림 등 데이터 소스 등록과 통제만 맡아 IT 인력 투입을 최소화</strong>하는 구조로 설득합니다. 여기에 <strong>토스(Toss)의 ToolJet 300+ 사내 앱 도입 사례</strong>를 근거로 제시합니다.</p>
   </section>
 
@@ -122,7 +122,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
           <tr><th scope="row">실제 업무 적용 수준</th><td class="n">25</td><td>사용가능 (제작자 위주 테스트)</td><td>적용중 전환 — 부서 동료 실무 사용 및 시범 운영 기록 (4~7장)</td></tr>
           <tr><th scope="row">확산 가능성</th><td class="n">20</td><td>확장 아키텍처·토스 사례 반영</td><td>워크스페이스·DB View·전용 API·Slack 확장 구조 + 토스 사례 (2~3, 8~9장)</td></tr>
           <tr><th scope="row">적용 시기·실행 가능성</th><td class="n">15</td><td>AWS 배포 및 CloudWatch 가동</td><td>즉시 적용 + 보안·모니터링 기반 적정 스펙/비용·운영 기준 (7, 10장)</td></tr>
-          <tr><th scope="row">혁신성·AI 활용 적절성</th><td class="n">10</td><td>MCP OAuth 제작 연결</td><td>S3·gpt-6-luna 연동 및 MCP OAuth 기반 현업 앱 제작 (2~3, 10장)</td></tr>
+          <tr><th scope="row">혁신성·AI 활용 적절성</th><td class="n">10</td><td>MCP OAuth 제작 연결</td><td>S3·Claude Haiku 5.5 연동 및 MCP OAuth 기반 현업 앱 제작 (2~3, 10장)</td></tr>
         </tbody>
       </table>
     </div>
@@ -133,9 +133,9 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
     <h2><span>3</span>확인된 플랫폼·AWS·모니터링 스펙</h2>
     <ul class="plain">
       <li><strong>플랫폼 기반:</strong> ToolJet Community Edition(<code>v4.0.2-beta</code>, AGPL-3.0) 커스텀 → <code>THKC Tools</code> 리브랜딩, 한국어 기본화, 외부 텔레메트리(<code>hub.tooljet.io</code>) 제거, 한글 CSV(UTF-8 BOM)·PDF(<code>Noto Sans KR</code>) 패치.</li>
-      <li><strong>데이터 소스 및 AI 제작:</strong> 다양한 데이터 소스 중 내장 DB, <code>Amazon S3</code>, <code>gpt-6-luna</code> API를 연결해 제공하고, 현업이 <code>MCP OAuth</code>로 앱을 제작할 수 있도록 지원.</li>
-      <li><strong>AWS 아키텍처 및 CloudWatch 모니터링:</strong> <code>ap-southeast-2</code> 리전 <code>EC2 t3.small</code>(2 vCPU, 2 GiB) + <code>EBS gp3 50 GiB</code> + <code>S3</code>(퍼블릭 차단) + <code>CloudFront</code>(HTTPS 전용, EC2 직접 IP·SSH 차단). <strong>CloudWatch Agent(<code>CWAgent</code>) 및 메모리·디스크 85% 경보 설치 완료</strong> (초기 점검: 메모리 약 57% 사용, 루트 디스크 50GB 중 40GB[79%, 8GB 스왑파일 포함] 사용 중 → 실사용 기간 부하를 계측해 적정 스펙 산정).</li>
-      <li><strong>AWS 및 AI API 실측 비용:</strong> AWS Cost Explorer 실측 일평균 <code>$0.91</code> → 30일 환산 <strong>월 약 3.9만 원(<code>$27.4</code>/월)</strong>. <code>gpt-6-luna</code> API 12월 실측 <strong><code>$0.17</code>(약 240원 · 212회 호출 · 1,110,071 토큰 · 월 한도 <code>$100</code>)</strong> 반영 완료.</li>
+      <li><strong>데이터 소스 및 AI 제작:</strong> 다양한 데이터 소스 중 내장 DB, <code>Amazon S3</code>, <code>Claude Haiku 5.5</code> API, <code>Qdrant</code> 벡터 검색을 연결해 제공하고, 현업이 <code>MCP OAuth</code>로 앱을 제작할 수 있도록 지원.</li>
+      <li><strong>AWS 아키텍처 및 CloudWatch 모니터링:</strong> <code>ap-southeast-2</code> 리전 <code>EC2 t3.small</code>(2 vCPU, 2 GiB) + <code>EBS gp3 50 GiB</code> + <code>S3</code>(퍼블릭 차단) + <code>CloudFront</code>(HTTPS 전용, EC2 직접 IP·SSH 차단). <strong>CloudWatch Agent(<code>CWAgent</code>) 및 메모리·디스크 85% 경보 설치 완료</strong> (초기 점검: 메모리 약 57% 사용, 루트 디스크 50GB 중 40GB[79%, 8GB 스왑파일 포함] 사용 중 → 실사용 기간 부하를 계측해 적정 스펙 산정). <strong>12/15 확인:</strong> 최근 1주 메모리 40~70%·디스크 77~79%로 85% 경보 기준 미만 유지(경보 2종 모두 정상).</li>
+      <li><strong>AWS 및 AI API 실측 비용:</strong> AWS Cost Explorer 실측 일평균 <code>$0.91</code> → 30일 환산 <strong>월 약 3.9만 원(<code>$27.4</code>/월)</strong>. 12/15 기준 12월 누적 <code>$12.83</code>. AI API 12월 실측 <strong><code>$0.24</code>(약 340원 · OpenAI <code>$0.21</code>[290회 호출 · 1,490,861 토큰 · 월 한도 <code>$100</code>] + Claude Haiku 5.5 약 <code>$0.03</code>[입력 213,708 · 출력 18,036 토큰, 정가 환산 추정])</strong> 반영 완료.</li>
     </ul>
   </section>
 
@@ -160,7 +160,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
         <li><input type="checkbox" id="t-6"><label for="t-6"><span class="who">김해인</span>실제 문의를 챗봇으로 먼저 확인하고, 원본 자료 30건 대조 정확도를 기록합니다.</label></li>
         <li><input type="checkbox" id="t-8"><label for="t-8"><span class="who">박채연</span>타 부서 협업 요청·매뉴얼·제품설명서를 앱으로 등록·검증하고 완료 건을 지식으로 승인합니다.</label></li>
         <li><input type="checkbox" id="t-9"><label for="t-9"><span class="who">김대현</span>매일 앱 사용 로그와 CloudWatch 메모리·디스크 지표를 확인합니다.</label></li>
-        <li><input type="checkbox" id="t-10"><label for="t-10"><span class="who">김대현</span>수급자 개인정보 미포함 여부, <code>gpt-6-luna</code> API 월 사용료, 정보보안 담당 확인 결과를 <code>data.js</code>에 반영합니다.</label></li>
+        <li><input type="checkbox" id="t-10"><label for="t-10"><span class="who">김대현</span>수급자 개인정보 미포함 여부, AI API(Claude·OpenAI) 월 사용료, 정보보안 담당 확인 결과를 <code>data.js</code>에 반영합니다.</label></li>
       </ul>
       <p class="goal"><strong>이번 주 실사용·시범 목표(예시)</strong> · 챗봇 질문 100건 및 사용자 3명 이상 · 협업 요청·매뉴얼·엑셀·제품설명서 승인 검증 완료.</p>
     </div>
@@ -213,8 +213,8 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
         <thead><tr><th scope="col">예상 질문</th><th scope="col">담당</th><th scope="col">핵심 답변 근거</th></tr></thead>
         <tbody>
           <tr><th scope="row">AWS 서버와 회사 정보는 안전합니까?</th><td><span class="who">김대현</span></td><td>CloudFront HTTPS 전용 인입(EC2 직접 IP·SSH 차단), S3 퍼블릭 전면 차단, 외부 텔레메트리 제거, 사내 DB는 공개 View·전용 API만 연결</td></tr>
-          <tr><th scope="row">현재 서버 스펙이 적정한지 어떻게 아나요?</th><td><span class="who">김대현</span></td><td>EC2에 CloudWatch Agent와 85% 경보를 설치해 메모리·Swap·디스크 사용률을 1분 단위로 실측 중이며, 시범 운영 피크치를 근거로 전사 확장 적정 스펙을 산정</td></tr>
-          <tr><th scope="row">전사 확장 시 비용이 크게 늘지 않습니까?</th><td><span class="who">김대현</span></td><td>오픈소스라 인당 라이선스비 0원, 현재 시범 서버 실측 월 약 3.9만 원($27.4/월) + gpt-6-luna API 12월 실측 약 240원($0.17 · 212회 호출 · 111만 토큰), 월 예산 한도($100) 및 실측 기반 증설로 통제</td></tr>
+          <tr><th scope="row">현재 서버 스펙이 적정한지 어떻게 아나요?</th><td><span class="who">김대현</span></td><td>EC2에 CloudWatch Agent와 85% 경보를 설치해 메모리·Swap·디스크 사용률을 1분 단위로 실측 중이며(12/15 확인: 최근 1주 메모리 40~70%·디스크 77~79%, 경보 2종 정상), 시범 운영 피크치를 근거로 전사 확장 적정 스펙을 산정</td></tr>
+          <tr><th scope="row">전사 확장 시 비용이 크게 늘지 않습니까?</th><td><span class="who">김대현</span></td><td>오픈소스라 인당 라이선스비 0원, 현재 시범 서버 실측 월 약 3.9만 원($27.4/월) + AI API 12월 실측 약 340원($0.24 · OpenAI $0.21 + Claude 약 $0.03 · 172만 토큰), 월 예산 한도($100) 및 실측 기반 증설로 통제</td></tr>
           <tr><th scope="row">전사로 넓히면 IT센터 일이 더 많아지지 않나요?</th><td><span class="who">김대현</span></td><td>화면은 부서별 지정 빌더가 직접 만들고 IT는 데이터 소스 권한 부여만 담당. 사내 데이터 반영 기능도 현업이 완성한 화면을 보고 전용 API만 만들어 주어 소통 공수 최소화</td></tr>
           <tr><th scope="row">업무 요청 앱은 일반 게시판과 무엇이 다르고, 잘못된 지식이 쌓이진 않나요?</th><td><span class="who">박채연</span></td><td>상태 6단계·담당·기한 관리(‘N일 지연’ 자동 집계)에 더해 답변·매뉴얼·엑셀(1,089행)·제조사 제품설명서를 지식으로 연결하며, AI는 개인정보를 가린 후보까지만 만들고 사람이 검토·승인한 내용만 검색에 노출(수정 이력 보관)</td></tr>
           <tr><th scope="row">업무 요청 앱의 연 344시간 절감은 어떻게 계산했습니까?</th><td><span class="who">박채연</span></td><td>전사 적용 중간 시나리오 예상치(반복 문의 638분 + 진행 확인 문의 600분 + 제품 문의 480분 = 월 1,718분 ≈ 28.6시간, 보수 130~낙관 896시간/년)임을 명시하고 12/10 시범 운영 실측(요청 4건·승인 자료 5건)과 구분해 제시, 운영 3개월 후 실데이터로 재산정</td></tr>
