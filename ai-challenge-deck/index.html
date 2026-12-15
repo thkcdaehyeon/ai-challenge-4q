@@ -99,13 +99,6 @@ strong{font-weight:700}
 .flow .arr{display:grid;place-items:center;color:var(--accent)}
 .flow .arr svg{width:28px;height:28px}
 
-.ease-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;border-top:2px solid var(--ink);padding-top:20px;margin-top:auto}
-.ease-card{padding:20px 24px;background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;gap:8px}
-.ease-card.highlight{background:var(--accent-soft);border-color:#EAB499;border-left-color:var(--accent)}
-.ease-k{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--accent)}
-.ease-card h4{margin:0;font-size:28px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
-.ease-card p{margin:0;font-size:21px;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
-.ease-card.highlight p{color:var(--ink)}
 
 /* 3장(간결 뒷받침): 이를 가능하게 한 사내 플랫폼 기반 */
 .arch-bar{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.08fr) 32px minmax(0,1.24fr) 32px minmax(0,1.15fr);align-items:center;padding:18px 26px;background:var(--subtle);color:var(--ink);border:1px solid var(--rule);border-radius:12px;margin-bottom:24px}
@@ -354,6 +347,55 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   .frame{width:1920px!important;height:1080px!important;border-radius:0!important;box-shadow:none!important}
   .slide{transform:none!important}
 }
+
+/* 발표용 간결 슬라이드 (글을 줄인 만큼 글자를 키움) */
+#s-cover .cover-sub{font-size:38px}
+#s-cover .c-title{font-size:38px}
+#s-workflow .wf-shift{padding:28px 36px;margin-bottom:40px}
+#s-workflow .wf-tag{font-size:20px}
+#s-workflow .wf-before p{font-size:29px}
+#s-workflow .wf-after p{font-size:35px}
+#s-workflow .flow .step{padding:32px 28px 34px;min-height:330px}
+#s-workflow .flow .who{font-size:19px}
+#s-workflow .flow h3{margin:20px 0 16px;font-size:44px}
+#s-workflow .flow p{font-size:28px}
+#s-workflow .flow .quote{margin:0;padding:14px 18px;font-size:26px;line-height:1.42}
+.wf-result{display:flex;align-items:baseline;justify-content:space-between;gap:32px;margin:40px 0 0;padding:32px 36px;background:var(--accent-soft);border:1px solid #EAB499;border-left:6px solid var(--accent);border-radius:12px}
+.wf-result strong{font-size:38px;letter-spacing:-.02em}
+.wf-result span{font-size:25px;color:var(--ink-2)}
+#s-platform .pillars{border-top:2px solid var(--ink);margin-top:14px}
+#s-platform .pillar{padding-top:34px;gap:22px}
+#s-platform .p-eyebrow{font-size:20px;color:var(--accent)}
+#s-platform .pillar h3{font-size:42px}
+#s-platform .pillar ul{font-size:29px;gap:20px}
+#s-platform .pillar li{padding-left:30px}
+#s-platform .p-stat{margin-top:26px;padding:22px 26px;font-size:24px}
+#s-platform .p-stat b{display:block;font-size:46px;letter-spacing:-.03em}
+#s-demo .say q{font-size:29px;padding:18px 22px}
+#s-demo .say q small{font-size:22px}
+.hero-note{margin:6px 0 0;font-size:21px;line-height:1.45;color:var(--ink-2)}
+.hero-note b{color:var(--accent)}
+#s-expansion .exp-grid{flex:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+#s-expansion .exp-card{padding:34px 34px;gap:20px}
+#s-expansion .exp-k{font-size:20px}
+#s-expansion .exp-card h3{font-size:38px;text-wrap:balance}
+#s-expansion .exp-card p{font-size:27px;line-height:1.55;text-wrap:pretty}
+#s-expansion .gov-role{font-size:20px}
+#s-expansion .gov-box strong{font-size:33px}
+#s-toss .proof-stats{padding:48px 0;margin-bottom:30px}
+#s-toss .pm-val{font-size:124px}
+#s-toss .pm-label{font-size:33px}
+#s-toss .pm-note{font-size:24px}
+.toss-ours{padding:38px 44px;background:#FFFDFB;border:1px solid var(--rule);border-left:6px solid var(--accent);border-radius:12px}
+.toss-ours span{font-family:var(--font-mono);font-size:21px;font-weight:600;color:var(--accent)}
+.toss-ours p{margin:12px 0 0;font-size:37px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+#s-toss .proof-src{margin-top:auto}
+#s-concerns .c3-card{gap:22px}
+#s-concerns .c3-tag{font-size:20px}
+#s-concerns .c3-card h3{font-size:44px}
+#s-concerns .c3-block{padding:26px 28px;gap:14px}
+#s-concerns .c-badge{font-size:19px}
+#s-concerns .c3-block p{font-size:27px;line-height:1.5;text-wrap:pretty}
 </style>
 </head>
 <body class="present">
@@ -366,28 +408,25 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   </div>
 
   <!-- 1 표지 -->
-  <section class="slide cover" id="s-cover" data-title="표지" data-speaker="2" data-secs="20">
+  <section class="slide cover" id="s-cover" data-title="표지" data-speaker="2" data-secs="15">
     <div class="cover-meta"><span data-t="project.event"></span><span data-t="project.date"></span></div>
     <div>
       <p class="cover-kicker" data-t="project.name"></p>
       <h1>현업이 직접 만들어 쓰는<br>사내 업무 앱 플랫폼</h1>
-      <p class="cover-sub">현업 담당자가 코딩 없이 평소 말로 업무 앱을 직접 만들어 실무를 개선할 수 있도록, 사내 전용 앱 플랫폼을 구축했습니다.</p>
+      <p class="cover-sub">코딩 없이, 평소 말로 업무 앱을 만듭니다.</p>
     </div>
     <ol class="cover-three">
       <li>
-        <span class="c-part">PART 01 · 앱 플랫폼 소개</span>
-        <span class="c-title">말로 만드는 앱 제작 환경</span>
-        <span class="c-desc">비개발자 대화형 즉시 제작 · 사내 전용 플랫폼 기반</span>
+        <span class="c-part">01</span>
+        <span class="c-title">앱 플랫폼 소개</span>
       </li>
       <li>
-        <span class="c-part">PART 02 · 업무 개선 사례</span>
-        <span class="c-title">현업이 만든 실무 앱 2종</span>
-        <span class="c-desc">서비스/CRM 업무 챗봇 · 전사 업무 요청·협업 관리</span>
+        <span class="c-part">02</span>
+        <span class="c-title">업무 개선 사례와 시연</span>
       </li>
       <li>
-        <span class="c-part">PART 03 · 확장 및 거버넌스</span>
-        <span class="c-title">전사 확장과 우려 사항 정리</span>
-        <span class="c-desc">IT 권한 통제·현업 자율 확장 · 토스 도입 사례 · 보안·비용</span>
+        <span class="c-part">03</span>
+        <span class="c-title">전사 확장 방안</span>
       </li>
     </ol>
     <div class="cover-foot"><div id="cover-team"></div></div>
@@ -395,123 +434,93 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   </section>
 
   <!-- 2 Part 1-1(핵심 강조): 앱 플랫폼 소개 (현업이 얼마나 쉽게 개발했는지) -->
-  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식" data-speaker="2" data-secs="55">
+  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식" data-speaker="2" data-secs="50">
     <header>
-      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>비개발자 현업의 앱 제작 경험</p>
+      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>비개발자의 앱 제작 방식</p>
       <h2>코딩 없이 평소 말로, 현업이 직접 업무 앱을 만들고 바로 고칩니다</h2>
-      <p class="lead">복잡한 기획서 작성이나 개발 대기 없이, 실무를 가장 잘 아는 담당자가 대화만으로 필요한 도구를 완성합니다.</p>
     </header>
     <div class="body">
       <div class="wf-shift" role="group" aria-label="기존 개발 요청 방식과 현업 직접 제작 방식 비교">
         <div class="wf-before">
-          <span class="wf-tag">기존 방식 · 수 주 소요</span>
-          <p>기획서 작성 → 개발팀 일정 대기 → 배포 및 수정 재요청</p>
+          <span class="wf-tag">기존 · 수 주</span>
+          <p>기획서 작성 → 개발 대기 → 수정 재요청</p>
         </div>
         <div class="wf-mid" aria-hidden="true">→</div>
         <div class="wf-after">
-          <span class="wf-tag">사내 앱 플랫폼 도입 후 · 당일 제작·반영</span>
-          <p>현업이 <em>평소 말로 설명</em>하면 AI가 즉시 제작·점검하고 <em>그 자리에서 바로 개선</em></p>
+          <span class="wf-tag">지금 · 당일</span>
+          <p>말로 요청하고 <em>그 자리에서 바로 개선</em></p>
         </div>
       </div>
       <ol class="flow">
         <li class="step human">
-          <span class="who">STEP 01 · 현업 담당자</span>
-          <h3>평소 말로 화면 요청</h3>
-          <p class="quote">“업무 요청 적으면 AI가 담당 부서 추천하고 지연 건도 모아줘”</p>
-          <p>개발 용어 없이 평소 업무를 설명하듯 필요한 화면을 말합니다.</p>
+          <span class="who">1 · 현업 담당자</span>
+          <h3>말로 요청</h3>
+          <p class="quote">“업무 요청을 적으면 AI가 담당 부서를 추천하고, 늦어진 일도 모아 주는 앱을 만들어 줘”</p>
         </li>
         <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
         <li class="step ai">
-          <span class="who">STEP 02 · AI 자동 제작</span>
-          <h3>화면·데이터 자동 완성</h3>
-          <p>사내 플랫폼에 미리 연결된 저장소와 AI를 알아서 조합해 표·입력폼·계산식을 만듭니다.</p>
+          <span class="who">2 · AI</span>
+          <h3>앱 제작</h3>
+          <p>설명한 업무를 실제 앱으로 만듭니다</p>
         </li>
         <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
         <li class="step ai">
-          <span class="who">STEP 03 · AI 스스로 점검</span>
-          <h3>직접 열어 동작 확인</h3>
-          <p>AI가 완성된 화면을 직접 열어 버튼을 눌러 보고, 오류가 있으면 스스로 고쳐 마무리합니다.</p>
+          <span class="who">3 · AI</span>
+          <h3>스스로 점검</h3>
+          <p>직접 눌러 보고 오류를 고칩니다</p>
         </li>
         <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
         <li class="step human">
-          <span class="who">STEP 04 · 현업 담당자</span>
-          <h3>써 보며 한 줄로 개선</h3>
+          <span class="who">4 · 현업 담당자</span>
+          <h3>써 보며 개선</h3>
           <p class="quote">“완료된 답변은 승인을 거쳐 지식으로 쌓게 해 줘”</p>
-          <p>실무에 바로 써 보며 수정할 점을 말 한마디로 그 자리에서 고칩니다.</p>
         </li>
       </ol>
-      <div class="ease-grid">
-        <article class="ease-card">
-          <span class="ease-k">EASE 01 · 기술 장벽 제로</span>
-          <h4>코딩 · DB 문법 · 배포 작업 0건</h4>
-          <p>복잡한 코드나 설치 과정 없이, 완성 즉시 사내 웹 주소 하나로 부서 동료들과 함께 씁니다.</p>
-        </article>
-        <article class="ease-card">
-          <span class="ease-k">EASE 02 · 개발 대기 제로</span>
-          <h4>업무 기준이 바뀌면 현업에서 즉시 수정</h4>
-          <p>작은 문구나 계산 규칙 하나를 바꾸려고 요청서를 쓰고 기다릴 필요 없이 담당자가 바로 반영합니다.</p>
-        </article>
-        <article class="ease-card highlight">
-          <span class="ease-k">EASE 03 · 현업 실증 완료</span>
-          <h4>비개발자 2명이 복합 실무 앱 2종 직접 완성</h4>
-          <p><strong>6종 자료(4,012행) 지식 챗봇</strong>과 <strong>6개 메뉴(10개 화면) 협업·지식 앱</strong>을 현업이 직접 구현했습니다.</p>
-        </article>
-      </div>
+      <p class="wf-result"><strong>비개발자 2명이 실무 앱 2종을 직접 완성했습니다</strong><span>서비스/CRM 업무 챗봇 · 전사 업무 요청·협업 관리</span></p>
     </div>
-    <aside class="notes">가장 먼저 강조할 핵심 메시지입니다. 비개발자 현업 담당자가 기획서나 개발 대기 없이 평소 말로 업무 앱을 만들고, 실무에 써 보며 한 줄 대화로 즉시 고쳐 썼다는 경험을 생생하게 전달합니다.</aside>
+    <aside class="notes">가장 먼저 강조할 핵심 메시지입니다. 기획서나 개발 대기 없이 평소 말로 앱을 만들고, 써 보며 바로 고쳤다는 경험을 전달합니다. 마지막에 아래 주황색 칸을 가리키며 비개발자 2명이 직접 완성했다고 말합니다.</aside>
   </section>
 
   <!-- 3 Part 1-2(간결 뒷받침): 앱 플랫폼 소개 (이를 가능하게 한 사내 플랫폼 기반) -->
-  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반" data-speaker="2" data-secs="30">
+  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반" data-speaker="2" data-secs="15">
     <header>
-      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>이를 뒷받침하는 사내 플랫폼 기반</p>
-      <h2>현업이 안심하고 만들 수 있도록 사내 전용 앱 플랫폼을 구축했습니다</h2>
-      <p class="lead">검증된 오픈소스(ToolJet)를 우리 회사 환경(<strong>THKC Tools</strong>)에 맞게 다듬어, 보안·데이터 연결·구독료 부담을 해결했습니다.</p>
+      <p class="kicker"><b>01 · 앱 플랫폼 소개</b>현업이 앱을 만들 수 있게 한 준비</p>
+      <h2>현업이 앱 만들기에만 집중하도록 사내 앱 플랫폼을 준비했습니다</h2>
+      <p class="lead">검증된 오픈소스(ToolJet)를 우리 회사에 맞게 커스텀했습니다. 이름은 <strong>THKC Tools</strong>입니다.</p>
     </header>
     <div class="body">
-      <div class="arch-bar" role="group" aria-label="사내 앱 플랫폼 구성 요약">
-        <div class="arch-node"><span class="arch-tag">안전한 접속 통로</span><span class="arch-name">사내 전용 보안 접속</span><span class="arch-sub">암호화 통신(HTTPS) · 외부 직접 접근 차단</span></div>
-        <div class="arch-arr" aria-hidden="true">→</div>
-        <div class="arch-node"><span class="arch-tag">사내 맞춤 앱 플랫폼</span><span class="arch-name">THKC Tools (AWS)</span><span class="arch-sub">한국어 화면 · 부서별 접근 권한 분리</span></div>
-        <div class="arch-arr" aria-hidden="true">↔</div>
-        <div class="arch-node"><span class="arch-tag">미리 연결된 업무 재료</span><span class="arch-name">데이터(DB) · 파일(S3) · 사내 AI</span><span class="arch-sub">복잡한 설정 없이 현업이 바로 활용</span></div>
-        <div class="arch-arr" aria-hidden="true">↔</div>
-        <div class="arch-node"><span class="arch-tag">통제된 대화형 제작</span><span class="arch-name">승인된 AI 제작 연결(MCP)</span><span class="arch-sub">인가된 계정으로만 안전하게 앱 생성</span></div>
-      </div>
       <div class="pillars">
         <article class="pillar">
-          <span class="p-eyebrow">FOUNDATION 01 · 사내 맞춤 환경</span>
-          <h3>현업 눈높이에 맞춘 한국어·문서 환경</h3>
+          <span class="p-eyebrow">준비 1 · 화면</span>
+          <h3>우리 회사에 맞춘 화면</h3>
           <ul>
-            <li><strong>THKC Tools</strong> 사내 전용 화면과 한국어 메뉴를 기본 적용하고 외부 데이터 전송을 차단</li>
-            <li>실무에서 자주 쓰는 <strong>한글 엑셀(CSV)·PDF 문서 호환</strong>과 부서·폴더별 접근 권한 제어 내장</li>
+            <li><strong>한국어 메뉴</strong>로 바꾸고, 자주 쓰는 한글 엑셀과 PDF 문서가 깨지지 않게 했습니다</li>
+            <li>부서와 폴더별로 <strong>볼 수 있는 사람</strong>을 정합니다</li>
           </ul>
         </article>
         <article class="pillar">
-          <span class="p-eyebrow">DATA &amp; AI 02 · 준비된 업무 재료</span>
-          <h3>저장소와 AI를 미리 연결해 제공</h3>
+          <span class="p-eyebrow">준비 2 · 데이터와 AI</span>
+          <h3>저장소와 AI를 미리 연결</h3>
           <ul>
-            <li>파일 보관함(<strong>Amazon S3</strong>), 자체 DB, <strong>Claude Haiku 5.5 AI</strong>, 벡터 검색(<strong>Qdrant</strong>)을 사전 연결</li>
-            <li>현업은 복잡한 설정 없이 <strong>승인된 AI 연결(MCP OAuth)</strong>만으로 안전하게 앱을 제작</li>
+            <li>현업이 따로 설정하지 않아도 <strong>파일, 데이터, AI</strong>를 바로 씁니다</li>
+            <li><strong>승인된 계정만</strong> AI로 앱을 만들 수 있습니다</li>
           </ul>
-          <div class="p-stat">12월 AI API 실측 <b id="plat-ai-cost"></b><br><span id="plat-ai-usage"></span></div>
         </article>
         <article class="pillar">
-          <span class="p-eyebrow">COST 03 · 부담 없는 운영</span>
-          <h3>인당 구독료 0원, 가벼운 운영 비용</h3>
+          <span class="p-eyebrow">준비 3 · 비용</span>
+          <h3>인당 구독료 0원</h3>
           <ul>
-            <li>오픈소스 자체 구축으로 전사 사용자가 늘어나도 <strong>인당 라이선스 구독료 없음</strong></li>
-            <li>실시간 서버 모니터링(<strong>CloudWatch</strong>)을 통해 실제 사용량에 맞는 적정 비용만 유지</li>
+            <li>쓰는 사람이 늘어도 <strong>사람 수만큼 내는 구독료가 없습니다</strong></li>
           </ul>
-          <div class="p-stat">현재 시범 서버 실측 <b id="plat-cost"></b><br><span id="plat-cost-note">AWS 서버 · 저장소 · 보안 네트워크 합산 실측 비용</span></div>
+          <div class="p-stat">시범 서버 비용 <b id="plat-cost"></b></div>
         </article>
       </div>
     </div>
-    <aside class="notes">앞 장에서 본 쉬운 앱 제작이 가능했던 이유를 비개발자 눈높이로 짧게 뒷받침합니다. 사내 전용 한국어 환경에 저장소와 AI를 미리 안전하게 연결해 두었고, 인당 구독료도 0원이라는 점만 짚고 바로 현업 사례 발표로 넘깁니다.</aside>
+    <aside class="notes">15초만 씁니다. 화면, 데이터와 AI, 비용을 한 번에 말하고 김해인 님에게 넘깁니다. 기술 이름은 말하지 않습니다.</aside>
   </section>
 
   <!-- 4 Part 2-1: 사례 1 (서비스/CRM 업무 챗봇) -->
-  <section class="slide" id="s-case-crm" data-title="2. 사례 1 · 서비스/CRM 업무 챗봇" data-speaker="0" data-secs="55">
+  <section class="slide" id="s-case-crm" data-title="2. 사례 1 · 서비스/CRM 업무 챗봇" data-speaker="0" data-secs="45">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례 1</b>서비스/CRM운영팀 · 서비스/CRM 업무 챗봇</p>
       <h2>흩어진 자료와 담당자의 경험을 챗봇 하나에 모아 교육·기록·데이터로 씁니다</h2>
@@ -524,7 +533,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       <p class="before-box"><b>기존 불편</b>반품비·AS 주소·부품 단가·바코드 이력은 자료 <strong data-v="tools.crm.sources" data-unit="종"></strong>(<strong data-v="tools.crm.rows" data-fmt="approx" data-unit="행"></strong>)에, 처리 방법은 담당자의 카톡과 기억에 흩어져 있어 신규입사자는 물어볼 사람부터 찾아야 했습니다.</p>
       <div class="use3">
         <article class="use-card">
-          <span class="use-k">USE 01 · ONBOARDING</span>
+          <span class="use-k">활용 1 · 신입 교육</span>
           <h3>신규입사자 온보딩·교육</h3>
           <figure class="use-thumb"><img src="assets/guide-dup-barcode.png" alt="중복 바코드 처리 가이드 이미지. 아마란스 공유 양식과 대체바코드 회신 흐름을 단계별로 보여 준다." width="1440" height="1866"></figure>
           <ul>
@@ -534,7 +543,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           </ul>
         </article>
         <article class="use-card accent">
-          <span class="use-k">USE 02 · ARCHIVING</span>
+          <span class="use-k">활용 2 · 업무 기록</span>
           <h3>실무자 업무 히스토리 아카이빙</h3>
           <figure class="use-thumb"><img src="assets/archive-ame-chat.png" alt="에이엠이와 주고받은 카카오톡 대화. ABP-105 상품화를 위해 박스와 구성품 부품 단가를 안내받는다." width="658" height="786"></figure>
           <ol class="arc-flow">
@@ -543,7 +552,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           <p class="arc-ex"><b>예시 · 에이엠이 ABP-105 상품화</b>본품만 입고된 반품 → 제조사로 보내지 않고 INBOX·세척솔만 부품 발주, 비고란에 ‘설명서 요청’</p>
         </article>
         <article class="use-card">
-          <span class="use-k">USE 03 · DATA</span>
+          <span class="use-k">활용 3 · 데이터</span>
           <h3>업무 매뉴얼화를 위한 정량 데이터화</h3>
           <div class="dstat">
             <div><b data-v="tools.crm.sources" data-unit="종"></b><span>연결한 기준자료</span></div>
@@ -556,15 +565,15 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       </div>
       <div class="tiles row3">
         <div class="tile"><div><div class="t-label">문의 1건의 답 확인 시간</div><div class="t-note">파일 탐색 없이 질문 한 줄</div></div><div class="t-value" id="crm-ba"></div></div>
-        <div class="tile"><div><div class="t-label">누적 질문 수</div><div class="t-note">서비스/CRM운영팀 실무 적용 중</div></div><div class="t-value"><span data-v="tools.crm.uses" data-unit="건"></span></div></div>
-        <div class="tile"><div><div class="t-label">원본 자료 대조 정확도</div><div class="t-note">답변을 원본 엑셀과 대조</div></div><div class="t-value" id="crm-acc"></div></div>
+        <div class="tile"><div><div class="t-label">누적 질문 수</div><div class="t-note">서비스/CRM운영팀 시범 사용</div></div><div class="t-value"><span data-v="tools.crm.uses" data-unit="건"></span></div></div>
+        <div class="tile" id="crm-acc-tile"><div><div class="t-label">원본 자료 대조 정확도</div><div class="t-note">답변을 원본 엑셀과 대조</div></div><div class="t-value" id="crm-acc"></div></div>
       </div>
     </div>
     <aside class="notes">만든 김해인 님이 직접 발표합니다. 자료가 엑셀 6종과 담당자 카톡에 흩어져 있던 문제를 짚고, 챗봇을 ① 신규입사자 온보딩(중복 바코드 가이드·맞교환 알림·문의 문안) ② 업무 히스토리 아카이빙(에이엠이 상품화 카톡 → 규칙) ③ 매뉴얼화를 위한 정량 데이터화(자료·규칙 수, 근거 행·질문 기록) 세 가지로 쓰고 있다고 설명합니다.</aside>
   </section>
 
   <!-- 5 Part 2-2: 사례 2 (전사 업무 요청·협업 관리) -->
-  <section class="slide" id="s-case-collab" data-title="2. 사례 2 · 전사 업무 요청·협업 관리" data-speaker="1" data-secs="60">
+  <section class="slide" id="s-case-collab" data-title="2. 사례 2 · 전사 업무 요청·협업 관리" data-speaker="2" data-secs="40">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례 2</b>부서 간 협업 · 전사 업무 요청·협업 관리</p>
       <h2>흩어진 부서 간 요청을 모으고, 답변과 제품 자료를 업무 지식으로 쌓습니다</h2>
@@ -573,7 +582,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       <div class="case">
         <figure class="shot">
           <img src="assets/track-request.png" alt="업무 요청 등록 화면. 재입고 일정 확인 요청을 적자 오른쪽 AI 도우미가 요청 요약, 추천 업무 유형, 추천 담당 부서를 판단 근거와 함께 보여 준다." width="2340" height="1500">
-          <figcaption>초기 화면(현재 v4 출시) · AI는 정리·추천하고 최종 결정과 지식 승인은 사람이 수행합니다</figcaption>
+          <figcaption>초기 버전 화면 · AI는 추천만 하고 결정은 사람이 합니다</figcaption>
         </figure>
         <div>
           <div class="maker-row">
@@ -582,38 +591,38 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
           </div>
           <p class="before-box"><b>기존 불편</b>요청이 메신저·전화·이메일에 흩어져 진행 상황과 지연을 매번 다시 물어야 하고, 답변과 제조사별 제품설명서가 개인에게만 남아 반복 문의가 이어졌습니다.</p>
           <ul class="points">
-            <li>AI가 요청 요약·업무 유형·담당 부서를 근거와 함께 추천하고, 상태 6단계 이력 기록과 희망일 경과 건(‘N일 지연’) 자동 집계를 수행합니다</li>
-            <li>완료 답변의 AI 지식 후보(개인정보 가림)부터 매뉴얼·엑셀·제조사 설명서(AI 항목·출처 쪽 판독)까지 사람 승인 후 근거 기반으로 검색합니다</li>
+            <li>요청을 적으면 <strong>AI가 담당 부서를 추천</strong>하고, 희망일이 지난 일은 ‘N일 지연’으로 자동 표시합니다</li>
+            <li>끝난 답변과 제품설명서는 <strong>사람이 승인하면 검색되는 사내 지식</strong>으로 쌓입니다</li>
           </ul>
-          <ol class="loop" aria-label="요청과 자료가 사내 지식으로 축적되는 흐름">
-            <li>업무 요청·자료</li><li class="arrow" aria-hidden="true">→</li>
-            <li>처리·이력</li><li class="arrow" aria-hidden="true">→</li>
-            <li class="ai">AI 후보·판독</li><li class="arrow" aria-hidden="true">→</li>
+          <ol class="loop" aria-label="요청이 사내 지식으로 쌓이는 흐름">
+            <li>요청</li><li class="arrow" aria-hidden="true">→</li>
+            <li>처리</li><li class="arrow" aria-hidden="true">→</li>
+            <li class="ai">AI 정리</li><li class="arrow" aria-hidden="true">→</li>
             <li>사람 승인</li><li class="arrow" aria-hidden="true">→</li>
-            <li>근거 검색</li>
+            <li>검색</li>
           </ol>
           <div class="tiles">
-            <div class="tile"><div><div class="t-label">반복 문의 1건 해결 시간 (예상치)</div><div class="t-note">담당자 문의 → 지식 검색 · 제품 정보 <span id="collab-prod-ba"></span> · 진행 문의 −<span data-v="tools.collab.statusAskCutPct" data-unit="%"></span></div></div><div class="t-value" id="collab-ba"></div></div>
-            <div class="tile"><div><div class="t-label">전사 적용 시 예상 절감 (중간 시나리오)</div><div class="t-note">월 <span data-v="tools.collab.savedMonthlyHours" data-unit="시간"></span> · 요청 월 <span data-v="tools.collab.perMonth" data-unit="건"></span>·제품 문의 <span data-v="tools.collab.productPerMonth" data-unit="건"></span> (보수 130~낙관 896시간/년)</div></div><div class="t-value"><span class="unit" style="margin:0 .12em 0 0">연</span><span data-v="tools.collab.savedYearlyHours" data-unit="시간"></span></div></div>
-            <div class="tile"><div><div class="t-label">시범 운영 실측 (<span data-t="tools.collab.verifiedDate"></span> 확인 · <span data-v="tools.collab.menus" data-unit="개"></span> 메뉴 <span data-v="tools.collab.screens" data-unit="개"></span> 화면)</div><div class="t-note">완료 <span data-v="tools.collab.requestsDone"></span>·지연 <span data-v="tools.collab.requestsDelayed"></span> · 매뉴얼 <span data-v="tools.collab.manuals"></span> · 승인 엑셀 <span data-v="tools.collab.excels" data-unit="개"></span>(<span data-v="tools.collab.excelRows" data-unit="행"></span>) · 제품 <span data-v="tools.collab.productsTotal" data-unit="개"></span>(승인 <span data-v="tools.collab.productsApproved"></span>)</div></div><div class="t-value"><span class="unit" style="margin:0 .12em 0 0">요청</span><span data-v="tools.collab.requests" data-unit="건"></span> <span class="unit" style="margin:0 .12em">· 승인</span><span data-v="tools.collab.knowledge" data-unit="건"></span></div></div>
+            <div class="tile"><div><div class="t-label">반복 문의 1건 해결 시간 (예상)</div><div class="t-note">담당자에게 묻기 → 직접 검색</div></div><div class="t-value" id="collab-ba"></div></div>
+            <div class="tile"><div><div class="t-label">전사 적용 시 절감 시간 (예상)</div><div class="t-note">한 달 요청 <span data-v="tools.collab.perMonth" data-unit="건"></span>, 제품 문의 <span data-v="tools.collab.productPerMonth" data-unit="건"></span> 기준</div></div><div class="t-value"><span class="unit" style="margin:0 .12em 0 0">연</span><span data-v="tools.collab.savedYearlyHours" data-unit="시간"></span></div></div>
+            <div class="tile"><div><div class="t-label">지금까지 시범 등록한 요청 (실제)</div><div class="t-note"><span data-t="tools.collab.verifiedDate"></span> 확인 · 완료 <span data-v="tools.collab.requestsDone"></span>건, 지연 <span data-v="tools.collab.requestsDelayed"></span>건</div></div><div class="t-value"><span data-v="tools.collab.requests" data-unit="건"></span></div></div>
           </div>
         </div>
       </div>
     </div>
-    <aside class="notes">요청·지연 추적과 AI 주간 보고서뿐 아니라, 완료 답변·매뉴얼·엑셀(1,089행)·제조사 제품설명서까지 AI가 정리하고 사람이 승인해 지식으로 쌓는 구조임을 설명합니다. 시간 절감 수치는 전사 적용 시나리오 예상치(연 344시간, 월 28.6시간)이며 12/10 시범 운영 실측 데이터와 명확히 구분해 말씀드립니다.</aside>
+    <aside class="notes">박채연 님이 휴가라 김대현이 대신 소개합니다. 불편 하나(진행 상황을 매번 다시 물어봄)와 해결 하나(한곳에 모으고 답변을 쌓음)만 말합니다. 20분 → 3분과 연 344시간은 예상치라고 꼭 밝힙니다.</aside>
   </section>
 
   <!-- 6 Part 2-3: 실사용 화면 시연 -->
-  <section class="slide" id="s-demo" data-title="2. 실사용 화면 시연" data-speaker="0" data-secs="75">
+  <section class="slide" id="s-demo" data-title="2. 실사용 화면 시연" data-speaker="0" data-secs="135">
     <header>
-      <p class="kicker"><b>02 · 업무 개선 사례</b>실사용 화면 시연</p>
-      <h2>현업 담당자가 직접 만든 두 가지 앱을 그대로 시연합니다</h2>
+      <p class="kicker"><b>02 · 업무 개선 사례</b>실제 화면 시연</p>
+      <h2>현업 담당자가 직접 만든 두 가지 앱을 보여 드립니다</h2>
     </header>
     <div class="body">
       <div class="two">
         <article class="pain demo-step">
           <div>
-            <span class="n">APP 01 · 서비스/CRM운영팀</span>
+            <span class="n">시연 1</span>
             <h3>서비스/CRM 업무 챗봇</h3>
             <span class="owner-note" data-owner-note="0"></span>
           </div>
@@ -626,23 +635,26 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
         <article class="pain demo-step">
           <div>
-            <span class="n">APP 02 · 부서 간 협업</span>
+            <span class="n">시연 2</span>
             <h3>전사 업무 요청·협업 관리</h3>
             <span class="owner-note" data-owner-note="1"></span>
           </div>
-          <p>업무 현황의 지연 업무 확인부터 AI 담당 부서 추천, 답변의 지식 승인·근거 검색, 제품설명서 질문까지 이어서 확인합니다.</p>
-          <div class="say"><span>시연 흐름</span><q>업무 현황 지연 확인 → 요청 작성 AI 추천 → 지식 검토 승인</q><q>통합 검색·제품 질문: “SS 지팡이 최대하중은?”</q></div>
+          <p>다른 부서에 요청을 보내고, 쌓인 지식에서 답을 찾아봅니다.</p>
+          <div class="say"><span>보여 드릴 순서</span>
+            <q>재입고 일정 확인 요청 쓰기<small>→ <b>AI가 담당 부서 추천</b></small></q>
+            <q>“SS 지팡이 최대하중은?” 검색<small>→ 담당자에게 묻지 않고 <b>근거와 함께 확인</b></small></q>
+          </div>
         </article>
       </div>
     </div>
-    <aside class="notes">챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고 실제 운영 중인 앱을 시연합니다. 챗봇은 중복 바코드 질문에서 오른쪽에 뜨는 가이드 이미지 3장을 넘겨 보여 줍니다. 업무 요청 앱은 관리자 한 계정으로 요청자·담당자 흐름을 모두 보여 주므로 ‘지금부터 담당자 입장’이라고 말로 구분하고, 승인 전 답변은 검색되지 않는 점을 함께 짚습니다.</aside>
+    <aside class="notes">챗봇(김해인, 45초) → 업무 요청 앱(김대현, 90초) 순서입니다. 두 앱 모두 미리 로그인하고 탭을 열어 둡니다. 챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고, 중복 바코드 질문에서 오른쪽에 뜨는 가이드 이미지 3장을 넘겨 보여 줍니다. 20초 넘게 답이 없으면 녹화 영상으로 넘어갑니다.</aside>
   </section>
 
   <!-- 7 Part 2-4: 업무 개선 성과 종합 -->
-  <section class="slide" id="s-impact" data-title="2. 업무 개선 성과 종합" data-speaker="2" data-secs="45">
+  <section class="slide" id="s-impact" data-title="2. 업무 개선 성과 종합" data-speaker="2" data-secs="35">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례</b>정량·정성 성과 종합</p>
-      <h2>두 가지 앱의 실사용·시범 기록과 월간 업무 절감 시간입니다</h2>
+      <h2>전사로 넓히면 두 앱으로 한 달 <span id="title-total"></span> 절감을 예상합니다</h2>
     </header>
     <div class="body">
       <div class="impact-wrap">
@@ -658,171 +670,146 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             </thead>
             <tbody id="impact-rows"></tbody>
           </table>
-          <p class="fx-note"><code>앱 1(챗봇) = (도입 전 − 도입 후) × 월간 건수 실측</code> · <code>앱 2(협업) = 반복·진행·제품 문의 중간 시나리오 예상치(월 28.6시간, 연 344시간 · 보수 130~낙관 896시간/년)</code> · 측정 기간 <span data-v="project.measurePeriod" data-tbd="측정 예정"></span></p>
+          <p class="fx-note">챗봇 측정 기간 <span data-v="project.measurePeriod" data-tbd="측정 예정"></span> · 업무 요청 앱은 전사 적용을 가정한 예상치이며, 3개월 운영 후 실제 기록으로 다시 계산합니다</p>
         </div>
         <div>
           <div class="hero">
-            <div class="hero-label">두 가지 앱 합산 월간 절감</div>
+            <div class="hero-label">두 앱 합산 월간 절감 (예상 포함)</div>
             <div class="hero-value" id="hero-total"></div>
+            <p class="hero-note" id="hero-note"></p>
           </div>
-          <p class="side-h">정량 시간 외 개선 효과 <span class="pill">정성 효과</span></p>
+          <p class="side-h">시간 외에 좋아지는 점</p>
           <ul class="plain" id="expected"></ul>
-          <p class="side-h">실무 적용 시기</p>
+          <p class="side-h">적용 시기</p>
           <ul class="timing" id="timing"></ul>
         </div>
       </div>
     </div>
-    <aside class="notes">두 가지 앱의 전·후 시간, 월간 절감 시간, 실사용·시범 건수, 적용 수준을 이 한 장에서 요약하고 Part 3(전사 확장 방안)로 넘어갑니다.</aside>
+    <aside class="notes">챗봇은 실제 사용, 업무 요청 앱은 예상치라고 나눠 말합니다. 합산 숫자에 예상치가 들어 있다는 점을 먼저 밝힙니다.</aside>
   </section>
 
   <!-- 8 Part 3-1: 사내 전반 확장 방안 (IT 통제 · 현업 자율) -->
-  <section class="slide" id="s-expansion" data-title="3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)" data-speaker="2" data-secs="50">
+  <section class="slide" id="s-expansion" data-title="3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)" data-speaker="2" data-secs="40">
     <header>
-      <p class="kicker"><b>03 · 사내 전반 확장 및 우려 사항</b>전사 확장 및 IT센터 협업 구조</p>
-      <h2>IT센터는 데이터 소스와 권한만 통제하고, 현업은 스스로 앱을 만듭니다</h2>
-      <p class="lead">데이터 소스만 안전하게 등록해 주면 비개발자가 쉽게 앱을 만들 수 있어, IT센터 인력 투입을 최소화하며 전사로 확장할 수 있습니다.</p>
+      <p class="kicker"><b>03 · 사내 전반 확장</b>IT센터와 현업의 역할</p>
+      <h2>IT센터는 데이터와 권한을 관리하고, 현업은 스스로 앱을 만듭니다</h2>
+      <p class="lead">IT센터가 앱을 하나하나 개발하지 않아도 되므로, 적은 부담으로 전사에 넓힐 수 있습니다.</p>
     </header>
     <div class="body">
       <div class="gov-split" role="group" aria-label="IT센터와 현업 부서의 역할 분담">
         <div class="gov-box">
-          <span class="gov-role">IT센터 역할 · 최소 투입으로 핵심 통제</span>
-          <strong>데이터 소스 등록 · 권한 부여 · 전용 API 제공</strong>
-          <span>부서 워크스페이스 분리, DB 읽기 전용 View·전용 API·알림 커넥터 연결 및 보안 관리</span>
+          <span class="gov-role">IT센터</span>
+          <strong>앱에 쓸 사내 데이터 연결 · 권한 관리</strong>
         </div>
         <div class="gov-mid" aria-hidden="true">⇄</div>
         <div class="gov-box">
-          <span class="gov-role">현업 부서 역할 · 개발 대기 없는 자율 제작</span>
-          <strong>지정 빌더가 화면·로직 제작 · 부서원은 즉시 사용</strong>
-          <span>연결된 데이터 소스를 조합해 원하는 업무 앱을 직접 만들고 실무 변화에 맞춰 즉시 수정</span>
+          <span class="gov-role">현업 부서</span>
+          <strong>지정 담당자가 앱 제작 · 부서원은 바로 사용</strong>
         </div>
       </div>
       <div class="exp-grid">
         <article class="exp-card">
-          <span class="exp-k">GOVERNANCE 01 · 공간 및 역할 분리</span>
-          <h3>부서별 워크스페이스 분리 · 빌더 권한 차등</h3>
-          <p>부서마다 독립된 워크스페이스를 만들어 앱과 데이터를 격리합니다. <strong>일부 지정 담당자에게만 ‘빌더(개발) 권한’</strong>을 부여하고, 일반 구성원은 배포된 앱을 <strong>‘실행(사용)만’</strong> 하도록 분리합니다.</p>
+          <span class="exp-k">원칙 1 · 부서별 분리</span>
+          <h3>부서마다 작업 공간을 나눕니다</h3>
+          <p>앱과 데이터를 부서별로 나누고, <strong>지정된 담당자만 앱을 만들게</strong> 합니다. 다른 구성원은 완성된 앱을 사용만 합니다.</p>
         </article>
         <article class="exp-card">
-          <span class="exp-k">DATA 02 · 안전한 사내 DB 조회</span>
-          <h3>타 부서 공개 가능 View 전용 DB 권한 제공</h3>
-          <p>사내 운영 DB 원본을 직접 열지 않고, <strong>공개 가능한 범위만 추린 읽기 전용 View 권한</strong>만 데이터 소스로 등록해 원본 데이터 훼손·유출 위험 없이 실시간 조회 앱을 만듭니다.</p>
+          <span class="exp-k">원칙 2 · 원본 보호</span>
+          <h3>원본 대신 조회용 데이터만 엽니다</h3>
+          <p>회사 데이터 원본은 열지 않습니다. <strong>공개해도 되는 부분만 볼 수 있게</strong> 연결해 원본이 바뀌거나 새어 나갈 위험을 줄입니다.</p>
         </article>
         <article class="exp-card accent-top">
-          <span class="exp-k">API 03 · IT센터 개발 공수 최소화</span>
-          <h3>완성된 화면 공유 + 사내 데이터 반영 전용 API</h3>
-          <p>사내 데이터 변경 등 IT센터 도움이 꼭 필요한 기능은 <strong>현업이 먼저 완성한 화면을 함께 전달해 요구사항을 명확히 소통</strong>하고, IT센터는 <strong>안전한 전용 API만 만들어 연결</strong>해 줍니다.</p>
-        </article>
-        <article class="exp-card accent-top">
-          <span class="exp-k">CONNECTOR 04 · 손쉬운 기능 확장</span>
-          <h3>Slack 메시지 알림 등 다양한 데이터 소스 연동</h3>
-          <p>현재 연결한 S3·Claude API처럼 <strong>Slack 메시지 알림</strong>, 사내 문서·외부 서비스 등 데이터 소스만 추가 등록하면 비개발자가 알림·자동화 기능까지 즉시 확장합니다.</p>
+          <span class="exp-k">원칙 3 · IT 개발 최소화</span>
+          <h3>화면을 먼저 만들고 IT에 요청합니다</h3>
+          <p>현업이 만든 화면을 보며 이야기하니 요구가 정확해집니다. IT센터는 <strong>회사 데이터와 이어 주는 부분만</strong> 개발합니다.</p>
         </article>
       </div>
     </div>
-    <aside class="notes">핵심은 ‘IT센터 인력 도움을 최소화하면서 현업 비개발자가 안전하게 원하는 앱을 만드는 구조’입니다. 부서별 워크스페이스와 빌더 권한 분리, 공개 View 전용 DB 권한, 완성된 화면 기반 전용 API 협업, Slack 알림 연동을 차례로 짚습니다.</aside>
+    <aside class="notes">‘IT센터 일이 늘지 않으면서 현업이 안전하게 앱을 만드는 구조’ 한 가지만 전달합니다. 부서별 분리, 원본 보호, 화면 먼저 만들기 순서로 말합니다.</aside>
   </section>
 
   <!-- 9 Part 3-2: 외부 도입 검증 사례 (Toss Social Proof) -->
-  <section class="slide" id="s-toss" data-title="3. 외부 도입 검증 · 토스(Toss) 사례" data-speaker="2" data-secs="30">
+  <section class="slide" id="s-toss" data-title="3. 외부 도입 검증 · 토스(Toss) 사례" data-speaker="2" data-secs="20">
     <header>
-      <p class="kicker"><b>03 · 사내 전반 확장 및 우려 사항</b>외부 도입 검증 사례 (Social Proof)</p>
-      <h2>토스(Toss) 역시 동일한 오픈소스(ToolJet)로 전사 사내 도구를 확장했습니다</h2>
-      <p class="lead">중앙 개발팀의 병목을 줄이고 부서별 실무 도구를 빠르게 보급하기 위해 국내 대규모 조직에서 이미 장기간 검증된 플랫폼입니다.</p>
+      <p class="kicker"><b>03 · 사내 전반 확장</b>다른 회사의 사례</p>
+      <h2>토스도 같은 오픈소스로 사내 업무 앱을 300개 넘게 만들었습니다</h2>
     </header>
     <div class="body">
       <div class="proof-stats" id="toss-stats"></div>
-      <div class="proof-compare">
-        <article class="pc-card">
-          <span class="pc-tag">TOSS CASE · 토스의 도입 배경과 성과</span>
-          <h3>프론트엔드 대기열과 상용 툴 비용을 동시에 해결</h3>
-          <ul>
-            <li>어드민·백오피스 요청마다 프론트엔드 인력이 묶이고, Retool 등 상용 SaaS는 인당 비용이 높아 ToolJet 도입</li>
-            <li><strong>6개 부서</strong>가 중앙 개발팀 대기 없이 자체적으로 사내 도구를 제작·운영</li>
-            <li>몇 주씩 걸리던 단기 실무 앱을 <strong>몇 시간~며칠 만에 배포</strong>하며 3년 이상 전사 정착</li>
-          </ul>
-        </article>
-        <article class="pc-card ours">
-          <span class="pc-tag">OUR APPROACH · 우리 회사의 한 단계 더 나아간 적용</span>
-          <h3>검증된 플랫폼 + MCP AI 제작으로 비개발자까지 확장</h3>
-          <ul>
-            <li>토스는 백엔드 개발자 중심 UI 제작에 활용했으나, 우리는 <strong>MCP OAuth 기반 AI 제작</strong>을 결합해 <strong>현업 비개발자</strong>가 직접 제작</li>
-            <li>IT센터는 데이터 소스와 권한 통제에만 집중</li>
-            <li>이미 검증된 엔터프라이즈급 플랫폼 위에서 개발 인력 병목 없이 사내 도구를 자급자족</li>
-          </ul>
-        </article>
+      <div class="toss-ours">
+        <span>우리 회사는 여기서 한 걸음 더</span>
+        <p>토스는 주로 개발자가 앱을 만들었지만,<br>우리는 AI를 더해 비개발자도 직접 만듭니다.</p>
       </div>
-      <p class="proof-src">출처: ToolJet 공식 고객 사례 — How Toss helped 6 departments and saved 10 frontend dev cycles using ToolJet (tooljet.com/case-study/toss)</p>
+      <p class="proof-src">출처: ToolJet 공식 고객 사례 (tooljet.com/case-study/toss)</p>
     </div>
-    <aside class="notes">‘이 오픈소스를 전사로 넓혀도 괜찮을까?’라는 의문에 대한 검증 사례입니다. 토스도 같은 ToolJet으로 6개 부서에서 300개 넘는 사내 앱을 만들어 프론트엔드 10명분 공수를 아꼈고, 우리는 여기에 AI 제작까지 붙여 비개발자 현업이 직접 만든다는 점을 짚습니다.</aside>
+    <aside class="notes">‘전사로 넓혀도 괜찮을까?’에 대한 답입니다. 300개와 3년, 두 숫자만 말하고 우리는 비개발자까지 만든다는 차이를 짚습니다.</aside>
   </section>
 
   <!-- 10 Part 3-3: 우려 사항 정리 (보안, 적정 스펙/비용, 운영/라이선스) -->
-  <section class="slide" id="s-concerns" data-title="3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)" data-speaker="2" data-secs="45">
+  <section class="slide" id="s-concerns" data-title="3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)" data-speaker="2" data-secs="30">
     <header>
-      <p class="kicker"><b>03 · 사내 전반 확장 및 우려 사항</b>리스크 점검 및 대응 기준</p>
-      <h2>전사 확장 시 우려되는 보안·인프라 비용·운영 기준을 정리했습니다</h2>
+      <p class="kicker"><b>03 · 사내 전반 확장</b>우려 사항과 대응</p>
+      <h2>보안, 비용, 관리 주체를 이렇게 준비합니다</h2>
     </header>
     <div class="body">
       <div class="concerns-three">
         <article class="c3-card">
-          <span class="c3-tag">CONCERN 01 · 보안 및 데이터 통제</span>
-          <h3>네트워크·DB 권한 격리</h3>
+          <span class="c3-tag">우려 1 · 보안</span>
+          <h3>사내 데이터는 안전한가?</h3>
           <div class="c3-block">
-            <span class="c-badge now">현재 적용</span>
-            <p><strong>CloudFront HTTPS</strong> 전용 인입(EC2 직접 IP·SSH 차단), S3 퍼블릭 전면 차단, 외부 텔레메트리 제거</p>
+            <span class="c-badge now">지금</span>
+            <p><strong>암호화된 주소로만 접속</strong>하고, 서버와 파일 저장소에 대한 외부 직접 접근을 차단했습니다</p>
           </div>
           <div class="c3-block plan">
-            <span class="c-badge plan">확장 보완</span>
-            <p>사내 IP에서만 접근 가능하도록 제한, 사내 DB는 공개 View·전용 API만 허용, SSO 연동(네이버웍스 혹은 아마란스 10)</p>
+            <span class="c-badge plan">전사 확장 시</span>
+            <p><strong>사내에서만 접속</strong>하게 제한하고, 네이버웍스 같은 회사 계정으로 로그인하게 합니다</p>
           </div>
         </article>
-
         <article class="c3-card">
-          <span class="c3-tag">CONCERN 02 · 적정 스펙 및 비용</span>
-          <h3>모니터링 실측 기반 스펙 산정 및 비용 관리</h3>
+          <span class="c3-tag">우려 2 · 비용</span>
+          <h3>비용은 얼마나 드나?</h3>
           <div class="c3-block">
-            <span class="c-badge now">현재 적용</span>
-            <p>오픈소스 자체 구축으로 <strong>인당 라이선스비 0원</strong>. 시범 서버 실측 <strong id="concern-aws-cost"></strong> + AI API <span id="concern-ai-cost"></span>. <span id="concern-stability"><strong>CloudWatch Agent</strong>(메모리·Swap·디스크·경보) 실시간 수집 가동</span></p>
+            <span class="c-badge now">지금</span>
+            <p>인당 구독료 0원. 시범 서버 <strong id="concern-aws-cost"></strong>, AI 사용료 <span id="concern-ai-cost"></span></p>
           </div>
           <div class="c3-block plan">
-            <span class="c-badge plan">확장 보완</span>
-            <p>추측이 아닌 시범 운영 기간의 <strong>CloudWatch 실측 메모리·디스크 피크치</strong>를 근거로 전사 확장 적정 스펙(Right-sizing)·DB 분리 사양을 산정하고 부서별 AI API 한도 적용</p>
+            <span class="c-badge plan">전사 확장 시</span>
+            <p><strong>실제 사용량을 보고</strong> 서버 크기를 정하고, 부서별 AI 사용 한도를 둡니다</p>
           </div>
         </article>
-
         <article class="c3-card">
-          <span class="c3-tag">CONCERN 03 · 운영 주체 및 라이선스</span>
-          <h3>현업·IT 역할 분담 및 오픈소스 적법성</h3>
+          <span class="c3-tag">우려 3 · 관리</span>
+          <h3>누가 관리하나?</h3>
           <div class="c3-block">
-            <span class="c-badge now">현재 적용</span>
-            <p><strong>화면·업무 규칙 수정은 현업 빌더</strong>가 직접 처리하고, <strong>AWS 인프라·데이터 소스 권한 등록은 IT 센터</strong>가 전담 운영. <span data-v="license.note" data-tbd="라이선스 확인 예정"></span></p>
+            <span class="c-badge now">지금</span>
+            <p><strong>앱은 만든 현업이</strong> 직접 고치고, <strong>서버와 데이터 연결은 앱개발팀이</strong> 관리합니다</p>
           </div>
           <div class="c3-block plan">
-            <span class="c-badge plan">확장 보완</span>
-            <p>신규 데이터 소스 등록 보안 체크리스트 및 부서별 빌더 권한 부여·운영 가이드라인 표준화</p>
+            <span class="c-badge plan">전사 확장 시</span>
+            <p><strong>회사 AWS로 옮겨</strong> IT센터가 관리하고, 데이터 연결과 앱 제작 권한의 기준을 만듭니다</p>
           </div>
         </article>
       </div>
     </div>
-    <aside class="notes">심사위원이 우려할 보안(네트워크·권한), 스펙·비용(인당 구독료 0원 + CloudWatch Agent 실측 기반 적정 스펙 산정 · 12/15 확인 기준 최근 1주 메모리 40~70%, 디스크 77~79%로 85% 경보 2종 모두 정상), 운영 주체·AGPL-3.0 라이선스 세 가지를 명확히 짚어 해소합니다.</aside>
+    <aside class="notes">우려 사항마다 한 문장씩만 말합니다. 서버 사양, 경보 수치, 오픈소스 라이선스는 질문이 나오면 답합니다. 참고 · 12/15 확인 기준 최근 1주 메모리 40~70%, 디스크 77~79%, 85% 경보 2종 정상. ToolJet CE는 AGPL-3.0.</aside>
   </section>
 
   <!-- 11 팀 역할 -->
-  <section class="slide" id="s-team" data-title="팀 역할 (3개 부서 협업)" data-speaker="2" data-secs="25">
+  <section class="slide" id="s-team" data-title="팀 역할 (3개 부서 협업)" data-speaker="2" data-secs="20">
     <header>
-      <p class="kicker"><b>04 · 팀 구성</b>다부서 프로젝트 협업 R&amp;R</p>
-      <h2>플랫폼·데이터 소스 구축부터 현업 앱 제작·검증까지 역할을 나눴습니다</h2>
+      <p class="kicker"><b>04 · 팀 구성</b>3개 부서 역할 분담</p>
+      <h2>한 부서는 플랫폼을, 두 부서는 업무 앱을 직접 만들었습니다</h2>
     </header>
     <div class="body"><div class="team" id="team"></div></div>
-    <aside class="notes">다부서 협업 가점의 근거입니다. 플랫폼과 데이터 소스를 준비한 역할과 실제 현업 앱 2종을 직접 만든 두 부서 담당자의 기여를 짚습니다.</aside>
+    <aside class="notes">다부서 협업 가점의 근거이니 세 부서와 각자 만든 것을 한 문장씩 말합니다.</aside>
   </section>
 
   <!-- 12 마무리 -->
-  <section class="slide cover close" id="s-close" data-title="마무리" data-speaker="2" data-secs="20">
+  <section class="slide cover close" id="s-close" data-title="마무리" data-speaker="2" data-secs="15">
     <div class="cover-meta"><span data-t="project.event"></span><span>감사합니다 · 질문을 받겠습니다</span></div>
     <h1>일회성 AI 체험이 아니라,<br>현업이 직접 도구를 만드는 기반을 세웠습니다</h1>
     <ol class="next" id="next"></ol>
-    <aside class="notes">플랫폼 구축 → 2개 실무 앱 증명 → IT 최소 개입·현업 자율 전사 확장 세 줄로 마무리하고 질문을 받습니다.</aside>
+    <aside class="notes">첫 번째 다음 단계는 회사 AWS로 옮기는 일입니다. 지금은 김대현 개인 AWS 계정에서 시범 운영 중이라는 뜻을 정확히 말합니다.</aside>
   </section>
 
 </main>
@@ -914,42 +901,15 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   /* ── 플랫폼·비용 표시 ── */
   const P = D.platform || {};
   const awsCostStr = isNum(P.awsMonthlyKrw)
-    ? `월 약 ${num(P.awsMonthlyKrw)}원 ($${num(P.awsMonthlyUsd)})`
+    ? `월 약 ${num(P.awsMonthlyKrw)}원`
     : "집계 예정";
   if ($("#plat-cost")) $("#plat-cost").textContent = awsCostStr;
-  if ($("#plat-cost-note") && isNum(P.awsMtdUsd)) {
-    $("#plat-cost-note").textContent = `12월 누적 $${P.awsMtdUsd.toFixed(2)}${P.awsMtdAsOf ? ` (${P.awsMtdAsOf} 기준)` : ""} · 서버·저장소·네트워크 합산`;
-  }
-  const S = P.stability;
-  if ($("#concern-stability") && S && S.memPct && S.diskPct) {
-    $("#concern-stability").innerHTML = `<strong>CloudWatch 경보 ${num(S.alarms)}종</strong>(${num(S.alarmPct)}%) ${S.alarmsFiring ? `중 ${num(S.alarmsFiring)}종 발생` : "정상"} · ${esc(S.period)} 메모리 ${esc(S.memPct)}%·디스크 ${esc(S.diskPct)}%`;
-  }
   if ($("#concern-aws-cost")) $("#concern-aws-cost").textContent = awsCostStr;
 
   const C = D.cost || {};
   const aiMonthly = C.aiMonthly;
-  const aiUsdStr = isNum(C.aiSpendUsd) ? ` ($${C.aiSpendUsd.toFixed(2)})` : "";
-  const aiSplit = isNum(C.aiOpenaiUsd) && isNum(C.aiClaudeUsd)
-    ? `OpenAI $${C.aiOpenaiUsd.toFixed(2)} + Claude 약 $${C.aiClaudeUsd.toFixed(2)}`
-    : "";
-  if ($("#plat-ai-cost")) {
-    $("#plat-ai-cost").textContent = isNum(aiMonthly) ? `약 ${num(aiMonthly)}원${aiUsdStr}` : "집계 예정";
-  }
-  if ($("#plat-ai-usage")) {
-    const usageMeta = [
-      aiSplit || (isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : ""),
-      isNum(C.aiTokens) ? (aiSplit ? `총 ${num(Math.round(C.aiTokens / 10000))}만 토큰` : `${num(C.aiTokens)} 토큰`) : "",
-    ].filter(Boolean).join(" · ");
-    const budgetSuffix = !aiSplit && isNum(C.aiBudgetUsd) ? ` (월 한도 $${num(C.aiBudgetUsd)})` : "";
-    $("#plat-ai-usage").textContent = usageMeta + budgetSuffix;
-  }
-  const aiDetailParts = [
-    aiSplit ? "" : (isNum(C.aiRequests) ? `${num(C.aiRequests)}회 호출` : ""),
-    isNum(C.aiTokens) ? `${aiSplit ? "OpenAI·Claude " : ""}${num(Math.round(C.aiTokens / 10000))}만 토큰` : "",
-    `합산 월 약 ${num((P.awsMonthlyKrw || 0) + (aiMonthly || 0))}원`,
-  ].filter(Boolean);
   const aiCostHtml = isNum(aiMonthly)
-    ? `<strong>${esc(C.aiPeriod || "월")} 약 ${num(aiMonthly)}원${aiUsdStr}</strong> (${aiDetailParts.join(" · ")})`
+    ? `<strong>${esc((C.aiPeriod || "월").replace(/ ?실측/, ""))} 약 ${num(aiMonthly)}원</strong>`
     : tbd("청구액 집계 예정");
   if ($("#concern-ai-cost")) $("#concern-ai-cost").innerHTML = aiCostHtml;
 
@@ -965,12 +925,15 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       : tbd();
   };
   TOOLS.forEach((k) => { const el = $("#" + k + "-ba"); if (el) el.innerHTML = short(k); });
-  if ($("#collab-prod-ba") && D.tools.collab && D.tools.collab.productBefore && D.tools.collab.productAfter) {
-    const pb = D.tools.collab.productBefore, pa = D.tools.collab.productAfter;
-    $("#collab-prod-ba").textContent = `${num(pb.value)}${pb.unit} → ${num(pa.value)}${pa.unit}`;
-  }
   (function () {
     const t = D.tools.crm;
+    const tile = $("#crm-acc-tile");
+    // 몇 건을 확인했는지 없으면 정확도 칸을 보여 주지 않습니다
+    if (!isNum(t.accuracyPct) && !(isNum(t.checked) && isNum(t.correct) && t.checked > 0)) {
+      tile.parentElement.style.gridTemplateColumns = "repeat(2,minmax(0,1fr))";
+      tile.remove();
+      return;
+    }
     $("#crm-acc").innerHTML = isNum(t.accuracyPct)
       ? `${num(t.accuracyPct)}<span class="unit">% 일치</span>`
       : isNum(t.checked) && isNum(t.correct) && t.checked > 0
@@ -982,7 +945,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     el.innerHTML = `<span>만든 사람</span><strong>${esc(p.name)}</strong>${p.dept ? `<em>${esc(p.dept)}</em>` : ""}`;
   });
   $$("[data-owner-note]").forEach((el) => {
-    el.textContent = "제작·시연: " + who(+el.dataset.ownerNote);
+    el.textContent = "만든 사람: " + who(+el.dataset.ownerNote);
   });
 
   /* ── 성과 종합 표 ── */
@@ -997,14 +960,14 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   }
   const usage = {
     crm: (t) => (isNum(t.users) && isNum(t.uses) ? `<strong>${num(t.users)}명</strong> · 질문 <strong>${num(t.uses)}건</strong>` : tbd("사용 기록 집계 예정")) + `<small>기준자료 ${num(t.sources)}종 (${num(t.rows)}행) 연동</small>`,
-    collab: (t) => (isNum(t.requests) ? `시범 요청 <strong>${num(t.requests)}건</strong>(완료 ${num(t.requestsDone || 0)}·지연 ${num(t.requestsDelayed || 0)}) · <strong>${num(t.depts)}개 부서</strong>` : tbd("사용 기록 집계 예정")) + `<small>매뉴얼 ${num(t.manuals || 0)} · 승인 엑셀 ${num(t.excels || 0)}개(${num(t.excelRows || 0)}행) · 제품 ${num(t.productsTotal || 0)}개(승인 ${num(t.productsApproved || 0)})</small>`,
+    collab: (t) => (isNum(t.requests) ? `시범 요청 <strong>${num(t.requests)}건</strong>(완료 ${num(t.requestsDone || 0)}·지연 ${num(t.requestsDelayed || 0)})` : tbd("사용 기록 집계 예정")) + `<small>승인된 지식 자료 ${num(t.knowledge || 0)}건</small>`,
   };
   const stageBadge = (i) => `<span class="stage-pill${i === 3 ? " live" : ""}">${i === 3 ? CHECK : ""}${esc(STAGES[i] || "")}</span>`;
 
   $("#impact-rows").innerHTML = TOOLS.map((k) => {
     const t = D.tools[k], d = derived[k], ownerDept = person(t.owner).dept || person(t.owner).name;
     const saveSub = t.isEstimate && isNum(t.savedYearlyHours)
-      ? `예상치 · 연 ${num(t.savedYearlyHours)}시간 (중간)`
+      ? `예상치 · 연 ${num(t.savedYearlyHours)}시간`
       : `월 ${num(t.perMonth)}${PER[k]} 기준`;
     const saveCell = d.saved != null
       ? `<span class="save-cell">${num(d.saved)}${unit("시간")}</span><span class="save-sub">${esc(saveSub)}</span>`
@@ -1013,6 +976,11 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   }).join("");
 
   $("#hero-total").innerHTML = derived.total != null ? `${num(derived.total)}${unit("시간")}` : tbd("측정 후 자동 합산");
+  if ($("#title-total")) $("#title-total").textContent = derived.total != null ? `${num(derived.total)}시간` : "업무 시간";
+  if ($("#hero-note")) {
+    const est = TOOLS.filter((k) => D.tools[k].isEstimate && derived[k].saved != null).reduce((a, k) => a + derived[k].saved, 0);
+    $("#hero-note").innerHTML = est ? `이 중 <b>${num(est)}시간은 전사 적용 시 예상치</b>입니다` : "";
+  }
   $("#expected").innerHTML = (D.expected || []).map((s) => `<li>${esc(s)}</li>`).join("");
   $("#timing").innerHTML = TOOLS.map((k) => `<li><span>${esc(D.tools[k].name)}</span><b>${esc(TIMING[D.tools[k].timing] || "")}</b></li>`).join("");
 
@@ -1045,7 +1013,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     if (talk) { s.dataset.speaker = talk.speaker; s.dataset.secs = talk.secs; }
     const n = $(".notes", s);
     if (n) {
-      const sp = s.dataset.speaker != null ? person(+s.dataset.speaker).name : "";
+      const sp = [s.dataset.speaker, talk && talk.also].filter((v) => v != null).map((v) => person(+v).name).join(" → ");
       n.innerHTML = `<b>${label(s)}. ${esc(s.dataset.title || "")}</b>${sp ? ` · 발표 ${esc(sp)}` : ""}${s.dataset.secs ? ` · 약 ${s.dataset.secs}초` : ""}<br>${n.innerHTML}`;
       u.append(n);
     } else {

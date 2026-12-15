@@ -203,7 +203,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
         <tfoot><tr><td></td><td>합계</td><td></td><td class="n" id="talk-total"></td></tr></tfoot>
       </table>
     </div>
-    <p>발표 제한 시간이 5~7분으로 짧을 경우 6장(시연)을 30~40초 핵심 영상으로 압축하고 11장(팀 역할)을 짧게 브리핑합니다. 현업 담당자가 직접 말하는 사례 2장(4~5장)과 확장·토스 사례·우려 사항(8~10장)은 핵심 설득 포인트이므로 유지합니다.</p>
+    <p>발표 제한 시간은 10분입니다. 말하는 시간 합계에 화면 전환과 발표자 교대 약 40초를 더해 8분 20초 안팎을 목표로 합니다. 시간이 밀리면 9장(토스)을 한 문장으로 줄이고, 시연에 문제가 생기면 녹화 영상으로 넘어갑니다.</p>
   </section>
 
   <section>
@@ -261,7 +261,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-si
 
   /* 발표 순서 */
   const mmss = (s) => (s >= 60 ? Math.floor(s / 60) + "분 " : "") + (s % 60 ? (s % 60) + "초" : s >= 60 ? "" : "0초");
-  $("#talk-rows").innerHTML = TALK.map((t, i) => `<tr><td class="n">${i + 1}</td><td>${esc(t.title)}</td><td><span class="who">${esc(name(t.speaker))}</span></td><td class="n">${mmss(t.secs)}</td></tr>`).join("");
+  $("#talk-rows").innerHTML = TALK.map((t, i) => `<tr><td class="n">${i + 1}</td><td>${esc(t.title)}</td><td>${[t.speaker, t.also].filter((v) => v != null).map((v) => `<span class="who">${esc(name(v))}</span>`).join("")}</td><td class="n">${mmss(t.secs)}</td></tr>`).join("");
   $("#talk-total").textContent = mmss(TALK.reduce((a, t) => a + t.secs, 0)).trim();
 
   /* 체크 표시 저장 */

@@ -61,19 +61,20 @@ window.CONFIRMS = [
 
 /*
   발표 순서. speaker 는 담당자 번호(0 김해인, 1 박채연, 2 김대현), secs 는 초.
+  also 는 같은 슬라이드를 이어서 발표하는 사람.
   발표자나 시간을 바꾸려면 여기만 고칩니다. 발표 자료의 메모와 team.html 의 표에 함께 반영됩니다.
 */
 window.TALK = [
-  { id: "s-cover", title: "표지", speaker: 2, secs: 20 },
-  { id: "s-workflow", title: "1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식", speaker: 2, secs: 55 },
-  { id: "s-platform", title: "1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반", speaker: 2, secs: 30 },
-  { id: "s-case-crm", title: "2. 사례 1 · 서비스/CRM 업무 챗봇", speaker: 0, secs: 55 },
-  { id: "s-case-collab", title: "2. 사례 2 · 전사 업무 요청·협업 관리", speaker: 1, secs: 60 },
-  { id: "s-demo", title: "2. 실사용 화면 시연", speaker: 0, secs: 75 },
-  { id: "s-impact", title: "2. 업무 개선 성과 종합", speaker: 2, secs: 45 },
-  { id: "s-expansion", title: "3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)", speaker: 2, secs: 50 },
-  { id: "s-toss", title: "3. 외부 도입 검증 · 토스(Toss) 사례", speaker: 2, secs: 30 },
-  { id: "s-concerns", title: "3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)", speaker: 2, secs: 45 },
-  { id: "s-team", title: "팀 역할 (3개 부서 협업)", speaker: 2, secs: 25 },
-  { id: "s-close", title: "마무리", speaker: 2, secs: 20 },
+  { id: "s-cover", title: "표지", speaker: 2, secs: 15 },
+  { id: "s-workflow", title: "1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식", speaker: 2, secs: 50 },
+  { id: "s-platform", title: "1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반", speaker: 2, secs: 15 },
+  { id: "s-case-crm", title: "2. 사례 1 · 서비스/CRM 업무 챗봇", speaker: 0, secs: 45 },
+  { id: "s-case-collab", title: "2. 사례 2 · 전사 업무 요청·협업 관리", speaker: 2, secs: 40 },
+  { id: "s-demo", title: "2. 실사용 화면 시연", speaker: 0, also: 2, secs: 135 },
+  { id: "s-impact", title: "2. 업무 개선 성과 종합", speaker: 2, secs: 35 },
+  { id: "s-expansion", title: "3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)", speaker: 2, secs: 40 },
+  { id: "s-toss", title: "3. 외부 도입 검증 · 토스(Toss) 사례", speaker: 2, secs: 20 },
+  { id: "s-concerns", title: "3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)", speaker: 2, secs: 30 },
+  { id: "s-team", title: "팀 역할 (3개 부서 협업)", speaker: 2, secs: 20 },
+  { id: "s-close", title: "마무리", speaker: 2, secs: 15 },
 ];
