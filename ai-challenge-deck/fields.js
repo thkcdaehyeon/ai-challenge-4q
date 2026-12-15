@@ -70,7 +70,7 @@ window.TALK = [
   { id: "s-platform", title: "1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반", speaker: 2, secs: 15 },
   { id: "s-case-crm", title: "2. 사례 1 · 서비스/CRM 업무 챗봇", speaker: 0, secs: 45 },
   { id: "s-case-collab", title: "2. 사례 2 · 전사 업무 요청·협업 관리", speaker: 2, secs: 40 },
-  { id: "s-demo", title: "2. 실사용 화면 시연", speaker: 0, also: 2, secs: 135 },
+  { id: "s-demo", title: "2. 실사용 화면 시연", speaker: 0, also: 2, secs: 105 },
   { id: "s-impact", title: "2. 업무 개선 성과 종합", speaker: 2, secs: 35 },
   { id: "s-expansion", title: "3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)", speaker: 2, secs: 40 },
   { id: "s-toss", title: "3. 외부 도입 검증 · 토스(Toss) 사례", speaker: 2, secs: 20 },
