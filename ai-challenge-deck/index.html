@@ -152,6 +152,39 @@ strong{font-weight:700}
 .t-note{margin-top:2px;font-size:17px;line-height:1.4;color:var(--ink-2)}
 .t-value{font-size:38px;line-height:1.18;font-weight:700;letter-spacing:-.03em;white-space:nowrap;text-align:right}
 
+/* 사례 1 개편: 챗봇 활용 목적 3가지 (온보딩 · 아카이빙 · 정량 데이터화) */
+.use3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;margin-top:4px}
+.use-card{padding:20px 24px 22px;background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -24px rgba(20,26,34,.45)}
+.use-card.accent{border-top-color:var(--accent);background:#FFFDFB}
+.use-k{font-family:var(--font-mono);font-size:17px;font-weight:600;color:var(--accent)}
+.use-card h3{margin:0;font-size:31px;line-height:1.22;font-weight:700;letter-spacing:-.024em}
+.use-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:21px;line-height:1.42;color:var(--ink-2)}
+.use-card ul li{position:relative;padding-left:24px;text-wrap:pretty}
+.use-card ul li::before{content:"";position:absolute;left:0;top:.66em;width:13px;height:3px;background:var(--accent)}
+.use-card ul li strong{color:var(--ink)}
+.use-thumb{margin:0;height:200px;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#F8F9FA}
+.use-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.arc-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none;font-size:18px}
+.arc-flow li{padding:4px 10px;border:1.5px solid var(--ink);border-radius:8px;font-weight:600;white-space:nowrap;background:var(--card)}
+.arc-flow li.ai{background:var(--accent-soft);border-color:var(--accent)}
+.arc-flow li.arrow{padding:0;border:0;background:transparent;color:var(--ink-2);font-weight:400}
+.arc-ex{margin:0;padding:10px 14px;background:var(--subtle);border-left:3.5px solid var(--accent);border-radius:0 8px 8px 0;font-size:19px;line-height:1.45;color:var(--ink)}
+.arc-ex b{font-family:var(--font-mono);font-size:15px;color:var(--ink-2);display:block;margin-bottom:2px}
+.dstat{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.dstat div{padding:10px 0 8px;border-bottom:1px solid var(--rule)}
+.dstat div:nth-child(odd){padding-right:14px}
+.dstat div:nth-child(even){padding-left:14px;border-left:1px solid var(--rule)}
+.dstat b{display:block;font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.dstat b .unit{color:var(--accent)}
+.dstat span{font-size:17px;color:var(--ink-2)}
+.use-note{margin:0;font-size:19px;line-height:1.45;color:var(--ink-2)}
+.use-note strong{color:var(--ink)}
+.tiles.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;margin-top:18px;border-top:2px solid var(--ink)}
+.tiles.row3 .tile{border-bottom:0;padding:12px 0 0}
+.tiles.row3 .tile+.tile{padding-left:28px;border-left:1px solid var(--rule)}
+.say q small{display:block;margin-top:4px;font-size:18px;font-weight:400;color:var(--ink-2)}
+.say q small b{color:var(--accent);font-weight:700}
+
 /* 시연 */
 .two{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink);flex:1}
 .pain{display:flex;flex-direction:column;gap:24px;padding:34px 56px 0 0}
@@ -481,34 +514,53 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   <section class="slide" id="s-case-crm" data-title="2. 사례 1 · 서비스/CRM 업무 챗봇" data-speaker="0" data-secs="55">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례 1</b>서비스/CRM운영팀 · 서비스/CRM 업무 챗봇</p>
-      <h2>자료 6종에 흩어진 문의 응대를 챗봇 질문 한 줄로 바꿨습니다</h2>
+      <h2>흩어진 자료와 담당자의 경험을 챗봇 하나에 모아 교육·기록·데이터로 씁니다</h2>
     </header>
     <div class="body">
-      <div class="case">
-        <figure class="shot">
-          <img src="assets/find-chat.png" alt="서비스/CRM 업무 챗봇 화면. SPORTY 반품비를 묻자 택배사별 금액을 답하고, 이어서 대신택배 금액을 묻자 제품명을 다시 말하지 않아도 답한다." width="1396" height="912">
-          <figcaption>초기 화면(현재 v16 출시) · 이전 질문의 제품 맥락을 기억해 후속 질문에 바로 답합니다</figcaption>
-        </figure>
-        <div>
-          <div class="maker-row">
-            <p class="maker" data-maker="0"></p>
-            <span class="pool-chip" data-t="tools.crm.poolRef"></span>
-          </div>
-          <p class="before-box"><b>기존 불편</b>반품비·제조사 AS 주소·부품 단가·바코드 이력이 자료 <strong data-v="tools.crm.sources" data-unit="종"></strong>(<strong data-v="tools.crm.rows" data-fmt="approx" data-unit="행"></strong>)에 흩어져 문의마다 파일을 일일이 열어야 했습니다.</p>
-          <ul class="points">
-            <li>매입처, 제조사 AS 접수처, 택배사별 반품비, 부품 단가, 바코드 이력을 글이나 제품 사진으로 한 화면에서 묻습니다</li>
-            <li>기준자료에 있는 내용만 답하고 근거를 함께 보여 주며, 근거가 없으면 추측하지 않고 못 찾았다고 안내합니다</li>
-            <li>한글로 ‘렛츠플라이’라고 물어도 자료에 적힌 영문 품목명 ‘Lets Fly’를 정확히 찾아 매칭합니다</li>
+      <div class="maker-row">
+        <p class="maker" data-maker="0"></p>
+        <span class="pool-chip" data-t="tools.crm.poolRef"></span>
+      </div>
+      <p class="before-box"><b>기존 불편</b>반품비·AS 주소·부품 단가·바코드 이력은 자료 <strong data-v="tools.crm.sources" data-unit="종"></strong>(<strong data-v="tools.crm.rows" data-fmt="approx" data-unit="행"></strong>)에, 처리 방법은 담당자의 카톡과 기억에 흩어져 있어 신규입사자는 물어볼 사람부터 찾아야 했습니다.</p>
+      <div class="use3">
+        <article class="use-card">
+          <span class="use-k">USE 01 · ONBOARDING</span>
+          <h3>신규입사자 온보딩·교육</h3>
+          <figure class="use-thumb"><img src="assets/guide-dup-barcode.png" alt="중복 바코드 처리 가이드 이미지. 아마란스 공유 양식과 대체바코드 회신 흐름을 단계별로 보여 준다." width="1440" height="1866"></figure>
+          <ul>
+            <li><strong>“중복 바코드”</strong> 한 줄이면 처리 절차와 단계별 가이드 이미지 3장</li>
+            <li>맞교환 대상 제조사면 <strong>★이카운트 주문서 입력 필수★</strong>를 먼저 알림</li>
+            <li>제조사에 보낼 <strong>문의 문안</strong>까지 함께 작성</li>
           </ul>
-          <div class="tiles">
-            <div class="tile"><div><div class="t-label">문의 1건의 답을 확인하는 시간</div><div class="t-note">기존 파일 탐색 없이 챗봇 질문 한 줄로 즉시 확인</div></div><div class="t-value" id="crm-ba"></div></div>
-            <div class="tile"><div><div class="t-label">부서 실사용 현황</div><div class="t-note">서비스/CRM운영팀 실무 적용 중</div></div><div class="t-value"><span data-v="tools.crm.users" data-unit="명"></span></div></div>
-            <div class="tile"><div><div class="t-label">원본 자료 대조 정확도</div><div class="t-note">실제 질문의 답변을 원본 엑셀 6종과 전수 대조</div></div><div class="t-value" id="crm-acc"></div></div>
+        </article>
+        <article class="use-card accent">
+          <span class="use-k">USE 02 · ARCHIVING</span>
+          <h3>실무자 업무 히스토리 아카이빙</h3>
+          <figure class="use-thumb"><img src="assets/archive-ame-chat.png" alt="에이엠이와 주고받은 카카오톡 대화. ABP-105 상품화를 위해 박스와 구성품 부품 단가를 안내받는다." width="658" height="786"></figure>
+          <ol class="arc-flow">
+            <li>제조사 카톡 문의</li><li class="arrow">→</li><li class="ai">처리 규칙으로 등록</li><li class="arrow">→</li><li>다음 담당자가 질문으로 확인</li>
+          </ol>
+          <p class="arc-ex"><b>예시 · 에이엠이 ABP-105 상품화</b>본품만 입고된 반품 → 제조사로 보내지 않고 INBOX·세척솔만 부품 발주, 비고란에 ‘설명서 요청’</p>
+        </article>
+        <article class="use-card">
+          <span class="use-k">USE 03 · DATA</span>
+          <h3>업무 매뉴얼화를 위한 정량 데이터화</h3>
+          <div class="dstat">
+            <div><b data-v="tools.crm.sources" data-unit="종"></b><span>연결한 기준자료</span></div>
+            <div><b data-v="tools.crm.rows" data-unit="행"></b><span>구조화한 자료 행</span></div>
+            <div><b data-v="tools.crm.rules" data-unit="종"></b><span>학습시킨 업무 규칙</span></div>
+            <div><b data-v="tools.crm.guides" data-unit="주제"></b><span>업무 가이드 이미지</span></div>
           </div>
-        </div>
+          <p class="use-note">모든 답변에 <strong>근거 자료와 행</strong>이 남고 질문 기록이 쌓여, 자주 묻는 업무부터 매뉴얼화 순서를 정합니다</p>
+        </article>
+      </div>
+      <div class="tiles row3">
+        <div class="tile"><div><div class="t-label">문의 1건의 답 확인 시간</div><div class="t-note">파일 탐색 없이 질문 한 줄</div></div><div class="t-value" id="crm-ba"></div></div>
+        <div class="tile"><div><div class="t-label">누적 질문 수</div><div class="t-note">서비스/CRM운영팀 실무 적용 중</div></div><div class="t-value"><span data-v="tools.crm.uses" data-unit="건"></span></div></div>
+        <div class="tile"><div><div class="t-label">원본 자료 대조 정확도</div><div class="t-note">답변을 원본 엑셀과 대조</div></div><div class="t-value" id="crm-acc"></div></div>
       </div>
     </div>
-    <aside class="notes">만든 김해인 님이 직접 발표합니다. 기존에 엑셀 6개를 번갈아 열며 반품비와 AS 주소를 찾던 불편과, 직접 자료 규칙을 잡아 만든 챗봇으로 어떻게 달라졌는지를 설명합니다.</aside>
+    <aside class="notes">만든 김해인 님이 직접 발표합니다. 자료가 엑셀 6종과 담당자 카톡에 흩어져 있던 문제를 짚고, 챗봇을 ① 신규입사자 온보딩(중복 바코드 가이드·맞교환 알림·문의 문안) ② 업무 히스토리 아카이빙(에이엠이 상품화 카톡 → 규칙) ③ 매뉴얼화를 위한 정량 데이터화(자료·규칙 수, 근거 행·질문 기록) 세 가지로 쓰고 있다고 설명합니다.</aside>
   </section>
 
   <!-- 5 Part 2-2: 사례 2 (전사 업무 요청·협업 관리) -->
@@ -565,8 +617,12 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
             <h3>서비스/CRM 업무 챗봇</h3>
             <span class="owner-note" data-owner-note="0"></span>
           </div>
-          <p>실제 들어온 제품 반품비 문의를 묻고, 제품명 없이 택배사 조건만 바꿔 연속 질문합니다.</p>
-          <div class="say"><span>시연 입력</span><q>SPORTY 반품비 알려줘</q><q>대신택배로 보내면 얼마야?</q></div>
+          <p>신규입사자가 실제로 막히는 질문을 그대로 묻고, 절차 답변과 가이드 이미지, 놓치기 쉬운 알림까지 확인합니다.</p>
+          <div class="say"><span>시연 입력</span>
+            <q>중복 바코드 처리 방법 알려줘<small>→ 처리 절차 + <b>가이드 이미지 3장</b></small></q>
+            <q>ABP-105 박스 없이 본품만 왔어, 상품화 어떻게 해?<small>→ 에이엠이 <b>상품화 규칙</b>과 부품 발주 방법</small></q>
+            <q>BOFEEL9 반품비 알려줘<small>→ 반품비·제조사 + <b>★맞교환 시 이카운트 주문서 입력 필수★</b></small></q>
+          </div>
         </article>
         <article class="pain demo-step">
           <div>
@@ -579,7 +635,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
       </div>
     </div>
-    <aside class="notes">챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고 실제 운영 중인 앱을 시연합니다. 업무 요청 앱은 관리자 한 계정으로 요청자·담당자 흐름을 모두 보여 주므로 ‘지금부터 담당자 입장’이라고 말로 구분하고, 승인 전 답변은 검색되지 않는 점을 함께 짚습니다.</aside>
+    <aside class="notes">챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고 실제 운영 중인 앱을 시연합니다. 챗봇은 중복 바코드 질문에서 오른쪽에 뜨는 가이드 이미지 3장을 넘겨 보여 줍니다. 업무 요청 앱은 관리자 한 계정으로 요청자·담당자 흐름을 모두 보여 주므로 ‘지금부터 담당자 입장’이라고 말로 구분하고, 승인 전 답변은 검색되지 않는 점을 함께 짚습니다.</aside>
   </section>
 
   <!-- 7 Part 2-4: 업무 개선 성과 종합 -->
