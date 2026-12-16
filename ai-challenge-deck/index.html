@@ -49,7 +49,6 @@ h2{margin:0;font-family:var(--font-display);font-size:55px;line-height:1.18;font
 .lead{margin:13px 0 0;font-size:26px;line-height:1.45;color:var(--ink-2);max-width:1580px}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .foot{flex:none;height:56px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:17px;color:var(--ink-2)}
-.notes{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 strong{font-weight:700}
 .unit{font-size:.5em;font-weight:600;letter-spacing:0;margin-left:.1em}
@@ -303,8 +302,6 @@ body.review{background:#E9EAE6}
 body.review #deck{display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 16px 110px}
 body.review .pg{width:calc(1920px*var(--k))}
 body.review .frame{border-radius:10px;box-shadow:0 1px 0 rgba(20,26,34,.08),0 18px 36px -24px rgba(20,26,34,.5);cursor:pointer}
-body.review .notes{display:block;margin:10px 2px 0;font-size:15px;line-height:1.6;color:#3F4854}
-body.review .notes b{font-weight:600;color:var(--ink)}
 .review-top{display:none}
 body.review .review-top{display:block;width:calc(1920px*var(--k));font-size:15px;line-height:1.6;color:#3F4854}
 .review-top h1{margin:0 0 4px;font-size:22px;color:var(--ink)}
@@ -312,38 +309,17 @@ body.review .review-top{display:block;width:calc(1920px*var(--k));font-size:15px
 .hud{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:rgba(20,26,34,.94);border:1px solid rgba(255,255,255,.16);color:#E9ECF0;font:500 14px/1 var(--font-body);transition:opacity .25s;white-space:nowrap}
 .hud button{appearance:none;border:0;background:transparent;color:inherit;font:inherit;padding:9px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .hud button:hover{background:rgba(255,255,255,.14)}
-.hud button:focus-visible,.check button:focus-visible,.check a:focus-visible{outline:2px solid var(--accent-on-ink);outline-offset:2px}
+.hud button:focus-visible{outline:2px solid var(--accent-on-ink);outline-offset:2px}
 .hud .pos{min-width:76px;padding:0 6px;text-align:center;font-family:var(--font-mono)}
 .hud .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
-.hud .n{padding:3px 8px;border-radius:999px;background:var(--todo-bg);color:var(--todo);font-weight:700}
-.hud .n.ok{background:var(--good-bg);color:var(--good)}
 body.present.idle .hud{opacity:0;pointer-events:none}
-:fullscreen #btn-check,:fullscreen .sep-check{display:none}
-
-dialog:modal{overscroll-behavior:contain}
-dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(10,14,20,.62)}
-dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.55}
-.check header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:var(--card);border-bottom:1px solid var(--rule)}
-.check header h1{margin:0;font-size:20px;letter-spacing:-.01em}
-.check header form{margin:0}
-.check .x{appearance:none;border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
-.check section{padding:16px 24px 4px}
-.check h2{margin:0 0 8px;font-size:14px;font-family:var(--font-mono);font-weight:500;color:var(--ink-2);max-width:none;letter-spacing:0}
-.check ul{margin:0 0 12px;padding:0;list-style:none}
-.check li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px solid var(--rule)}
-.check li b{font-weight:600}
-.check li p{grid-column:1;margin:0;color:var(--ink-2);font-size:14px}
-.check li a{grid-row:1;grid-column:2;align-self:start;font-family:var(--font-mono);font-size:13px;color:var(--ink);white-space:nowrap}
-.check .done{padding:28px 24px;font-size:16px}
-.check footer{padding:14px 24px 20px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--rule)}
-.check code{font-family:var(--font-mono);background:#F1F2EE;border-radius:4px;padding:1px 6px}
 
 @media (prefers-reduced-motion:reduce){.hud{transition:none}}
 @media print{
   @page{size:1920px 1080px;margin:0}
   html,body{height:auto;background:#fff}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hud,.review-top,.notes,dialog{display:none!important}
+  .hud,.review-top{display:none!important}
   #deck{position:static!important;display:block!important;padding:0!important}
   .pg{display:block!important;width:auto!important;break-after:page;page-break-after:always}
   .frame{width:1920px!important;height:1080px!important;border-radius:0!important;box-shadow:none!important}
@@ -410,7 +386,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   </div>
 
   <!-- 1 표지 -->
-  <section class="slide cover" id="s-cover" data-title="표지" data-speaker="2" data-secs="15">
+  <section class="slide cover" id="s-cover" data-title="표지">
     <div class="cover-meta"><span data-t="project.event"></span><span data-t="project.date"></span></div>
     <div>
       <p class="cover-kicker" data-t="project.name"></p>
@@ -432,11 +408,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       </li>
     </ol>
     <div class="cover-foot"><div id="cover-team"></div></div>
-    <aside class="notes">단일 도구 1개를 만든 것이 아니라, 현업 비개발자가 직접 자기 업무 앱을 만들 수 있는 사내 플랫폼을 구축하고 실제 실무 앱 2종을 직접 만들어 업무를 개선한 결과와 전사 확장 방안을 말씀드리겠다고 시작합니다.</aside>
   </section>
 
   <!-- 2 Part 1-1(핵심 강조): 앱 플랫폼 소개 (현업이 얼마나 쉽게 개발했는지) -->
-  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식" data-speaker="2" data-secs="50">
+  <section class="slide" id="s-workflow" data-title="1. 앱 플랫폼 소개 · 현업이 쉽게 만드는 방식">
     <header>
       <p class="kicker"><b>01 · 앱 플랫폼 소개</b>비개발자의 앱 제작 방식</p>
       <h2>코딩 없이 대화하듯, 현업이 직접 업무 앱을 만들고 바로 고칩니다</h2>
@@ -480,11 +455,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       </ol>
       <p class="wf-result"><strong>비개발자 2명이 실무 앱 2종을 직접 완성했습니다</strong><span>서비스/CRM 업무 챗봇 · 전사 업무 요청·협업 관리</span></p>
     </div>
-    <aside class="notes">가장 먼저 강조할 핵심 메시지입니다. 기획서나 개발 대기 없이 대화하듯 앱을 만들고, 써 보며 바로 고쳤다는 경험을 전달합니다. 마지막에 아래 주황색 칸을 가리키며 비개발자 2명이 직접 완성했다고 말합니다.</aside>
   </section>
 
   <!-- 3 Part 1-2(간결 뒷받침): 앱 플랫폼 소개 (이를 가능하게 한 사내 플랫폼 기반) -->
-  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반" data-speaker="2" data-secs="15">
+  <section class="slide" id="s-platform" data-title="1. 앱 플랫폼 소개 · 이를 뒷받침하는 플랫폼 기반">
     <header>
       <p class="kicker"><b>01 · 앱 플랫폼 소개</b>현업이 앱을 만들 수 있게 한 준비</p>
       <h2>현업이 앱 만들기에만 집중하도록 사내 앱 플랫폼을 준비했습니다</h2>
@@ -518,11 +492,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
       </div>
     </div>
-    <aside class="notes">15초만 씁니다. 화면, 데이터와 AI, 비용을 한 번에 말하고 김해인 님에게 넘깁니다. 기술 이름은 말하지 않습니다.</aside>
   </section>
 
   <!-- 4 Part 2-1: 사례 1 (서비스/CRM 업무 챗봇) -->
-  <section class="slide" id="s-case-crm" data-title="2. 사례 1 · 서비스/CRM 업무 챗봇" data-speaker="0" data-secs="45">
+  <section class="slide" id="s-case-crm" data-title="2. 사례 1 · 서비스/CRM 업무 챗봇">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례 1</b>서비스/CRM운영팀 · 서비스/CRM 업무 챗봇</p>
       <h2>흩어진 자료와 담당자의 경험을 챗봇 하나에 모아 교육·기록·데이터로 씁니다</h2>
@@ -571,11 +544,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         <div class="tile" id="crm-acc-tile"><div><div class="t-label">원본 자료 대조 정확도</div><div class="t-note">답변을 원본 엑셀과 대조</div></div><div class="t-value" id="crm-acc"></div></div>
       </div>
     </div>
-    <aside class="notes">만든 김해인 님이 직접 발표합니다. 자료가 엑셀 6종과 담당자 카톡에 흩어져 있던 문제를 짚고, 챗봇을 ① 신규입사자 온보딩(중복 바코드 가이드·맞교환 알림·문의 문안) ② 업무 히스토리 아카이빙(에이엠이 상품화 카톡 → 규칙) ③ 매뉴얼화를 위한 정량 데이터화(자료·규칙 수, 근거 행·질문 기록) 세 가지로 쓰고 있다고 설명합니다.</aside>
   </section>
 
   <!-- 5 Part 2-2: 사례 2 (전사 업무 요청·협업 관리) -->
-  <section class="slide" id="s-case-collab" data-title="2. 사례 2 · 전사 업무 요청·협업 관리" data-speaker="2" data-secs="40">
+  <section class="slide" id="s-case-collab" data-title="2. 사례 2 · 전사 업무 요청·협업 관리">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례 2</b>부서 간 협업 · 전사 업무 요청·협업 관리</p>
       <h2>흩어진 부서 간 요청을 모으고, 답변과 제품 자료를 업무 지식으로 쌓습니다</h2>
@@ -611,11 +583,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </div>
       </div>
     </div>
-    <aside class="notes">박채연 님이 휴가라 김대현이 대신 소개합니다. 불편 하나(진행 상황을 매번 다시 물어봄)와 해결 하나(한곳에 모으고 답변을 쌓음)만 말합니다. 20분 → 3분과 연 344시간은 예상치라고 꼭 밝힙니다.</aside>
   </section>
 
   <!-- 6 Part 2-3: 실사용 화면 시연 -->
-  <section class="slide" id="s-demo" data-title="2. 실사용 화면 시연" data-speaker="0" data-secs="105">
+  <section class="slide" id="s-demo" data-title="2. 실사용 화면 시연">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례</b>실제 화면 시연</p>
       <h2>현업 담당자가 직접 만든 두 가지 앱을 보여 드립니다</h2>
@@ -650,15 +621,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
       </div>
     </div>
-    <aside class="notes">챗봇(김해인, 45초) → 업무 요청 앱(김대현, 약 60초) 순서입니다. 두 앱 모두 미리 로그인하고, 업무 요청 앱은 통합 검색 화면을 열어 둡니다. 챗봇 질문 전송 전 ‘답변 생성에 약 5~10초 걸립니다’라고 안내하고, 중복 바코드 질문에서 오른쪽에 뜨는 가이드 이미지 3장을 넘겨 보여 줍니다.
-<br>[업무 요청 앱 1 · 약 30초] “안심동행 401 지팡이 최대 하중 알려줘” → 답변(100kg 이내, 약 10초) → 화면을 내려 근거 자료의 행 클릭 → 원본 PDF 열기(새 탭) → PDF 탭과 근거 창을 닫고 ‘해결했어요’. 기다리는 동안 ‘사람이 승인한 자료에서만 답합니다’라고 말합니다.
-<br>[업무 요청 앱 2 · 약 25초] “월말 정산 시 확인해야 할 사항은 무엇인가요” → 자료 없음(약 14초) → ‘이 질문으로 요청’ → ‘AI 추천 받기’(약 3초) → 추천 담당 부서 경영지원을 짚고 ‘유형·부서 함께 적용’ → 처리 희망일 선택 → ‘업무 요청 등록’. 답이 ‘일부만 확인했습니다’로 나올 때도 있습니다. 그때는 ‘정산 절차는 자료에 없다고 알려 줍니다’라고 말하고 요청으로 넘어갑니다.
-<br>[마무리 · 말로만] ‘담당자가 처리하면 그 답변이 승인을 거쳐 지식이 되고, 다음 사람은 1번처럼 바로 답을 얻습니다.’
-<br>20초 넘게 답이 없으면 녹화 영상으로 넘어갑니다.</aside>
   </section>
 
   <!-- 7 Part 2-4: 업무 개선 성과 종합 -->
-  <section class="slide" id="s-impact" data-title="2. 업무 개선 성과 종합" data-speaker="2" data-secs="35">
+  <section class="slide" id="s-impact" data-title="2. 업무 개선 성과 종합">
     <header>
       <p class="kicker"><b>02 · 업무 개선 사례</b>정량·정성 성과 종합</p>
       <h2>전사로 넓히면 두 앱으로 한 달 <span id="title-total"></span> 절감을 예상합니다</h2>
@@ -692,11 +658,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </div>
       </div>
     </div>
-    <aside class="notes">챗봇은 실제 사용, 업무 요청 앱은 예상치라고 나눠 말합니다. 합산 숫자에 예상치가 들어 있다는 점을 먼저 밝힙니다.</aside>
   </section>
 
   <!-- 8 Part 3-1: 사내 전반 확장 방안 (IT 통제 · 현업 자율) -->
-  <section class="slide" id="s-expansion" data-title="3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)" data-speaker="2" data-secs="40">
+  <section class="slide" id="s-expansion" data-title="3. 사내 전반 확장 방안 (IT 통제 · 현업 자율)">
     <header>
       <p class="kicker"><b>03 · 사내 전반 확장</b>IT센터와 현업의 역할</p>
       <h2>IT센터는 데이터와 권한을 관리하고, 현업은 스스로 앱을 만듭니다</h2>
@@ -732,11 +697,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
       </div>
     </div>
-    <aside class="notes">‘IT센터 일이 늘지 않으면서 현업이 안전하게 앱을 만드는 구조’ 한 가지만 전달합니다. 부서별 분리, 원본 보호, 화면 먼저 만들기 순서로 말합니다.</aside>
   </section>
 
   <!-- 9 Part 3-2: 외부 도입 검증 사례 (Toss Social Proof) -->
-  <section class="slide" id="s-toss" data-title="3. 외부 도입 검증 · 토스(Toss) 사례" data-speaker="2" data-secs="20">
+  <section class="slide" id="s-toss" data-title="3. 외부 도입 검증 · 토스(Toss) 사례">
     <header>
       <p class="kicker"><b>03 · 사내 전반 확장</b>다른 회사의 사례</p>
       <h2>토스도 같은 오픈소스로 사내 업무 앱을 300개 넘게 만들었습니다</h2>
@@ -749,11 +713,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
       </div>
       <p class="proof-src">출처: ToolJet 공식 고객 사례 (tooljet.com/case-study/toss)</p>
     </div>
-    <aside class="notes">‘전사로 넓혀도 괜찮을까?’에 대한 답입니다. 300개와 3년, 두 숫자만 말하고 우리는 비개발자까지 만든다는 차이를 짚습니다.</aside>
   </section>
 
   <!-- 10 Part 3-3: 우려 사항 정리 (보안, 적정 스펙/비용, 운영/라이선스) -->
-  <section class="slide" id="s-concerns" data-title="3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)" data-speaker="2" data-secs="30">
+  <section class="slide" id="s-concerns" data-title="3. 우려 사항 정리 (보안 · 스펙/비용 · 운영)">
     <header>
       <p class="kicker"><b>03 · 사내 전반 확장</b>우려 사항과 대응</p>
       <h2>보안, 비용, 관리 주체를 이렇게 준비합니다</h2>
@@ -798,25 +761,22 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
         </article>
       </div>
     </div>
-    <aside class="notes">우려 사항마다 한 문장씩만 말합니다. 서버 사양, 경보 수치, 오픈소스 라이선스는 질문이 나오면 답합니다. 참고 · 12/15 확인 기준 최근 1주 메모리 40~70%, 디스크 77~79%, 85% 경보 2종 정상. ToolJet CE는 AGPL-3.0.</aside>
   </section>
 
   <!-- 11 팀 역할 -->
-  <section class="slide" id="s-team" data-title="팀 역할 (3개 부서 협업)" data-speaker="2" data-secs="20">
+  <section class="slide" id="s-team" data-title="팀 역할 (3개 부서 협업)">
     <header>
       <p class="kicker"><b>04 · 팀 구성</b>3개 부서 역할 분담</p>
       <h2>한 부서는 플랫폼을, 두 부서는 업무 앱을 직접 만들었습니다</h2>
     </header>
     <div class="body"><div class="team" id="team"></div></div>
-    <aside class="notes">다부서 협업 가점의 근거이니 세 부서와 각자 만든 것을 한 문장씩 말합니다.</aside>
   </section>
 
   <!-- 12 마무리 -->
-  <section class="slide cover close" id="s-close" data-title="마무리" data-speaker="2" data-secs="15">
+  <section class="slide cover close" id="s-close" data-title="마무리">
     <div class="cover-meta"><span data-t="project.event"></span><span>감사합니다 · 질문을 받겠습니다</span></div>
     <h1>일회성 AI 체험이 아니라,<br>현업이 직접 도구를 만드는 기반을 세웠습니다</h1>
     <ol class="next" id="next"></ol>
-    <aside class="notes">첫 번째 다음 단계는 회사 AWS로 옮기는 일입니다. 지금은 김대현 개인 AWS 계정에서 시범 운영 중이라는 뜻을 정확히 말합니다.</aside>
   </section>
 
 </main>
@@ -828,29 +788,15 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   <span class="sep"></span>
   <button type="button" id="btn-all">전체 보기</button>
   <button type="button" id="btn-full">전체 화면</button>
-  <span class="sep sep-check"></span>
-  <button type="button" id="btn-check">발표 전 점검 <span class="n" id="check-n">0</span></button>
 </div>
-
-<dialog class="check" id="check" closedby="any" aria-labelledby="check-title">
-  <header>
-    <h1 id="check-title">발표 전 점검</h1>
-    <form method="dialog"><button type="submit" class="x" autofocus>닫기</button></form>
-  </header>
-  <div id="check-body"></div>
-  <footer>값은 <code>data.js</code> 에서 고칩니다. 화면 캡처는 <code>assets</code> 폴더의 같은 이름 파일을 바꿔 넣습니다.</footer>
-</dialog>
 
 <noscript><p style="color:#fff;padding:24px">이 발표 자료는 자바스크립트를 켜야 숫자가 채워집니다.</p></noscript>
 
 <script src="data.js"></script>
-<script src="fields.js"></script>
 <script>
 (function () {
   "use strict";
   const D = window.DECK;
-  const FIELDS = window.FIELDS || [];
-  const CONFIRMS = window.CONFIRMS || [];
   if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p style="color:#fff;padding:24px">data.js 를 불러오지 못했습니다.</p>'); return; }
 
   const $ = (s, r) => (r || document).querySelector(s);
@@ -1002,7 +948,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   $("#team").innerHTML = D.team.map((p) => `<article class="member"><span class="m-part">${esc(p.part)}</span><h3 class="m-name">${esc(p.name)}</h3><div class="m-dept">${p.dept ? esc(p.dept) : tbd("소속 입력 예정")}</div><ul class="m-did">${p.did.map((s) => `<li>${esc(s).replace(/[^\s]*·[^\s]*/g, (w) => `<span style="white-space:nowrap">${w}</span>`)}</li>`).join("")}</ul></article>`).join("");
   $("#next").innerHTML = (D.next || []).map((s) => `<li>${esc(s)}</li>`).join("");
 
-  /* ── 슬라이드 감싸기, 번호, 발표 메모 ── */
+  /* ── 슬라이드 감싸기, 번호 ── */
   const slides = $$("section.slide");
   const main = slides.filter((s) => !s.hasAttribute("data-appendix"));
   const label = (s) => (main.indexOf(s) >= 0 ? String(main.indexOf(s) + 1) : "부록 " + s.dataset.appendix);
@@ -1016,16 +962,6 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     if (!s.classList.contains("cover")) {
       s.insertAdjacentHTML("beforeend", `<footer class="foot"><span>Re:Work · 실무혁신 AI 챌린지 2026 4Q</span><span>${mi >= 0 ? String(mi + 1).padStart(2, "0") + " / " + String(main.length).padStart(2, "0") : "부록 " + s.dataset.appendix}</span></footer>`);
     }
-    const talk = (window.TALK || []).find((t) => t.id === s.id);
-    if (talk) { s.dataset.speaker = talk.speaker; s.dataset.secs = talk.secs; }
-    const n = $(".notes", s);
-    if (n) {
-      const sp = [s.dataset.speaker, talk && talk.also].filter((v) => v != null).map((v) => person(+v).name).join(" → ");
-      n.innerHTML = `<b>${label(s)}. ${esc(s.dataset.title || "")}</b>${sp ? ` · 발표 ${esc(sp)}` : ""}${s.dataset.secs ? ` · 약 ${s.dataset.secs}초` : ""}<br>${n.innerHTML}`;
-      u.append(n);
-    } else {
-      u.insertAdjacentHTML("beforeend", `<aside class="notes"><b>${label(s)}. ${esc(s.dataset.title || "")}</b> · 질의응답 시 참고용 슬라이드입니다</aside>`);
-    }
     return u;
   });
   const indexOfId = (id) => slides.findIndex((s) => s.id === id);
@@ -1033,27 +969,6 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     const refs = el.dataset.ref.split(" ").map((id) => indexOfId(id)).filter((i) => i >= 0);
     el.textContent = refs.map((i) => label(slides[i])).join(", ") + "장";
   });
-
-  /* ── 발표 전 점검 다이얼로그 ── */
-  const dialog = $("#check");
-  const empty = (v) => v === null || v === undefined || v === "";
-  const missing = FIELDS.filter((f) => empty(get(f.path)));
-  const unconfirmed = CONFIRMS.filter((c) => !(D.confirm && D.confirm[c.key]));
-  const notLive = TOOLS.filter((k) => D.tools[k].stage < 3);
-  const todoCount = missing.length + unconfirmed.length + notLive.length;
-  (function () {
-    const n = $("#check-n"); n.textContent = todoCount ? String(todoCount) : "완료"; n.classList.toggle("ok", !todoCount);
-    if (!todoCount) { $("#check-body").innerHTML = '<p class="done">비어 있는 값이 없습니다. 발표해도 됩니다.</p>'; return; }
-    const link = (id) => { const i = indexOfId(id); return i >= 0 ? `<a href="#${i + 1}" data-go="${i}">${label(slides[i])}장 보기</a>` : ""; };
-    let html = "";
-    if (notLive.length) html += `<section><h2>적용 수준</h2><ul>${notLive.map((k) => `<li><b>${esc(D.tools[k].name)}</b>${link("s-impact")}<p>현재 표시는 ‘${STAGES[D.tools[k].stage]}’입니다. 부서 실무 적용이 시작되면 data.js 의 stage 를 3으로 바꿉니다.</p></li>`).join("")}</ul></section>`;
-    D.team.forEach((p, i) => {
-      const items = missing.filter((f) => f.owner === i).map((f) => `<li><b>${esc(f.group)} · ${esc(f.label)}</b>${link(f.slide)}<p>${esc(f.how)}</p></li>`)
-        .concat(unconfirmed.filter((c) => c.owner === i).map((c) => `<li><b>확인 · ${esc(c.label)}</b>${link(c.slide)}<p>확인했으면 data.js 의 confirm.${c.key} 를 true 로 바꿉니다.</p></li>`));
-      if (items.length) html += `<section><h2>${esc(p.name)} · ${items.length}개</h2><ul>${items.join("")}</ul></section>`;
-    });
-    $("#check-body").innerHTML = html;
-  })();
 
   /* ── 화면 모드 전환과 네비게이션 ── */
   const pos = $("#pos"), btnAll = $("#btn-all");
@@ -1082,26 +997,11 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
     if (document.fullscreenElement) document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) { setMode("present"); document.documentElement.requestFullscreen(); }
   }
-  function openCheck() { if (!dialog.open) dialog.showModal(); }
 
   $("#btn-prev").addEventListener("click", () => go(cur - 1));
   $("#btn-next").addEventListener("click", () => go(cur + 1));
   btnAll.addEventListener("click", () => setMode(isPresent() ? "review" : "present"));
   $("#btn-full").addEventListener("click", toggleFull);
-  $("#btn-check").addEventListener("click", openCheck);
-  dialog.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-go]");
-    if (a) { e.preventDefault(); dialog.close(); setMode("present"); go(+a.dataset.go); }
-  });
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    dialog.addEventListener("click", (event) => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      const isDialogContent = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
-      if (isDialogContent) return;
-      dialog.close();
-    });
-  }
 
   units.forEach((u, i) => $(".frame", u).addEventListener("click", (e) => {
     if (e.target.closest("a,button")) return;
@@ -1111,11 +1011,10 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   }));
 
   addEventListener("keydown", (e) => {
-    if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key, onControl = e.target.closest && e.target.closest("button,a");
     if (k === "f" || k === "F") { toggleFull(); return; }
     if (k === "a" || k === "A") { setMode(isPresent() ? "review" : "present"); return; }
-    if (k === "c" || k === "C") { openCheck(); return; }
     if (!isPresent()) return;
     if (k === "ArrowRight" || k === "PageDown" || ((k === " " || k === "Enter") && !onControl)) { e.preventDefault(); go(cur + 1); }
     else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
@@ -1126,7 +1025,7 @@ dialog.check{width:min(820px,94vw);max-height:86vh;padding:0;border:0;border-rad
   let tx = null;
   addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
   addEventListener("touchend", (e) => {
-    if (tx == null || !isPresent() || dialog.open) return;
+    if (tx == null || !isPresent()) return;
     const dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
