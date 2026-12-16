@@ -117,7 +117,7 @@ window.DECK = {
       perMonth: 30,
       sample: null,
       users: 1,      // 실제로 쓴 사람 수
-      uses: 20,      // 누적 질문 수
+      uses: 69,      // 누적 질문 수
       accuracyPct: 100, // 원본 자료 대조 정확도(%)
       checked: null, // 정확도를 확인한 질문 수
       correct: null, // 그중 답이 정확했던 수
